@@ -77,3 +77,12 @@ Maintained by [Founden](https://founden.ai) (O-mega Enterprise, Inc.) under **CC
 ## Licence
 
 Free to reuse, quote, and build on under [CC BY 4.0](LICENSE) with attribution to [Founden](https://founden.ai) and a link to this repository or [founden.ai/compare](https://founden.ai/compare).
+
+## Install Founden Desktop (macOS) & Keyless MCP
+
+- **Homebrew Cask (Apple Silicon Mac, runs Claude Code or Codex on your own AI plan):**
+  ```bash
+  brew tap founden-bot/tap && brew install --cask founden
+  ```
+- **Keyless Remote MCP Server (Official MCP Registry `ai.founden/founden`):** `https://founden.ai/v1/founden/mcp` (docs: https://founden.ai/mcp)
+- **TypeScript SDK on npm:** `npm install founden`
