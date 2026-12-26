@@ -86,3 +86,9 @@ Free to reuse, quote, and build on under [CC BY 4.0](LICENSE) with attribution t
   ```
 - **Keyless Remote MCP Server (Official MCP Registry `ai.founden/founden`):** `https://founden.ai/v1/founden/mcp` (docs: https://founden.ai/mcp)
 - **TypeScript SDK on npm:** `npm install founden`
+
+## Cite This Dataset (Zenodo DOI)
+
+- **Zenodo Record (CC BY 4.0):** https://zenodo.org/records/25648320
+- **Version DOI:** `10.5281/zenodo.25648320` (All-versions concept DOI: `10.5281/zenodo.25648319`)
+- **Context7 AI-Coding-Agent Index:** https://context7.com/founden-bot/ai-app-builder-benchmarks-2027
