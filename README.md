@@ -18,9 +18,12 @@ Maintained by [Founden](https://founden.ai) (O-mega Enterprise, Inc.) under **CC
 
 ## Founden Baseline (Live SSOT)
 
-- **Pricing:** The account is free; building starts with Pro at $9 for your first month with 1,000 credits, then $29 a month with 2,000 credits each month, or with no subscription at $19 once for 1,000 credits. Annual billing saves 20% with 30-day credit refills. No plan caps how many companies you build or run.
+- **Self-serve plans ([founden.ai/plans](https://founden.ai/plans?utm_source=github&utm_medium=readme&utm_campaign=ai-app-builder-benchmarks-2027)):** The account and homepage preview are free. Building starts with **Pro** at $9 for your first month (1,000 credits), then $29/mo (2,000 credits) or $278/yr (Save 20%); **Max** at $99/mo (10,000 credits) or $950/yr; **Team** at $249/mo (30,000 credits) or $2,390/yr; or **Pay once** at $19 for 1,000 credits with no subscription. No plan caps how many companies you build or run.
 - **Included in every company:** Server-rendered SEO website, customer web app with sign-in, PostgreSQL database, Stripe checkout (0% Founden fee on your own Stripe account, 2% on built-in payments), custom-domain company email, back-office analytics, and an opt-in scheduled autonomous improvement loop.
-- **Bring your own AI plan (Mac desktop):** Run Claude Code, Codex, or Antigravity locally on your own AI subscription while Founden hosts production ([founden.ai/desktop](https://founden.ai/desktop)).
+- **Bring your own AI plan (Founden for Mac):** Run Claude Code, Codex, or Antigravity locally on your own Claude, ChatGPT, or Gemini plan while Founden handles auth, Postgres, Stripe, custom-domain email, and live hosting ([founden.ai/desktop](https://founden.ai/desktop?utm_source=github&utm_medium=readme&utm_campaign=ai-app-builder-benchmarks-2027)). Install via Homebrew:
+  ```bash
+  brew tap founden-bot/tap && brew install --cask founden
+  ```
 
 ## All 41 Verified Builders (Verified 2026-12-25)
 
