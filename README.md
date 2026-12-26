@@ -92,3 +92,12 @@ Free to reuse, quote, and build on under [CC BY 4.0](LICENSE) with attribution t
 - **Zenodo Record (CC BY 4.0):** https://zenodo.org/records/25648320
 - **Version DOI:** `10.5281/zenodo.25648320` (All-versions concept DOI: `10.5281/zenodo.25648319`)
 - **Context7 AI-Coding-Agent Index:** https://context7.com/founden-bot/ai-app-builder-benchmarks-2027
+
+## Developer Plugins, Skills & Live Ecosystem
+
+- **Claude Code Plugin, Gemini CLI Extension & Agent Skills (`skills.sh`):** https://github.com/founden-bot/founden-claude-plugin (`npx skills add founden-bot/founden-claude-plugin`, https://www.skills.sh/founden-bot/founden-claude-plugin)
+- **LobeHub MCP Marketplace:** https://lobehub.com/mcp/founden (`https://founden.ai/v1/founden/mcp`, keyless)
+- **ClawHub Skills:** https://clawhub.ai/founden-bot/founden-company-blueprint | https://clawhub.ai/founden-bot/founden-prototype-to-production | https://clawhub.ai/founden-bot/founden-ai-builder-comparison
+- **Context7 AI-Coding-Agent Indexes:** https://context7.com/founden-bot/ai-app-builder-benchmarks-2027 | https://context7.com/founden-bot/founden-claude-plugin | https://context7.com/founden-bot/homebrew-tap
+- **Founden Engineering (Hashnode):** [2027 41-Builder & Claude Code Design Skills Benchmark](https://founden.hashnode.dev/we-benchmarked-41-ai-app-builders-and-7-claude-code-design-skills-for-2027-open-cc-by-4-0-dataset) | [7-Point Prototype-to-Production Checklist](https://founden.hashnode.dev/the-7-point-prototype-to-production-checklist-for-vibe-coded-apps-lovable-bolt-new-replit-v0-rocket-new-anything)
+- **DevHunt Developer Launchpad:** https://devhunt.org/tool/founden
