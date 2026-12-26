@@ -21,3 +21,9 @@ If you want customers to enter their own job details on your website while your 
 ## License
 
 Creative Commons Attribution 4.0 International (CC BY 4.0). Free to use, adapt, and share for your own business.
+
+## Also available on
+
+- **Payhip (free $0 store):** https://payhip.com/Founden
+- **ClawHub Agent Skill (`founden-spreadsheet-to-app`):** https://clawhub.ai/founden-bot/founden-spreadsheet-to-app
+- **skills.sh (`spreadsheet-to-app`):** https://www.skills.sh/founden-bot/founden-claude-plugin/spreadsheet-to-app
