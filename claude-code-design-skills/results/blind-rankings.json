@@ -1,0 +1,136 @@
+{
+ "landing": {
+  "rounds": [
+   [
+    "impeccable",
+    "huashu-design",
+    "unslop",
+    "frontend-design",
+    "none",
+    "ui-ux-pro-max",
+    "taste-skill",
+    "hallmark"
+   ],
+   [
+    "impeccable",
+    "huashu-design",
+    "frontend-design",
+    "unslop",
+    "ui-ux-pro-max",
+    "none",
+    "taste-skill",
+    "hallmark"
+   ],
+   [
+    "impeccable",
+    "huashu-design",
+    "unslop",
+    "frontend-design",
+    "none",
+    "ui-ux-pro-max",
+    "taste-skill",
+    "hallmark"
+   ]
+  ],
+  "faults": [
+   {
+    "frontend-design": "The first screen stacks a second large heading and a two-panel demo under the hero, so on the laptop the demo is cut off at the fold and the area right of the intro text sits empty.",
+    "ui-ux-pro-max": "It looks like a generic software template: pale blue panel, stock wave logo and a plain calendar card, with little character of a boat-rental shop.",
+    "none": "On the laptop the five-line headline takes over the left side, while the explanation and button sit low on the right under a large empty gap, and the calendar is cut off.",
+    "unslop": "Spacing on the phone is cramped: the headline sits tight under the header and the price line almost touches the calendar card.",
+    "huashu-design": "The phone mockup covers the sailboat behind it, leaving a stray mast and a sliver of sail poking out below, which looks like a mistake.",
+    "taste-skill": "The first screen never states the $29 price or that no card is needed, and it shows boat drawings instead of the product.",
+    "impeccable": "On the laptop the main button is pushed to the far right, away from the headline and intro text, leaving a wide empty gap between them.",
+    "hallmark": "On the phone the dark mast-like symbol runs straight through the intro sentence, and contour lines cross the text, so it looks broken and is harder to read."
+   },
+   {
+    "unslop": "On the phone the spacing collapses: the headline sits tight under the header and the calendar card butts against the 'No card needed' price line.",
+    "hallmark": "On the phone the grey beacon drawing runs straight through the word 'time' in the subheading, and contour lines cross the text, so it looks broken.",
+    "taste-skill": "The first screen never says $29 or 'no card needed' and shows no product, only decorative boats that are cropped on the laptop.",
+    "none": "The five-line headline takes over the laptop screen, leaving a hole at upper right and pushing the calendar half off the bottom; on the phone only demo buttons show, no calendar.",
+    "impeccable": "On the laptop the main button is pushed to the far right, away from the headline and text, and the wind slider and pale disabled button compete for attention in a dense panel.",
+    "ui-ux-pro-max": "It looks like a generic software template: pale blue, plain cards and a stock wave logo, with little character of a boat-rental shop.",
+    "huashu-design": "The phone mockup covers the middle boat's sail, leaving a stray mast and yellow scrap poking out below it, and the small boats look half sunk and unfinished.",
+    "frontend-design": "The demo is cut off at the bottom of the laptop screen and its second large heading competes with the main offer, so the first screen feels crowded and text-heavy."
+   },
+   {
+    "taste-skill": "The first screen never says $29 a month or no card needed, and it shows only decorative boats, not the product, so the owner cannot judge the offer or how it works.",
+    "hallmark": "On the phone the grey channel-marker drawing runs straight through the subheading, striking the word 'time', and contour lines cross behind the headline and text, so it looks broken and is harder to read.",
+    "unslop": "Phone spacing is cramped: the headline sits tight under the header and the calendar card butts against the 'No card needed. Then $29 a month' line.",
+    "impeccable": "On the laptop the main button is pushed to the far right, away from the headline and intro text, leaving an empty gap and making the action feel detached from the pitch.",
+    "frontend-design": "The laptop first screen stacks a second big heading and a two-panel demo under the hero, so the demo is cut off at the fold and competes with the free-month button.",
+    "huashu-design": "The boat illustration is poorly placed: the phone mockup covers the middle boat's sail, leaving a stray mast and yellow scrap, and the other hulls look like half-sunk fragments.",
+    "ui-ux-pro-max": "It looks like a generic software template, with pale blue panels, a green button and a plain card, so little beyond the words belongs to a boat-rental business.",
+    "none": "The five-line headline takes over the laptop screen, leaving a large empty area at upper right and pushing the calendar demo down so it is cut off after three boats."
+   }
+  ],
+  "judge": "claude-opus-5-6"
+ },
+ "app": {
+  "rounds": [
+   [
+    "unslop",
+    "impeccable",
+    "frontend-design",
+    "taste-skill",
+    "huashu-design",
+    "none",
+    "hallmark",
+    "ui-ux-pro-max"
+   ],
+   [
+    "unslop",
+    "huashu-design",
+    "none",
+    "taste-skill",
+    "frontend-design",
+    "impeccable",
+    "hallmark",
+    "ui-ux-pro-max"
+   ],
+   [
+    "unslop",
+    "none",
+    "huashu-design",
+    "taste-skill",
+    "frontend-design",
+    "impeccable",
+    "hallmark",
+    "ui-ux-pro-max"
+   ]
+  ],
+  "faults": [
+   {
+    "ui-ux-pro-max": "The wind warning sits at the bottom right of the laptop screen with its message action cut off, and on the phone it is not in the first screen at all, while totals take the top.",
+    "unslop": "The Boats card on the laptop ends in a large empty block under the legend, so the layout looks unfinished and pushes the bookings list off the screen.",
+    "taste-skill": "The right column stacks three separate cards, so who is next falls to the bottom on the laptop and is missing from the first phone screen.",
+    "frontend-design": "There is no single button to message all three: the wind bar has only a small '3 to message' link, and the texts are sent one by one from a panel that runs off the laptop screen.",
+    "huashu-design": "The button to message the wind-hit bookings is cut off at the bottom of the laptop screen, and on the phone only the top of the wind panel's heading shows.",
+    "none": "The two large alert cards repeat what is below them and leave a big hole in the late card, squeezing the timeline into a narrow strip with small, sparse hour labels.",
+    "hallmark": "Heavy black boxes and monospaced type give everything similar weight and a generic look, and wind-hit bookings are drawn as plain white blocks with no mark of their own.",
+    "impeccable": "The wind task is split between a button in the header and a separate checklist lower right, whose send action is below the laptop screen."
+   },
+   {
+    "none": "The two alert cards take the whole top band at equal weight, with a large hole in the late card, and push the boats down; on the phone no boat status shows until well past both cards.",
+    "impeccable": "The wind task is split between a magenta header button and a separate panel whose message and send control fall below the laptop fold, so the button and the list it acts on sit far apart.",
+    "frontend-design": "There is no single action to message all three: the banner offers only a small '3 to message' link, and the three texts must be sent one by one from a panel cut off by the laptop fold.",
+    "hallmark": "Heavy black boxes and monospaced type give everything similar weight and a generic look, and the upcoming list does not mark which bookings are hit by wind.",
+    "ui-ux-pro-max": "The wind warning, the most urgent job, sits at the bottom right with its names and action cut off by the laptop fold and absent from the first phone screen, while a row of summary figures takes the top.",
+    "unslop": "The boats card leaves a large empty area under the legend on the laptop, and small light grey text makes secondary details and returned bookings faint from a standing distance.",
+    "huashu-design": "The wind panel's message button is cut off at the bottom of the laptop screen, and on the phone only the top of the panel's heading shows, so the key action needs a scroll.",
+    "taste-skill": "'Next at the desk' is the last and quietest card on the laptop and is missing from the first phone screen, where the timeline bars also lose their names."
+   },
+   {
+    "impeccable": "The wind job is split: a magenta header button sits far from the recipient panel, which runs off the bottom of the laptop screen before any send button shows. The now line also cuts through customer names.",
+    "ui-ux-pro-max": "The wind warning, the most urgent job, is pushed to the bottom right and cut off, with no message button visible on laptop and no warning panel on the first phone screen, while a row of summary figures takes the top.",
+    "none": "The late and wind cards take the top quarter of the laptop screen, with dead space in the late card, and squeeze the boat timeline into a narrow strip with short bars and sparse hour labels.",
+    "frontend-design": "There is no single action to message all three: the banner offers only a small underlined '3 to message' link, and the texts must be sent one by one from a panel that is cut off at the fold.",
+    "unslop": "The boats card ends in a large empty block under the legend on laptop, and the pale returned, booked and wind bars with small grey text are faint for a screen read at a glance.",
+    "huashu-design": "The button that messages the three wind bookings falls below the fold on laptop, and on phone only the top of the wind panel's heading shows.",
+    "taste-skill": "Who is next is the lowest panel on the right on laptop and is missing from the first phone screen, and phone timeline bars lose their names.",
+    "hallmark": "The heavy monospaced type and hard black boxes read like a generic wireframe, and the wind-hit bookings look like ordinary bookings on the timeline, with nothing marking them in the next list."
+   }
+  ],
+  "judge": "claude-opus-5-6"
+ }
+}

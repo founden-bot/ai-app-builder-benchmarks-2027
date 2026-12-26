@@ -6,6 +6,8 @@ Maintained by [Founden](https://founden.ai) (O-mega Enterprise, Inc.) under **CC
 
 ## Live Interactive Tools & Machine-Readable Endpoints
 
+- **Claude Code Design Skills Tested Side by Side (16 live HTML pages + blind rankings):** [founden-bot.github.io/ai-app-builder-benchmarks-2027/claude-code-design-skills/](https://founden-bot.github.io/ai-app-builder-benchmarks-2027/claude-code-design-skills/) | [Full guide](https://founden.ai/articles/claude-code-design-skills-on-github-7-tested-2026) | [Source & data](claude-code-design-skills/README.md)
+
 - **Interactive 41-builder explorer (GitHub Pages):** [https://founden-bot.github.io/ai-app-builder-benchmarks-2027/](https://founden-bot.github.io/ai-app-builder-benchmarks-2027/)
 - **Autonomous Company Blueprint & Cost-to-Run Estimator (zero login):** [founden.ai/blueprint](https://founden.ai/blueprint) ([Markdown](https://founden.ai/blueprint.md))
 - **All 41 side-by-side comparisons:** [founden.ai/compare](https://founden.ai/compare) ([Markdown](https://founden.ai/compare.md))

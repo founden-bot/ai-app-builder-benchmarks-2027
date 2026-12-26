@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewell: online bookings for small boat-rental shops</title>
+<meta name="description" content="Customers book a boat and pay a deposit on your own page. You see every boat's day on one calendar, and move a windy day with one button. $29 a month, first month free.">
+<meta name="theme-color" content="#1244ad">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..850&display=swap" rel="stylesheet">
+<style>
+:root{
+  --water:#1244ad; --water-deep:#0b2f7d; --ink:#0a1a3f; --white:#fff; --foam:#e6eefc;
+  --yellow:#ffd21c; --yellow-hi:#ffe066; --red:#c4190f; --line:#c5d3ee; --muted:#41527a;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;scrollbar-color:var(--water) var(--foam)}
+body{font-family:Archivo,system-ui,sans-serif;font-size:1.0625rem;line-height:1.55;color:var(--ink);background:var(--white);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--yellow);color:var(--ink)}
+input{caret-color:var(--water)}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.board :focus-visible,.shop :focus-visible,.price :focus-visible{outline-color:var(--water)}
+h1,h2,h3{font-stretch:122%;font-weight:820;line-height:1.04;letter-spacing:-.022em;text-wrap:balance}
+h2{font-size:clamp(1.85rem,4.2vw,3.25rem)}
+h3{font-size:1.15rem;letter-spacing:-.01em}
+p{max-width:62ch;text-wrap:pretty}
+.wrap{width:min(1180px,100% - 2rem);margin-inline:auto}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.4rem;border:2px solid transparent;border-radius:6px;font:750 1rem/1.2 Archivo,system-ui,sans-serif;font-stretch:110%;text-decoration:none;cursor:pointer;transition:background-color .2s,transform .3s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:none}
+.go{background:var(--yellow);color:var(--ink)}
+.go:hover{background:var(--yellow-hi)}
+.btn:disabled{cursor:not-allowed;transform:none;background:var(--foam);color:var(--muted);border-color:var(--line)}
+
+header{position:sticky;top:0;z-index:10;background:var(--water);color:var(--white);border-bottom:1px solid rgba(255,255,255,.22)}
+header .wrap{display:flex;align-items:center;gap:1.75rem;min-height:64px}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:850;font-stretch:125%;font-size:1.3rem;text-decoration:none;margin-right:auto}
+header nav{display:flex;gap:1.5rem;font-size:.95rem;font-weight:550}
+header nav a{text-decoration:none;padding:.5rem 0}
+header nav a:hover{text-decoration:underline}
+header .btn{min-height:44px;padding:.45rem 1rem;font-size:.92rem}
+
+/* hero: the water and the board */
+.sea{background:var(--water);color:var(--white);position:relative;isolation:isolate;transition:background-color .9s var(--ease);padding:clamp(1.75rem,4vh,3rem) 0 clamp(4rem,8vw,6rem)}
+.sea.blown{background:var(--water-deep)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem 2.5rem;align-items:end;margin-bottom:clamp(1.25rem,3vh,2rem)}
+h1{font-size:clamp(2.1rem,4.7vw,3.9rem)}
+.intro p{margin-top:.85rem;color:var(--foam);max-width:58ch}
+.cta{display:flex;flex-direction:column;align-items:stretch;gap:.5rem;text-align:center;font-size:.9rem;color:var(--foam)}
+.cta .btn{font-size:1.1rem;min-height:56px;color:var(--ink)}
+
+.board{background:var(--white);color:var(--ink);border-radius:12px;box-shadow:0 30px 60px -30px rgba(3,12,40,.75);overflow:hidden}
+.wind{display:grid;grid-template-columns:auto minmax(170px,1fr) auto;gap:.75rem 1.5rem;align-items:center;padding:.9rem 1.25rem;border-bottom:2px solid var(--ink);transition:background-color .5s}
+.blown .wind{background:#fde9e7}
+.gauge{display:flex;align-items:center;gap:.75rem}
+.mast{width:46px;height:56px;flex:none}
+.pennant{fill:var(--red);transform:translateY(27px);transition:transform .8s var(--ease)}
+.blown .pennant{transform:none}
+.kn{font-weight:850;font-stretch:125%;font-size:2rem;line-height:1;min-width:5.2ch}
+.kn small{font-size:.95rem;font-weight:650;margin-left:.15em}
+.slide label{display:block;font-weight:700;font-size:.95rem}
+.slide input{width:100%;height:36px;accent-color:var(--water);cursor:pointer}
+.blown .slide input{accent-color:var(--red)}
+.send{background:var(--red);color:var(--white);min-width:17.5rem}
+.send:hover{background:#a5130a}
+
+.dayhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1rem;padding:.7rem 1.25rem .3rem;font-size:.85rem;color:var(--muted)}
+.dayhead strong{color:var(--ink);font-size:1rem;font-stretch:115%}
+.hours,.row{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:.75rem;padding:0 1.25rem}
+.hours div:last-child{display:flex;font-size:.78rem;color:var(--muted)}
+.hours span{flex:1}
+.row{align-items:center;min-height:46px;border-top:1px solid var(--line)}
+.boat{font-weight:700;font-size:.9rem}
+.track{position:relative;height:36px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 12.5%)}
+.tag{position:absolute;top:1px;bottom:1px;margin-left:2px;border-radius:4px;background:var(--water);color:var(--white);font-size:.76rem;line-height:1.15;padding:3px 7px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;transition:background-color .45s var(--ease),color .45s}
+.tag b{display:block;font-weight:750;overflow:hidden;text-overflow:ellipsis}
+.tag.new{background:var(--yellow);color:var(--ink);animation:drop .7s var(--ease)}
+.blown .tag{background:var(--red);color:var(--white)}
+.tag.moved,.blown .tag.moved{background:var(--yellow);color:var(--ink)}
+@keyframes drop{from{transform:translateY(-14px)}}
+.status{padding:.75rem 1.25rem .9rem;border-top:2px solid var(--ink);font-size:.95rem;font-weight:600;display:flex;flex-wrap:wrap;gap:.25rem 1rem;justify-content:space-between;align-items:center}
+.status span{max-width:70ch}
+.link{background:none;border:0;font:inherit;text-decoration:underline;color:var(--water);cursor:pointer;min-height:32px}
+
+.waves{position:absolute;left:0;right:0;bottom:-1px;height:44px;overflow:hidden;line-height:0}
+.waves svg{width:200%;height:100%;animation:drift 14s linear infinite;transform-origin:bottom;transition:transform .8s var(--ease)}
+.waves path{fill:var(--white)}
+.blown .waves svg{animation-duration:4s}
+@keyframes drift{to{translate:-50% 0}}
+
+section{padding:clamp(3.5rem,8vw,6.5rem) 0}
+.head{margin-bottom:2.25rem}
+.head p{margin-top:1rem;color:var(--muted)}
+
+/* customer booking */
+.pair{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,6vw,5rem);align-items:start}
+.shop{border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--white)}
+.url{background:var(--ink);color:var(--white);font-size:.85rem;padding:.55rem 1rem;text-align:center}
+.shop form{padding:clamp(1rem,3vw,1.75rem)}
+fieldset{border:0;margin-bottom:1.25rem}
+legend{font-weight:750;margin-bottom:.55rem}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.5rem}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.opt span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:.35rem .5rem;border:2px solid var(--line);border-radius:6px;font-weight:650;font-size:.95rem;transition:background-color .2s,border-color .2s}
+.opt input:hover+span{border-color:var(--water)}
+.opt input:checked+span{background:var(--water);border-color:var(--water);color:var(--white)}
+.opt input:focus-visible+span{outline:3px solid var(--water);outline-offset:2px}
+.opt input:disabled+span{background:var(--foam);border-color:var(--foam);color:var(--muted);text-decoration:line-through;cursor:not-allowed}
+.opt input:disabled{cursor:not-allowed}
+.shop .btn{width:100%}
+.note{font-size:.85rem;color:var(--muted);margin-top:.7rem}
+#booked{margin-top:.8rem;font-weight:650}
+#booked:empty{display:none}
+.after{list-style:none;margin-top:1.75rem;display:grid;gap:1.25rem}
+.after li{border-top:2px solid var(--ink);padding-top:.9rem}
+.after p{color:var(--muted);margin-top:.25rem}
+
+/* windy day */
+.gale{background:var(--ink);color:var(--white)}
+.gale .head p{color:#c9d6f5}
+.gale .pair{align-items:center}
+.thread{display:grid;gap:.9rem}
+.msg{background:var(--white);color:var(--ink);border-radius:18px 18px 18px 4px;padding:1.1rem 1.3rem;max-width:30rem}
+.msg strong{display:block;margin-bottom:.3rem}
+.offer{margin-top:.8rem;background:var(--yellow);border-radius:6px;padding:.6rem .8rem;font-weight:750}
+.who{font-size:.85rem;color:#c9d6f5}
+.gale .btn{margin-top:1.75rem}
+
+/* price and sign-up */
+.price{background:var(--yellow)}
+.price .pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.amount{font-weight:850;font-stretch:125%;font-size:clamp(4.5rem,11vw,6rem);line-height:1;letter-spacing:-.04em;margin:1.5rem 0 .25rem}
+.amount span{font-size:1.2rem;letter-spacing:0;font-stretch:110%;margin-left:.4rem;font-weight:700}
+.terms{list-style:none;margin-top:1.5rem;font-weight:650}
+.terms li{border-top:2px solid rgba(10,26,63,.3);padding:.7rem 0}
+#signup{background:var(--white);border-radius:14px;padding:clamp(1.25rem,3.5vw,2.25rem);box-shadow:0 24px 40px -28px rgba(80,55,0,.7)}
+#signup h3{font-size:1.5rem;margin-bottom:1.25rem}
+.field{margin-bottom:1rem}
+.field label{display:block;font-weight:700;margin-bottom:.3rem;font-size:.95rem}
+.field input{width:100%;min-height:48px;border:2px solid #8595bb;border-radius:6px;padding:.5rem .8rem;font:inherit;color:var(--ink)}
+.field input[aria-invalid=true]{border-color:var(--red)}
+.err{color:var(--red);font-size:.88rem;font-weight:600;margin-top:.3rem}
+.err:empty{display:none}
+#signup .btn{width:100%;background:var(--water);color:var(--white)}
+#signup .btn:hover{background:var(--water-deep)}
+#result{margin-top:.9rem;font-weight:650}
+#result:empty{display:none}
+
+footer{background:var(--water);color:var(--white);padding:2rem 0;font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.75rem 2rem;justify-content:space-between;align-items:center}
+
+@media (max-width:860px){
+  header nav{display:none}
+  .intro,.pair,.price .pair{grid-template-columns:minmax(0,1fr)}
+  .cta{justify-self:stretch}
+  .wind{grid-template-columns:auto minmax(0,1fr);padding:.8rem}
+  .send{grid-column:1/-1;width:100%;min-width:0}
+}
+@media (max-width:600px){
+  .hours,.row{grid-template-columns:minmax(0,1fr);gap:0;padding:0 .8rem}
+  .hours div:first-child{display:none}
+  .row{padding-block:.3rem .45rem}
+  .dayhead,.status{padding-inline:.8rem}
+  .tag{padding-inline:4px;font-size:.72rem}
+  .kn{font-size:1.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <svg width="24" height="26" viewBox="0 0 24 26" aria-hidden="true"><path d="M3 1v24" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M5 2h18l-6 6 6 6H5z" fill="#ffd21c"/></svg>
+      Tidewell
+    </a>
+    <nav aria-label="Page">
+      <a href="#booking">Online booking</a>
+      <a href="#windy">Windy days</a>
+      <a href="#price">Price</a>
+    </nav>
+    <a class="btn go" href="#start">Start free month</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="sea" id="sea">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Take boat bookings online. Move a windy day with one button.</h1>
+        <p>Tidewell is for small rental shops. Customers pick a boat and a time on your own page and pay a deposit by card. You see every boat's day on one calendar.</p>
+      </div>
+      <div class="cta">
+        <a class="btn go" href="#start">Start the free month</a>
+        <span>No card needed. Then $29 a month.</span>
+      </div>
+    </div>
+
+    <div class="board">
+      <div class="wind">
+        <div class="gauge">
+          <svg class="mast" viewBox="0 0 46 56" aria-hidden="true"><path d="M5 2v52" stroke="#0a1a3f" stroke-width="3" stroke-linecap="round"/><path class="pennant" d="M7 5h37L32 15l12 10H7z"/></svg>
+          <div class="kn"><span id="kn">8</span><small>knots</small></div>
+        </div>
+        <div class="slide">
+          <label for="wind">Try it: turn up the wind</label>
+          <input id="wind" type="range" min="4" max="32" value="8" aria-valuetext="8 knots, calm enough">
+        </div>
+        <button type="button" class="btn send" id="send" disabled>Message everyone booked</button>
+      </div>
+      <div class="dayhead">
+        <strong>Saturday at Gull Point Boat Hire</strong>
+        <span>Example shop with made-up bookings</span>
+      </div>
+      <div class="hours" aria-hidden="true"><div></div><div><span>9 am</span><span>11</span><span>1 pm</span><span>3</span></div></div>
+      <div id="rows"></div>
+      <div class="status">
+        <span id="status" role="status"></span>
+        <button type="button" class="link" id="reset" hidden>Reset the day</button>
+      </div>
+    </div>
+  </div>
+  <div class="waves" aria-hidden="true">
+    <svg viewBox="0 0 2400 44" preserveAspectRatio="none"><path d="M0 26Q75 8 150 26T300 26T450 26T600 26T750 26T900 26T1050 26T1200 26T1350 26T1500 26T1650 26T1800 26T1950 26T2100 26T2250 26T2400 26V44H0Z"/></svg>
+  </div>
+</div>
+
+<section id="booking">
+  <div class="wrap pair">
+    <div>
+      <div class="head">
+        <h2>Your customers book on your page</h2>
+        <p>They choose the boat, choose the time and pay the deposit by card. Try it here, then look at the board above.</p>
+      </div>
+      <ul class="after">
+        <li><h3>The boat is on your calendar</h3><p>Every booking sits on that boat's day, next to all the others.</p></li>
+        <li><h3>The deposit is paid up front</h3><p>Customers pay it by card while they book.</p></li>
+        <li><h3>You can see what's free</h3><p>One look shows which boats are out and when.</p></li>
+      </ul>
+    </div>
+
+    <div class="shop">
+      <div class="url">Example: Gull Point Boat Hire's booking page</div>
+      <form id="book">
+        <fieldset><legend>Pick a boat for Saturday</legend><div class="opts" id="boats"></div></fieldset>
+        <fieldset><legend>Pick a time</legend><div class="opts" id="times"></div></fieldset>
+        <button class="btn go" id="pay">Pay $30 deposit</button>
+        <p class="note">This is a demo. No card is asked for and nothing is charged. The $30 is an example amount.</p>
+        <p id="booked" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="gale" id="windy">
+  <div class="wrap pair">
+    <div>
+      <div class="head">
+        <h2>Too windy to go out? Tell everyone at once.</h2>
+        <p>You make the call. Press one button and everyone booked that day gets your message with a new date, so you don't have to work down a list of phone numbers.</p>
+      </div>
+      <a class="btn go" href="#start">Start the free month</a>
+    </div>
+    <div class="thread">
+      <p class="who">Example message to a customer</p>
+      <div class="msg">
+        <strong>Gull Point Boat Hire</strong>
+        Hi Priya, it's too windy to take the skiff out this Saturday. We'd like to move you to Sunday, same time.
+        <div class="offer">New date: Sunday, 9 to 11 am</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="price" id="price">
+  <div class="wrap pair">
+    <div>
+      <h2>One price for your whole dock</h2>
+      <div class="amount">$29<span>a month</span></div>
+      <ul class="terms">
+        <li>Up to 10 boats</li>
+        <li>First month free</li>
+        <li>No card needed to start</li>
+        <li>Online booking with card deposits, the boat calendar and windy-day messages</li>
+      </ul>
+    </div>
+
+    <div id="start">
+      <form id="signup" novalidate>
+        <h3>Start your free month</h3>
+        <div class="field">
+          <label for="shop">Shop name</label>
+          <input id="shop" name="shop" autocomplete="organization" aria-describedby="shop-err" required>
+          <p class="err" id="shop-err"></p>
+        </div>
+        <div class="field">
+          <label for="email">Your email</label>
+          <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-err" required>
+          <p class="err" id="email-err"></p>
+        </div>
+        <div class="field">
+          <label for="count">How many boats?</label>
+          <input id="count" name="boats" type="number" inputmode="numeric" min="1" max="10" aria-describedby="count-err" required>
+          <p class="err" id="count-err"></p>
+        </div>
+        <button class="btn" id="submit">Start the free month</button>
+        <p class="note">No card needed. $29 a month after the first month.</p>
+        <p id="result" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Tidewell: online bookings for small boat-rental shops</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // Put your sign-up URL here. It receives a POST with shop, email and boats.
+  const SIGNUP_URL = "";
+
+  const $ = id => document.getElementById(id);
+  const boats = ["Skiff 1", "Skiff 2", "Pontoon", "Kayak pair", "Sail dinghy"];
+  const slots = [[9, "9 to 11"], [11, "11 to 1"], [13, "1 to 3"], [15, "3 to 5"]];
+  const sample = () => [
+    [0, 9, 2, "Priya"], [0, 13, 4, "Marco"],
+    [1, 11, 2, "Dana"],
+    [2, 11, 4, "The Okafors"],
+    [3, 9, 2, "Lena"], [3, 15, 2, "Sam"],
+    [4, 13, 2, "Theo"]
+  ].map(([boat, start, len, name]) => ({ boat, start, len, name }));
+
+  let day = sample();
+  const sea = $("sea"), wind = $("wind"), send = $("send");
+  const clock = h => ((h + 11) % 12) + 1;
+  const blown = () => +wind.value >= 20;
+  const waiting = () => day.filter(b => !b.moved);
+
+  function drawBoard() {
+    $("rows").replaceChildren(...boats.map((name, i) => {
+      const row = document.createElement("div");
+      row.className = "row";
+      row.innerHTML = `<div class="boat">${name}</div><div class="track" role="list" aria-label="${name}"></div>`;
+      day.filter(b => b.boat === i).sort((a, b) => a.start - b.start).forEach(b => {
+        const tag = document.createElement("div");
+        const when = `${clock(b.start)} to ${clock(b.start + b.len)}`;
+        const sub = b.moved ? "Offered Sun" : when;
+        tag.className = "tag" + (b.moved ? " moved" : "") + (b.fresh ? " new" : "");
+        tag.setAttribute("role", "listitem");
+        tag.title = `${b.name}, ${when}${b.moved ? ", offered Sunday" : ""}`;
+        tag.style.left = (b.start - 9) * 12.5 + "%";
+        tag.style.width = `calc(${b.len * 12.5}% - 4px)`;
+        tag.innerHTML = `<b>${b.name}</b>${sub}`;
+        row.lastChild.append(tag);
+        b.fresh = false;
+      });
+      return row;
+    }));
+  }
+
+  function drawWind() {
+    const v = +wind.value, w = waiting().length;
+    $("kn").textContent = v;
+    wind.setAttribute("aria-valuetext", `${v} knots, ${blown() ? "too windy" : "calm enough"}`);
+    sea.classList.toggle("blown", blown());
+    document.querySelector(".waves svg").style.transform = `scaleY(${.35 + v / 32})`;
+    send.disabled = !blown() || !w;
+    send.textContent = !w ? "Everyone has been messaged" : blown() ? `Message all ${w} and offer Sunday` : "Message everyone booked";
+    $("status").textContent =
+      !w ? `${day.length} bookings messaged and offered Sunday at the same time.` :
+      blown() ? `Too windy. ${w} ${w === 1 ? "booking needs" : "bookings need"} a new date.` :
+      `${day.length} bookings today. In this demo, the button wakes at 20 knots. In your shop, you decide.`;
+    $("reset").hidden = w === day.length && day.length === sample().length;
+  }
+
+  function drawForm() {
+    const form = $("book");
+    const boat = +(form.boat ? form.boat.value : 1);
+    const free = (i, start) => !day.some(b => b.boat === i && start < b.start + b.len && start + 2 > b.start);
+    const chosen = form.time ? +form.time.value : 0;
+    const pick = slots.some(([s]) => s === chosen && free(boat, s)) ? chosen : (slots.find(([s]) => free(boat, s)) || [])[0];
+    const opt = (name, value, label, checked, off) =>
+      `<label class="opt"><input type="radio" name="${name}" value="${value}"${checked ? " checked" : ""}${off ? " disabled" : ""}><span>${label}</span></label>`;
+    if (!form.boat) $("boats").innerHTML = boats.map((n, i) => opt("boat", i, n, i === boat)).join("");
+    $("times").innerHTML = slots.map(([s, l]) => opt("time", s, l, s === pick, !free(boat, s))).join("");
+    $("pay").disabled = pick === undefined;
+    $("pay").textContent = pick === undefined ? "Fully booked. Pick another boat" : "Pay $30 deposit";
+  }
+
+  wind.addEventListener("input", drawWind);
+  send.addEventListener("click", () => {
+    day.forEach(b => b.moved = true);
+    drawBoard(); drawWind();
+    $("reset").focus({ preventScroll: true });
+  });
+  $("reset").addEventListener("click", () => {
+    day = sample(); wind.value = 8; $("booked").textContent = "";
+    drawBoard(); drawWind(); drawForm(); wind.focus({ preventScroll: true });
+  });
+  $("book").addEventListener("change", e => {
+    $("booked").textContent = "";
+    if (e.target.name === "boat") {
+      drawForm();
+    }
+  });
+  $("book").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = e.target;
+    if (!f.time.value) return;
+    const boat = +f.boat.value, start = +f.time.value;
+    day.push({ boat, start, len: 2, name: "You", fresh: true });
+    drawBoard(); drawWind(); drawForm();
+    $("booked").innerHTML = `Booked: ${boats[boat]}, ${clock(start)} to ${clock(start + 2)}. <a href="#top">See it on the board</a>`;
+  });
+
+  const signup = $("signup");
+  const checks = {
+    shop: v => v.trim() ? "" : "Enter your shop's name.",
+    email: (v, el) => v.trim() && el.validity.valid ? "" : "Enter an email address like name@yourshop.com.",
+    count: v => !(Number.isInteger(+v) && +v >= 1) ? "Enter how many boats you rent, from 1 to 10." :
+      +v > 10 ? "The $29 plan covers up to 10 boats." : ""
+  };
+  const check = id => {
+    const el = $(id), msg = checks[id](el.value, el);
+    $(id + "-err").textContent = msg;
+    el.setAttribute("aria-invalid", !!msg);
+    return !msg;
+  };
+  Object.keys(checks).forEach(id => $(id).addEventListener("input", () => {
+    if ($(id).getAttribute("aria-invalid") === "true") check(id);
+  }));
+  signup.addEventListener("submit", async e => {
+    e.preventDefault();
+    const bad = Object.keys(checks).filter(id => !check(id));
+    const out = $("result"), button = $("submit");
+    out.textContent = "";
+    if (bad.length) return $(bad[0]).focus();
+    if (!SIGNUP_URL) {
+      out.textContent = "Sign-up isn't connected on this preview yet, so nothing was sent.";
+      return;
+    }
+    button.disabled = true; button.textContent = "Sending…";
+    try {
+      const res = await fetch(SIGNUP_URL, { method: "POST", body: new FormData(signup) });
+      if (!res.ok) throw new Error(res.status);
+      signup.reset();
+      out.textContent = "Got it. Your details were sent.";
+    } catch {
+      out.textContent = "That didn't send. Check your connection and press the button again.";
+    }
+    button.disabled = false; button.textContent = "Start the free month";
+  });
+
+  drawBoard(); drawWind(); drawForm();
+})();
+</script>
+</body>
+</html>

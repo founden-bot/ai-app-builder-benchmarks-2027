@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewell · Saturday 11 July</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f2a38; --soft:#4a606c; --paper:#e9f0f2; --card:#fff; --line:#cfdde2;
+  --water:#10619c; --water-pale:#dceefa;
+  --late:#b23c06; --late-pale:#fdeadd;
+  --wind:#96165a; --wind-pale:#fae6f0;
+  --head:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.4 Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,.big{font-family:var(--head);font-weight:700;line-height:1.1}
+h2{font-size:22px}
+button,.btn{font:600 15px/1.2 Barlow,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
+button:hover,.btn:hover{filter:brightness(.95)}
+.solid{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid #e8a400;outline-offset:2px}
+
+header{background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:12px 20px}
+header h1{font-size:28px}
+.date{font-size:16px;color:#c4d6de}
+.clock{font:700 28px var(--head);margin-right:auto}
+.money{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.money b{font:700 28px var(--head)}
+.money span{color:#c4d6de;font-size:15px}
+
+main{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:16px;padding:16px 20px 32px;max-width:1760px;margin:0 auto;align-items:start}
+.panel{background:var(--card);border-radius:10px;border:1px solid var(--line)}
+.rail{display:grid;gap:16px}
+
+/* wind */
+.wind{background:var(--wind);color:#fff;border-color:var(--wind);padding:16px;position:relative;overflow:hidden}
+.wind h2{font-size:26px}
+.wind p{margin:4px 0 10px}
+.wind ul{list-style:none;margin-bottom:12px}
+.wind li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #ffffff45;font-size:15px}
+.wind li span:last-child{text-align:right;white-space:nowrap}
+.wind button{width:100%;background:#fff;color:var(--wind);border-color:#fff;font-size:17px;min-height:50px}
+
+/* next */
+.next{padding:16px}
+.latebox{margin:12px -4px 4px;padding:14px;background:var(--late-pale);border:2px solid var(--late);border-radius:8px}
+.latebox .tag{color:var(--late);font:700 20px var(--head)}
+.latebox .who{font:700 26px var(--head);margin-top:2px}
+.lane{display:flex;flex-direction:column}
+.nowlabel{position:relative;height:26px}
+.nowlabel span{position:absolute;top:6px;transform:translateX(-50%);color:var(--late);font-size:13px;font-weight:600;white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.acts .solid{flex:1 1 100%}
+.acts>*:not(.solid){flex:1}
+.up{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line);min-height:64px}
+.up:first-of-type{border-top:0}
+.up time{font:700 20px var(--head)}
+.up strong{display:block;font-weight:600}
+.up small{font-size:14px;color:var(--soft);display:block}
+.up small.w{color:var(--wind);font-weight:600}
+
+/* board */
+.board{padding:16px 16px 12px}
+.board-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:10px}
+.board-head h2{font-size:28px}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--soft)}
+.key i{display:inline-block;width:16px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.row,.axis{display:grid;grid-template-columns:220px minmax(0,1fr);gap:14px}
+.axis .hours{position:relative;height:24px;font-size:13px;color:var(--soft)}
+.hours span{position:absolute;transform:translateX(-50%)}
+.hours span:first-child{transform:none}
+.hours span:last-child{transform:translateX(-100%)}
+.row{border-top:1px solid var(--line);min-height:92px}
+.berth{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-content:center;align-items:center;padding:8px 0}
+.berth svg{width:30px;height:64px;grid-row:span 2;overflow:visible}
+.berth h3{font-size:19px}
+.state{font-size:14px;color:var(--soft);line-height:1.3}
+.state b{display:block;font-size:15px;color:var(--ink)}
+.is-out .state b{color:var(--water)} .is-late .state b{color:var(--late)}
+.berth button{grid-column:2;justify-self:start;margin-top:4px;font-size:14px}
+.is-out .berth{background:linear-gradient(90deg,var(--water-pale),transparent)}
+.track{position:relative;flex:1;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/9))}
+.gale{position:absolute;top:0;bottom:0;left:66.667%;right:0;background:var(--wind-pale);overflow:hidden;border-left:2px solid var(--wind)}
+.gale::before{content:"";position:absolute;inset:0 -80px 0 0;background:repeating-linear-gradient(168deg,transparent 0 13px,#96165a2e 13px 15px);animation:blow 2.4s linear infinite}
+@keyframes blow{from{transform:translateX(-77.3px)}to{transform:translateX(0)}}
+.nowline{position:absolute;top:0;bottom:0;width:2px;background:var(--late);z-index:1;pointer-events:none}
+.slot{position:absolute;top:50%;transform:translateY(-50%);height:58px;border-radius:6px;padding:8px 9px;overflow:hidden;white-space:nowrap;font-size:13px;line-height:1.35;z-index:2;border:2px solid var(--ink);background:#fff}
+.slot b{display:block;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.slot.done{background:#e3e9eb;border-color:#e3e9eb;color:var(--soft)}
+.slot.out{background:var(--water);border-color:var(--water);color:#fff}
+.slot.late{background:var(--late-pale);border:2px dashed var(--late);color:var(--late)}
+.slot.windy{border-color:var(--wind);color:var(--wind);box-shadow:0 0 0 2px #fff}
+.wlabel{font-size:13px;color:var(--wind);font-weight:600;text-align:right;padding-top:6px}
+.agenda{display:none}
+.fleet{display:none}
+
+dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(520px,100%);max-width:100%;border:0;padding:0;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:#0f2a3899}
+.d-head{position:sticky;top:0;background:var(--wind);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;z-index:2}
+.d-head button{background:transparent;color:#fff;border-color:#fff}
+.d-body{padding:16px;display:grid;gap:14px}
+.msg{padding:14px}
+.msg h3{font-size:21px}
+.msg .meta{font-size:14px;color:var(--soft);margin:2px 0 8px}
+textarea{width:100%;min-height:132px;font:400 16px/1.4 Barlow,system-ui,sans-serif;color:var(--ink);padding:10px;border:1px solid #8aa0aa;border-radius:6px;resize:vertical}
+.msg .acts{margin-top:8px}
+.msg .acts .solid{flex:1 1 auto}
+.sent{margin-top:8px;font-weight:600;color:var(--wind);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--soft)}
+
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:8px;padding:8px 8px 8px 16px;display:flex;gap:14px;align-items:center;width:max-content;max-width:calc(100% - 24px);z-index:9;box-shadow:0 6px 24px #0005}
+#toast[hidden]{display:none}
+#toast button{background:#fff;border-color:#fff}
+
+@media (max-width:1279px){
+  main{grid-template-columns:minmax(0,1fr)}
+  .rail{grid-template-columns:1fr 1fr;order:-1;align-items:start}
+}
+@media (max-width:759px){
+  header{padding:10px 14px;gap:2px 14px}
+  header h1{font-size:24px}
+  .clock{order:2;margin:0 0 0 auto}
+  .date{order:3;width:100%}
+  .money{order:4;width:100%;border-top:1px solid #ffffff30;padding-top:6px;margin-top:4px}
+  .money b{font-size:22px}
+  main{padding:10px 10px 90px;gap:10px;display:flex;flex-direction:column;align-items:stretch}
+  .rail{display:contents}
+  .fleet{order:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .fleet a{display:block;min-height:58px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 8px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.25}
+  .fleet b{display:block;font:700 16px var(--head)}
+  .fleet a.is-out{background:var(--water);border-color:var(--water);color:#fff}
+  .fleet a.is-late{background:var(--late-pale);border:2px solid var(--late);color:var(--late)}
+  .next{order:2} .wind{order:3} .board{order:4;padding:14px 12px}
+  .row,.axis{grid-template-columns:minmax(0,1fr);gap:0}
+  .axis>div:first-child{display:none}
+  .row{padding:6px 0 10px;scroll-margin-top:8px}
+  .is-out .berth{background:none}
+  .berth{grid-template-columns:22px minmax(0,1fr) auto}
+  .berth svg{width:22px;height:47px}
+  .berth button{grid-column:3;grid-row:1/span 2;align-self:center}
+  .track{flex:none;height:22px}
+  .nowlabel{display:none}
+  .slot{height:14px;padding:0;border-radius:3px}
+  .slot>*,.slot{font-size:0}
+  .agenda{display:block;list-style:none;margin-top:6px;font-size:15px}
+  .agenda li{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+  .agenda .done{color:var(--soft)} .agenda .windy{color:var(--wind);font-weight:600} .agenda .late{color:var(--late);font-weight:600}
+}
+@media (prefers-reduced-motion:reduce){.gale::before{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tidewell</h1>
+  <div class="date">Saturday 11 July</div>
+  <div class="clock" aria-label="Time now">13:20</div>
+  <div class="money"><b>$1,140</b><span>taken today: $830 payments + $310 deposits</span></div>
+</header>
+
+<main>
+  <nav class="fleet" id="fleet" aria-label="Boats now"></nav>
+
+  <section class="panel board" aria-labelledby="boats-title">
+    <div class="board-head">
+      <h2 id="boats-title"></h2>
+      <div class="key">
+        <span><i style="background:var(--water)"></i>Out</span>
+        <span><i style="border:2px solid var(--ink)"></i>Booked</span>
+        <span><i style="border:2px dashed var(--late)"></i>Late</span>
+        <span><i style="border:2px solid var(--wind);background:var(--wind-pale)"></i>Wind</span>
+        <span><i style="background:#dbe3e6"></i>Returned</span>
+      </div>
+    </div>
+    <div class="axis" aria-hidden="true"><div></div><div class="hours" id="hours"></div></div>
+    <div id="rows"></div>
+    <div class="axis" aria-hidden="true"><div></div><div class="nowlabel"><span style="left:48.15%">Now 13:20</span></div></div>
+    <div class="axis" aria-hidden="true"><div></div><div class="wlabel">Wind warning 15:00 onwards</div></div>
+  </section>
+
+  <aside class="rail">
+    <section class="panel next" id="next" aria-label="Who is next"></section>
+    <section class="panel wind" id="wind" aria-label="Wind warning"></section>
+  </aside>
+</main>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="d-head"><h2 id="sheet-title">Wind messages</h2><button type="button" data-close>Close</button></div>
+  <div class="d-body" id="msgs"></div>
+</dialog>
+<div id="toast" role="status" hidden><span></span><button type="button" data-undo>Undo</button></div>
+
+<script>
+// Sample data. The desk clock is fixed at 13:20; phone numbers are fictional 555-01xx.
+const NOW = 13 + 20/60, WIND = 15, OPEN = 9, CLOSE = 18;
+const BOATS = ['Kayak 1','Kayak 2','Dinghy 1','Dinghy 2','Pedal boat','Motorboat'];
+const B = [
+  {id:1,boat:0,name:'Priya Shah',s:9,e:11,st:'done'},
+  {id:2,boat:5,name:'Tom Becker',s:9.5,e:11.5,st:'done'},
+  {id:3,boat:2,name:'Hannah Cole',s:10,e:12,st:'done'},
+  {id:4,boat:1,name:'Lena Fischer',s:12,e:14,st:'out'},
+  {id:5,boat:4,name:'Marco Ruiz',s:12.5,e:14,st:'out'},
+  {id:6,boat:5,name:'Dan Okafor',s:13,e:14.5,st:'late',tel:'+12075550118'},
+  {id:7,boat:3,name:'Sofia Marin',s:14,e:16,st:'booked',tel:'+12075550142'},
+  {id:8,boat:0,name:'James Whitford',s:15,e:17,st:'booked',tel:'+12075550167'},
+  {id:9,boat:2,name:'Aisha Khan',s:16,e:18,st:'booked',tel:'+12075550193'}
+];
+
+const $ = s => document.querySelector(s);
+const t = h => String(Math.floor(h)).padStart(2,'0') + ':' + String(Math.round(h%1*60)).padStart(2,'0');
+const pct = h => (h-OPEN)/(CLOSE-OPEN)*100;
+const first = b => b.name.split(' ')[0];
+const windy = b => b.e > WIND && b.st !== 'done';
+const hit = () => B.filter(windy).sort((a,b)=>a.s-b.s);
+let undoState = null, timer;
+
+const draft = b => b.s < WIND
+  ? `Hi ${first(b)}, it's Tidewell. There's a wind warning from 15:00 today and your ${BOATS[b.boat].toLowerCase()} is booked ${t(b.s)}–${t(b.e)}. Could you be back by 15:00, or shall we move you to another time? Please reply to this text.`
+  : `Hi ${first(b)}, it's Tidewell. There's a wind warning from 15:00 today, which affects your ${BOATS[b.boat].toLowerCase()} booking at ${t(b.s)}. Reply and we'll find you an earlier time or another day.`;
+B.forEach(b => { if (windy(b)) b.text = draft(b); });
+
+// Hull seen from above: solid when the boat is at the dock, dashed empty berth when it is out.
+function hull(i, out){
+  const shape = [
+    'M15 2C23 14 25 24 25 32S23 50 15 62C7 50 5 40 5 32S7 14 15 2Z',
+    null,
+    'M15 3C26 16 28 30 27 44L25 60H5L3 44C2 30 4 16 15 3Z',
+    null,
+    'M6 8Q15 2 24 8Q29 32 24 58H6Q1 32 6 8Z',
+    'M15 2C25 12 27 22 27 34V58H3V34C3 22 5 12 15 2Z'];
+  const d = shape[i] || shape[i-1];
+  const inside = [
+    '<ellipse cx="15" cy="34" rx="5" ry="8"/>', null,
+    '<path d="M5 30H25M4 45H26"/>', null,
+    '<path d="M15 9V56M6 34H24"/>',
+    '<path d="M7 28H23M9 42H21"/><rect x="11" y="56" width="8" height="8" fill="#0f2a38"/>'];
+  const det = inside[i] || inside[i-1];
+  return `<svg viewBox="0 0 30 64" aria-hidden="true">${out
+    ? `<path d="${d}" fill="none" stroke="#10619c" stroke-width="1.8" stroke-dasharray="4 4"/>`
+    : `<path d="${d}" fill="#0f2a38"/><g fill="none" stroke="#fff" stroke-width="2">${det}</g>`}</svg>`;
+}
+
+function boatState(i){
+  const mine = B.filter(b=>b.boat===i);
+  const out = mine.find(b=>b.st==='out');
+  const late = mine.find(b=>b.st==='late');
+  const nxt = mine.filter(b=>b.st==='booked').sort((a,b)=>a.s-b.s)[0];
+  if (out) return {cls:'is-out', out, head:'Out · back '+t(out.e), sub:out.name, short:'Out to '+t(out.e)};
+  if (late) return {cls:'is-late', head:'In · waiting', sub:late.name+' is late', short:'Held, late'};
+  if (nxt) return {cls:'', head:'In · free to '+t(nxt.s), sub:'Next: '+first(nxt), short:'In to '+t(nxt.s)};
+  return {cls:'', head:'In · free', sub:'No more bookings', short:'In, free'};
+}
+
+function render(){
+  const states = BOATS.map((_,i)=>boatState(i));
+  const nOut = states.filter(s=>s.out).length;
+  $('#boats-title').textContent = `${nOut} ${nOut===1?'boat':'boats'} out, ${6-nOut} in`;
+
+  $('#fleet').innerHTML = states.map((s,i)=>`<a href="#boat-${i}" class="${s.cls}"><b>${BOATS[i]}</b>${s.short}</a>`).join('');
+
+  $('#rows').innerHTML = states.map((s,i)=>{
+    const mine = B.filter(b=>b.boat===i).sort((a,b)=>a.s-b.s);
+    const cls = b => b.st==='booked' ? (windy(b)?'windy':'booked') : b.st;
+    const word = b => ({done:'returned',out:'out now',late:'late',booked:windy(b)?'wind':'booked'})[b.st];
+    return `<div class="row ${s.cls}" id="boat-${i}">
+      <div class="berth">${hull(i,!!s.out)}<h3>${BOATS[i]}</h3><div class="state"><b>${s.head}</b>${s.sub}</div>
+        ${s.out?`<button type="button" data-back="${s.out.id}" aria-label="${BOATS[i]} is back">Back in</button>`:''}</div>
+      <div class="lane">
+        <div class="track">
+          <div class="gale"></div><div class="nowline" style="left:${pct(NOW)}%"></div>
+          ${mine.map(b=>`<div class="slot ${cls(b)}" style="left:calc(${pct(b.s)}% + 1px);width:calc(${pct(b.e)-pct(b.s)}% - 3px)" title="${b.name}, ${t(b.s)}–${t(b.e)}, ${word(b)}"><b>${b.name}</b>${t(b.s)}–${t(b.e)}</div>`).join('')}
+        </div>
+        <ul class="agenda">${mine.map(b=>`<li class="${cls(b)}"><span>${t(b.s)}–${t(b.e)} ${b.name}</span><span>${word(b)}</span></li>`).join('')}</ul>
+      </div></div>`;
+  }).join('');
+
+  const late = B.filter(b=>b.st==='late');
+  const later = B.filter(b=>b.st==='booked').sort((a,b)=>a.s-b.s);
+  $('#next').innerHTML = `<h2>Who's next</h2>` +
+    late.map(b=>`<div class="latebox">
+      <div class="tag">20 minutes late</div>
+      <div class="who">${b.name}</div>
+      <div>${BOATS[b.boat]}, ${t(b.s)}–${t(b.e)}</div>
+      <div class="acts">
+        <button type="button" class="solid" data-in="${b.id}">${first(b)} is here, send out</button>
+        <a class="btn" href="tel:${b.tel}">Call</a>
+        <a class="btn" href="sms:${b.tel}?&body=${encodeURIComponent(`Hi ${first(b)}, it's Tidewell. Your motorboat was booked for 13:00 and is waiting. Are you on your way?`)}">Text</a>
+      </div></div>`).join('') +
+    later.map((b,i)=>`<div class="up"><time>${t(b.s)}</time><div><strong>${b.name}</strong><small>${BOATS[b.boat]} to ${t(b.e)}</small>${windy(b)?`<small class="w">${b.sent?'Wind, messaged':'Wind, not messaged'}</small>`:''}</div>
+      ${i===0?`<button type="button" data-in="${b.id}" aria-label="Check in ${b.name}">Check in</button>`:'<span></span>'}</div>`).join('') +
+    (!late.length && !later.length ? '<p class="note">No more arrivals today.</p>' : '');
+
+  const w = hit(), left = w.filter(b=>!b.sent).length;
+  $('#wind').innerHTML = `<h2>Wind warning from 15:00</h2>
+    <p>${w.length} ${w.length===1?'booking runs':'bookings run'} into it.</p>
+    <ul>${w.map(b=>`<li><span><strong>${b.name}</strong><br>${BOATS[b.boat]}, ${t(b.s)}–${t(b.e)}</span><span>${b.sent?'Messaged':'Not yet'}</span></li>`).join('')}</ul>
+    <button type="button" data-open>${left ? `Message ${left===w.length?'all ':''}${left} ${left===1?'booking':'bookings'}` : 'All messaged. Review'}</button>`;
+}
+
+function renderSheet(){
+  $('#msgs').innerHTML = `<p class="note">Edit any message, then open it in your texting app and press send there. No texting app on this computer? Copy the text and mark it sent.</p>` +
+    hit().map(b=>`<article class="panel msg">
+      <h3>${b.name}</h3>
+      <div class="meta">${BOATS[b.boat]}, ${t(b.s)}–${t(b.e)} · ${b.tel}</div>
+      <textarea data-text="${b.id}" aria-label="Message to ${b.name}">${b.text.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</textarea>
+      ${b.sent
+        ? `<div class="sent"><span>Marked as messaged at 13:20</span><button type="button" data-unsend="${b.id}">Not sent</button></div>`
+        : `<div class="acts"><a class="btn solid" data-sms="${b.id}" href="sms:${b.tel}">Text ${first(b)}</a>
+           <button type="button" data-copy="${b.id}">Copy text</button>
+           <button type="button" data-mark="${b.id}">Mark sent</button></div>`}
+    </article>`).join('');
+}
+
+function toast(msg, undo){
+  const el = $('#toast');
+  el.querySelector('span').textContent = msg;
+  el.querySelector('button').hidden = !undo;
+  el.style.minHeight = '60px';
+  el.hidden = false;
+  clearTimeout(timer);
+  timer = setTimeout(()=>el.hidden = true, 7000);
+}
+function change(id, st, msg){
+  const b = B.find(x=>x.id===id);
+  undoState = {b, st:b.st};
+  b.st = st; render(); toast(msg(b), true);
+}
+const get = id => B.find(x=>x.id===+id);
+const setSent = (b,v) => { b.sent = v; render(); renderSheet(); };
+
+document.addEventListener('input', e=>{ if (e.target.dataset.text) get(e.target.dataset.text).text = e.target.value; });
+document.addEventListener('click', e=>{
+  const el = e.target.closest('button,a'); if (!el) return;
+  const d = el.dataset;
+  if (d.in) change(+d.in,'out',b=>`${b.name} is out on ${BOATS[b.boat]}`);
+  else if (d.back) change(+d.back,'done',b=>`${BOATS[b.boat]} is back in`);
+  else if ('undo' in d && undoState){ undoState.b.st = undoState.st; undoState = null; $('#toast').hidden = true; render(); }
+  else if ('open' in d){ $('#toast').hidden = true; renderSheet(); $('#sheet').showModal(); }
+  else if ('close' in d) $('#sheet').close();
+  else if (d.sms){
+    const b = get(d.sms);
+    el.href = `sms:${b.tel}?&body=${encodeURIComponent(b.text)}`;
+    setTimeout(()=>setSent(b,true), 300);
+  }
+  else if (d.mark) setSent(get(d.mark), true);
+  else if (d.unsend) setSent(get(d.unsend), false);
+  else if (d.copy){
+    const area = $(`textarea[data-text="${d.copy}"]`);
+    const fallback = () => { area.select(); el.textContent = document.execCommand('copy') ? 'Copied' : 'Press Ctrl/⌘ C'; };
+    navigator.clipboard ? navigator.clipboard.writeText(area.value).then(()=>el.textContent='Copied', fallback) : fallback();
+  }
+});
+
+$('#hours').innerHTML = Array.from({length:10},(_,i)=>`<span style="left:${i/9*100}%">${t(OPEN+i)}</span>`).join('');
+render();
+</script>
+</body>
+</html>

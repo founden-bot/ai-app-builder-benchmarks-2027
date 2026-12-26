@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewell: online booking for small boat-rental shops</title>
+<meta name="description" content="Customers book a boat and pay a deposit on your shop's page. You see every boat's day on one calendar. $29 a month for up to 10 boats, first month free, no card needed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#08262f; --deep:#0b3c49; --lake:#13687a; --shallow:#bfe3e4; --sky:#e3f2f4; --hull:#fbfdfd;
+  --vest:#ff6b2c;            /* life-jacket orange: only for "press here" */
+  --flag:#ffd23f;            /* weather pennant */
+  --muted:#46646c; --line:#c9dde0;
+  --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:Barlow,system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:500 17px/1.5 var(--body);color:var(--ink);background:var(--hull);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.98;text-wrap:balance}
+h1{font-size:clamp(46px,6.6vw,92px)}
+h2{font-size:clamp(38px,4.6vw,62px)}
+h3{font-size:28px}
+p{text-wrap:pretty}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 36px);margin-inline:auto}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px var(--flag)}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;border-radius:10px;background:var(--vest);color:var(--ink);font-weight:700;font-size:19px;text-decoration:none;box-shadow:0 4px 0 #a83c0c}
+.cta:active{transform:translateY(3px);box-shadow:0 1px 0 #a83c0c}
+.cta:disabled{background:#d5e2e4;box-shadow:none;color:var(--muted)}
+
+header{background:var(--sky)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:76px}
+.logo{font:800 30px/1 var(--display);text-decoration:none;display:flex;align-items:center;gap:9px}
+.logo svg{width:34px;height:22px}
+header .cta{min-height:44px;font-size:16px;padding:0 16px;box-shadow:none}
+
+/* ---------- hero ---------- */
+.hero{background:var(--sky);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;padding:30px 0 130px;position:relative;z-index:2}
+.hero p.lead{font-size:21px;max-width:33em;margin:22px 0 28px}
+.terms{margin-top:18px;font-size:16px;color:var(--deep)}
+.hero canvas{position:absolute;left:0;bottom:0;width:100%;height:150px;display:block}
+
+.phone{background:var(--ink);border-radius:38px;padding:10px;width:min(360px,100%);justify-self:center;box-shadow:0 30px 50px -20px rgba(8,38,47,.45)}
+.screen{background:#fff;border-radius:29px;padding:18px 18px 20px}
+.url{font-size:13px;color:var(--muted);text-align:center;background:var(--sky);border-radius:20px;padding:5px;margin-bottom:14px}
+.screen h3{margin-bottom:2px}
+.screen .day{font-size:14px;color:var(--muted);margin-bottom:12px}
+fieldset{border:0;margin-bottom:12px;min-width:0}
+legend{font-size:14px;font-weight:700;margin-bottom:6px}
+.opts{display:grid;gap:6px}
+.opts.times{grid-template-columns:1fr 1fr}
+.opt{min-height:44px;border:2px solid var(--line);border-radius:10px;background:#fff;padding:4px 11px;text-align:left;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.times .opt{justify-content:center}
+.opt[aria-pressed="true"]{border-color:var(--lake);background:var(--shallow);font-weight:700}
+.opt:disabled{color:#7a9298;background:#f0f5f6;text-decoration:line-through;border-color:#f0f5f6}
+.screen .cta{width:100%;font-size:17px;padding:0 10px;margin-top:4px}
+.said{font-size:14px;min-height:44px;margin-top:12px;text-align:center}
+.said a{font-weight:700;display:inline-block;padding:4px 0}
+
+/* ---------- day board ---------- */
+section.pad{padding:96px 0}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:38px}
+.intro p{font-size:19px;color:var(--muted);max-width:32em}
+.board{border:3px solid var(--ink);border-radius:16px;overflow:hidden;background:#fff}
+.boardhead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;background:var(--ink);color:#fff;padding:14px 18px}
+.boardhead strong{font:700 24px/1.1 var(--display)}
+.row{display:grid;grid-template-columns:170px repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.row>*{min-height:66px;border-left:1px solid var(--line);padding:5px}
+.row>:first-child{border-left:0;padding:8px 16px;display:flex;flex-direction:column;justify-content:center;font-weight:700;line-height:1.2}
+.row small{font-weight:500;font-size:13px;color:var(--muted)}
+.row.hours>*{min-height:40px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--muted)}
+.row.hours{border-top:0}
+.bk{height:100%;border-radius:8px;background:var(--deep);color:#fff;padding:6px 10px;font-size:15px;line-height:1.2;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.bk small{color:var(--shallow);font-size:12px}
+.bk.new{animation:drop .7s cubic-bezier(.2,1.6,.4,1);background:var(--lake)}
+.bk.new small{color:#fff}
+.bk.moved{background:repeating-linear-gradient(135deg,#fff3c4 0 8px,#ffe58a 8px 16px);color:var(--ink)}
+.bk.moved small{color:var(--ink);font-weight:600}
+@keyframes drop{from{transform:translateY(-16px) scale(1.08);opacity:0}}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+
+/* ---------- wind ---------- */
+.windy{background:var(--ink);color:#fff;position:relative}
+.sea{position:relative;height:330px;overflow:hidden;background:#9fd3dc;transition:background .6s}
+.sea canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sea .wrap{position:relative;z-index:2;padding-top:56px;color:var(--ink);transition:color .4s}
+.sea h2{max-width:11em}
+.rough .sea{background:#47606a}
+.rough .sea .wrap{color:#fff}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:48px 0 88px}
+.controls p{color:var(--shallow)}
+.reading{font:800 76px/1 var(--display);margin-top:26px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.reading span{font:600 18px var(--body)}
+.rough .reading{color:var(--flag)}
+input[type=range]{width:100%;height:44px;accent-color:var(--flag);margin:6px 0}
+.windy .cta{width:100%;margin-top:14px;min-height:68px;font-size:20px;text-align:center;padding:8px 18px}
+.windy .cta:disabled{background:#1d4651;color:#b9d3d7}
+.reset{background:none;border:0;color:#fff;text-decoration:underline;min-height:44px;margin-top:8px}
+.msgs{display:flex;flex-direction:column;gap:10px;align-content:start;max-height:430px;overflow:auto}
+.msg{background:#fff;color:var(--ink);border-radius:18px 18px 18px 4px;padding:12px 16px;font-size:16px;max-width:430px;animation:in .4s both}
+.msg b{display:block;font-size:13px;color:var(--lake)}
+.empty{border:2px dashed #3d6873;border-radius:16px;padding:28px;color:var(--shallow)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+
+/* ---------- price ---------- */
+.price{display:grid;grid-template-columns:auto 1fr;gap:72px;align-items:center}
+.big{font:800 clamp(150px,19vw,250px)/.8 var(--display);color:var(--deep)}
+.big sup{font-size:.36em;vertical-align:top;position:relative;top:.1em}
+.per{font:700 30px/1.1 var(--display);margin-top:16px}
+.dock{margin-top:28px}
+.slips{display:grid;grid-template-columns:repeat(5,1fr);row-gap:0;background:var(--shallow);border-radius:14px;padding:0 10px}
+.slip{height:104px;display:flex;justify-content:center;align-items:center;border-inline:3px solid #a9815a}
+.slip:nth-child(-n+5){border-bottom:9px solid #a9815a}
+.slip i{width:46%;max-width:42px;height:76px;background:var(--deep);border-radius:50% 50% 8px 8px/48% 48% 8px 8px;opacity:.12;transition:opacity .25s,transform .25s}
+.slip:nth-child(n+6) i{border-radius:8px 8px 50% 50%/8px 8px 48% 48%}
+.slip i.on{opacity:1}
+.dock label{display:block;font-weight:700;margin-top:18px}
+.dock input{accent-color:var(--lake)}
+
+/* ---------- signup ---------- */
+.start{background:var(--shallow);padding:88px 0}
+.start .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.start p{margin-top:18px;font-size:19px;max-width:27em}
+form{background:#fff;border-radius:18px;padding:26px;display:grid;gap:14px}
+form label{font-weight:700;font-size:15px;display:grid;gap:5px}
+form input{min-height:50px;border:2px solid var(--line);border-radius:10px;padding:0 14px;font-size:17px;font-weight:500;width:100%}
+#formsaid{font-size:15px;font-weight:600;text-align:center}
+footer{background:var(--ink);color:var(--shallow);padding:28px 0;font-size:15px}
+
+@media (max-width:860px){
+  .hero .wrap,.intro,.controls,.price,.start .wrap{grid-template-columns:minmax(0,1fr);gap:36px}
+  .hero .wrap{padding-bottom:110px}
+  .hero canvas{height:120px}
+  .intro{gap:16px}
+  section.pad{padding:68px 0}
+  .row{grid-template-columns:78px repeat(4,minmax(0,1fr))}
+  .row>*{padding:3px}
+  .row>:first-child{padding:6px 8px;font-size:14px}
+  .row small{display:none}
+  .row.hours>*{font-size:12px}
+  .bk{padding:4px 5px;font-size:13px}
+  .bk small{display:none}
+  .bk.moved small{display:block;line-height:1.1}
+  .sea{height:340px}
+  .sea .wrap{padding-top:40px}
+  .price{text-align:left}
+}
+@media (max-width:400px){header .logo{font-size:26px}header .cta{font-size:15px;padding:0 12px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 34 22" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M2 7q5-6 10 0t10 0t10 0M2 17q5-6 10 0t10 0t10 0"/></svg>Tidewell</a>
+    <a class="cta" href="#start">Start free month</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Let them book the boat while you’re out on the dock.</h1>
+      <p class="lead">Tidewell is online booking for small boat-rental shops. Customers pick a boat and a time on your shop’s own page and pay a deposit by card. You see every boat’s day on one calendar.</p>
+      <a class="cta" href="#start">Start your free month</a>
+      <p class="terms">No card needed. Then $29 a month for up to 10 boats.</p>
+    </div>
+
+    <div class="phone" aria-label="Demo of a shop's booking page">
+      <div class="screen">
+        <div class="url">Your shop’s booking page (try it)</div>
+        <h3>Rent a boat</h3>
+        <div class="day">Saturday at an example shop</div>
+        <fieldset><legend>Boat</legend><div class="opts" id="boats"></div></fieldset>
+        <fieldset><legend>Time</legend><div class="opts times" id="times"></div></fieldset>
+        <button class="cta" id="pay" type="button"></button>
+        <div class="said" id="said" aria-live="polite">A demo: nothing is charged.</div>
+      </div>
+    </div>
+  </div>
+  <canvas id="heroSea" aria-hidden="true"></canvas>
+</div>
+
+<section class="pad" id="calendar">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Every boat’s day, on one calendar</h2>
+      <p>See what’s out, what’s free and who is coming next. Book a boat on the phone above and it lands here, in its boat and time.</p>
+    </div>
+    <div class="board">
+      <div class="boardhead"><strong>Saturday</strong><span id="tally" aria-live="polite"></span></div>
+      <div id="board"></div>
+    </div>
+    <p class="note">Example shop, boats, names and deposits.</p>
+  </div>
+</section>
+
+<section class="windy" id="wind">
+  <div class="sea">
+    <canvas id="windSea" aria-hidden="true"></canvas>
+    <div class="wrap"><h2>Too windy? Tell the whole day with one button.</h2></div>
+  </div>
+  <div class="wrap controls">
+    <div>
+      <p>Drag the wind up and watch the lake. You decide when it’s too strong. Then Tidewell messages everyone booked that day and offers them a new date.</p>
+      <div class="reading"><b id="mph">8</b> mph <span id="mood">Good day on the water</span></div>
+      <input type="range" id="windR" min="0" max="35" value="8" aria-label="Wind speed in miles per hour, demo">
+      <button class="cta" id="send" type="button" disabled></button>
+      <button class="reset" id="reset" type="button" hidden>Reset the demo</button>
+    </div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="pad">
+  <div class="wrap price">
+    <div>
+      <div class="big"><sup>$</sup>29</div>
+      <div class="per">a month, for up to 10 boats</div>
+    </div>
+    <div>
+      <h2>One price for the whole dock</h2>
+      <p style="margin-top:14px;font-size:19px">Your first month is free and you don’t need a card to start it.</p>
+      <div class="dock">
+        <div class="slips" id="slips" aria-hidden="true"></div>
+        <label for="fleet" id="fleetSaid" aria-live="polite"></label>
+        <input type="range" id="fleet" min="1" max="10" value="6">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="start" id="start">
+  <div class="wrap">
+    <div>
+      <h2>Start your free month</h2>
+      <p>Put your boats online and see your first bookings on the calendar. Free for a month, no card needed, then $29 a month for up to 10 boats.</p>
+    </div>
+    <form id="form">
+      <label>Shop name<input name="shop" autocomplete="organization" required></label>
+      <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+      <button class="cta" type="submit">Start my free month</button>
+      <div id="formsaid" role="status">No card needed.</div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Tidewell. Online booking for small boat-rental shops.</div></footer>
+
+<script>
+/* Set this to the real sign-up address before publishing. While it is empty the form sends nothing and says so. */
+const SIGNUP_URL = '';
+
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- one set of demo bookings drives the phone, calendar and messages ---------- */
+const BOATS = [
+  {name:'Pontoon', short:'Pontoon', seats:'8 seats', dep:60},
+  {name:'Fishing skiff', short:'Skiff', seats:'4 seats', dep:40},
+  {name:'Sailboat', short:'Sail', seats:'4 seats', dep:50},
+  {name:'Canoe', short:'Canoe', seats:'3 seats', dep:20},
+  {name:'Tandem kayak', short:'Kayak', seats:'2 seats', dep:20}
+];
+const TIMES = ['10–12','12–2','2–4','4–6'];
+const START = [[0,0,'Dana'],[0,2,'Marcus'],[1,0,'Priya'],[2,2,'Theo'],[3,1,'June'],[4,0,'Sam'],[4,3,'Ana']]
+  .map(([b,t,who]) => ({b,t,who}));
+let books = START.map(x => ({...x})), boat = 1, time = null;
+const taken = (b,t) => books.find(k => k.b===b && k.t===t);
+
+function el(tag, cls, html){ const e = document.createElement(tag); if(cls) e.className = cls; if(html!=null) e.innerHTML = html; return e; }
+
+function drawPhone(){
+  if(time===null || taken(boat,time)) { const f = TIMES.findIndex((_,t)=>!taken(boat,t)); time = f<0 ? null : f; }
+  $('boats').replaceChildren(...[0,1,2].map(i => {
+    const b = el('button','opt',`<span>${BOATS[i].name}</span><span>${BOATS[i].seats}</span>`);
+    b.type='button'; b.setAttribute('aria-pressed', i===boat);
+    b.onclick = () => { boat=i; time=null; drawPhone(); $('boats').children[i].focus(); };
+    return b;
+  }));
+  $('times').replaceChildren(...TIMES.map((label,t) => {
+    const full = !!taken(boat,t), b = el('button','opt',label);
+    b.type='button'; b.disabled=full; b.setAttribute('aria-pressed', t===time);
+    if(full) b.setAttribute('aria-label', label+', already booked');
+    b.onclick = () => { time=t; drawPhone(); $('times').children[t].focus(); };
+    return b;
+  }));
+  $('pay').disabled = time===null;
+  $('pay').textContent = time===null ? 'Fully booked' : `Pay $${BOATS[boat].dep} deposit by card`;
+}
+
+function drawBoard(fresh){
+  const hours = el('div','row hours', '<div></div>' + TIMES.map(t=>`<div>${t}</div>`).join(''));
+  const rows = BOATS.map((b,i) => el('div','row',
+    `<div><span class="full">${innerWidth<=860?b.short:b.name}</span><small>${b.seats}</small></div>` +
+    TIMES.map((_,t) => {
+      const k = taken(i,t);
+      if(!k) return '<div></div>';
+      return `<div><div class="bk${k.moved?' moved':k===fresh?' new':''}">${k.who}<small>${k.moved?'New date':'Deposit paid'}</small></div></div>`;
+    }).join('')));
+  $('board').replaceChildren(hours, ...rows);
+  $('tally').textContent = `${books.length} booked, ${20-books.length} open`;
+}
+
+$('pay').onclick = () => {
+  const k = {b:boat, t:time, who:'You'};
+  books.push(k);
+  const label = `${BOATS[boat].name}, ${TIMES[time]}`;
+  time = null; drawBoard(k); drawPhone(); drawWind();
+  $('said').innerHTML = `Booked: ${label}. <a href="#calendar">See it on the calendar</a>`;
+};
+
+/* ---------- wind day ---------- */
+let wind = 8, shown = 8;
+const waiting = () => books.filter(k => !k.moved);
+function drawWind(){
+  const rough = wind >= 20, n = waiting().length, sent = books.length - n;
+  $('wind').classList.toggle('rough', rough);
+  $('mph').textContent = wind;
+  $('mood').textContent = rough ? 'Too windy for small boats' : wind>=13 ? 'Getting choppy' : 'Good day on the water';
+  $('send').disabled = !rough || !n;
+  $('send').textContent = !n ? 'Everyone has been offered Sunday' : rough ? `Message ${n} ${n===1?'booking':'bookings'} and offer Sunday` : sent ? 'Turn the wind up to message the rest' : 'Turn the wind up to try the button';
+  $('reset').hidden = !sent && books.length===START.length;
+  if(!sent) $('msgs').replaceChildren(el('div','empty', `${n} bookings on Saturday. Their messages will show up here.`));
+}
+$('windR').oninput = e => { wind = +e.target.value; drawWind(); if(calm){ shown = wind; seas.forEach(s=>s.paint(0)); } };
+$('send').onclick = () => {
+  const list = waiting().sort((a,b)=>a.t-b.t);
+  if(!$('msgs').querySelector('.msg')) $('msgs').replaceChildren();
+  list.forEach((k,i) => {
+    k.moved = true;
+    const to = el('b'); to.textContent = 'To ' + (k.who==='You' ? 'you' : k.who);
+    const m = el('div','msg'); m.append(to, `It’s too windy to take the ${BOATS[k.b].name.toLowerCase()} out on Saturday. Can we move you to Sunday, ${TIMES[k.t]}?`);
+    m.style.animationDelay = i*.11+'s';
+    $('msgs').append(m);
+  });
+  drawBoard(); drawWind();
+  $('reset').focus();
+};
+$('reset').onclick = () => {
+  books = START.map(x=>({...x})); time=null; wind=shown=8; $('windR').value=8;
+  $('said').textContent = 'A demo: nothing is charged.';
+  drawBoard(); drawPhone(); drawWind(); if(calm) seas.forEach(s=>s.paint(0)); $('windR').focus();
+};
+
+/* ---------- water ---------- */
+function makeSea(canvas, opts){
+  const g = canvas.getContext('2d'); let w=0, h=0, phase=0, visible=true;
+  const size = () => { const d = Math.min(devicePixelRatio||1, 2); w = canvas.clientWidth; h = canvas.clientHeight; canvas.width = w*d; canvas.height = h*d; g.setTransform(d,0,0,d,0,0); };
+  const wave = (x, base, amp, len, off) => base + Math.sin(x/len + off)*amp + Math.sin(x/(len*.43) - off*1.7)*amp*.35;
+  function hull(x, y, tilt, mast, flagWind, t){
+    g.save(); g.translate(x,y); g.rotate(tilt);
+    if(mast){
+      g.strokeStyle='#08262f'; g.lineWidth=3; g.beginPath(); g.moveTo(0,0); g.lineTo(0,-92); g.stroke();
+      /* pennant hangs in a calm and flies flat in a blow */
+      const lift = Math.min(1, flagWind/26), fl = 38, ex = fl*(.3+.7*lift), ey = 30*(1-lift) + Math.sin(t*7)*4*lift;
+      g.fillStyle='#ffd23f'; g.beginPath(); g.moveTo(1,-92); g.lineTo(ex,-84+ey); g.lineTo(1,-74); g.fill();
+    }
+    g.fillStyle='#fbfdfd'; g.beginPath(); g.moveTo(-42,-14); g.lineTo(46,-14); g.quadraticCurveTo(36,9,12,10); g.lineTo(-30,10); g.closePath(); g.fill();
+    g.fillStyle='#08262f'; g.fillRect(-42,-15,88,4);
+    g.restore();
+  }
+  function paint(dt){
+    const v = opts.speed(), t = phase += dt*(.5+v/11);
+    g.clearRect(0,0,w,h);
+    const amp = 3 + v*.55, base = h - opts.depth;
+    const layer = (lift, color, a, len, off) => {
+      g.fillStyle=color; g.beginPath(); g.moveTo(0,h);
+      for(let x=0;x<=w+8;x+=8) g.lineTo(x, wave(x, base+lift, a, len, off));
+      g.lineTo(w,h); g.fill();
+    };
+    layer(0, v>=20?'#2f6572':'#3d95a3', amp*.7, 70, t);
+    const at = w<600 ? [.2,.72] : [.56,.72,.9];
+    at.forEach((p,i) => {
+      const x=w*p, len=55, off=t*1.3+i, y=wave(x, base+22, amp, len, off);
+      const slope = Math.atan2(wave(x+20,base+22,amp,len,off)-wave(x-20,base+22,amp,len,off), 40);
+      hull(x, y, slope*.8, i===1 || (w<600 && i===0), v, t);
+    });
+    layer(30, opts.front(v), amp, 55, t*1.3+2);
+    if(v>=18){ g.strokeStyle='rgba(255,255,255,.55)'; g.lineWidth=2;
+      for(let i=0;i<16;i++){ const x=((i*211 + phase*260)%(w+120))-60, y=30+(i*67)%Math.max(40,base-60); g.beginPath(); g.moveTo(x,y); g.lineTo(x+v*1.4,y); g.stroke(); }
+    }
+  }
+  size();
+  new ResizeObserver(()=>{ size(); paint(0); }).observe(canvas);
+  new IntersectionObserver(es=>visible=es[0].isIntersecting).observe(canvas);
+  return {paint, isVisible:()=>visible};
+}
+const seas = [
+  makeSea($('heroSea'), {speed:()=>7,     depth:75,  front:()=>'#13687a'}),
+  makeSea($('windSea'), {speed:()=>shown, depth:85,  front:v=>v>=20?'#08262f':'#0b3c49'})
+];
+/* the wind section's water meets the dark panel below it */
+let last = 0;
+function loop(now){
+  const dt = Math.min(.05,(now-last)/1000); last = now;
+  shown += (wind-shown)*Math.min(1,dt*3);
+  seas.forEach(s => s.isVisible() && s.paint(dt));
+  requestAnimationFrame(loop);
+}
+if(!calm) requestAnimationFrame(loop);
+
+/* ---------- price dock ---------- */
+$('slips').replaceChildren(...Array.from({length:10},()=>el('div','slip','<i></i>')));
+function drawFleet(){
+  const n = +$('fleet').value;
+  [...$('slips').querySelectorAll('i')].forEach((b,i)=>b.classList.toggle('on', i<n));
+  $('fleetSaid').textContent = `Your fleet: ${n} ${n===1?'boat':'boats'}. Still $29 a month.`;
+}
+$('fleet').oninput = drawFleet;
+
+/* ---------- sign-up ---------- */
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  const out = $('formsaid');
+  if(!SIGNUP_URL){ out.textContent = 'Sign-up isn’t connected on this page yet, so nothing was sent.'; return; }
+  out.textContent = 'Sending…';
+  try{
+    const r = await fetch(SIGNUP_URL, {method:'POST', body:new FormData(e.target)});
+    if(!r.ok) throw 0;
+    out.textContent = 'Got it. Check your email to set up your boats.';
+    e.target.reset();
+  }catch{ out.textContent = 'That didn’t send. Check your connection and try again.'; }
+};
+
+let narrow = innerWidth<=860;
+addEventListener('resize', () => { if(narrow !== innerWidth<=860){ narrow = !narrow; drawBoard(); } });
+drawPhone(); drawBoard(); drawWind(); drawFleet();
+</script>
+</body>
+</html>

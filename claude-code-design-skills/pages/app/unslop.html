@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tidewell · Saturday 11 July</title>
+<!-- Interface direction follows unslop by Damir Sokolovsky (@heydamir), CC BY 4.0 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f7; --card:#fff; --raised:#eff1f1; --line:rgba(21,25,26,.1); --line-2:rgba(21,25,26,.2);
+  --ink:#15191a; --ink-2:#4a5254; --ink-3:#646c6e;
+  --accent:#0d6270; --accent-hover:#0a505c;
+  --wind:#8a5200; --wind-fill:#fcefd4; --wind-line:#d99a2b;
+  --late:#b3261e; --late-fill:#fdeceb;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 14px/20px "IBM Plex Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,textarea{font:inherit;color:inherit}
+svg{flex:none}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mono{font-family:var(--mono);font-size:12px;line-height:16px}
+.muted{color:var(--ink-3)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:0 16px;border-radius:8px;border:1px solid var(--line-2);background:var(--card);font-weight:500;cursor:pointer;text-decoration:none;color:var(--ink);white-space:nowrap;transition:background-color .15s var(--ease),border-color .15s var(--ease),transform .15s var(--ease)}
+.btn:hover{background:var(--raised)}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-hover)}
+.btn.small{min-height:32px;padding:0 12px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.wrap{max-width:1440px;margin:0 auto;padding-left:24px;padding-right:24px}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:18px}
+.logo svg{width:24px;height:24px;color:var(--accent)}
+.date{color:var(--ink-2);padding-left:16px;border-left:1px solid var(--line)}
+.clock{margin-left:auto;font:500 24px/32px var(--mono)}
+
+main.wrap{padding-top:24px;padding-bottom:48px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"wind wind" "board next" "board money" "list list";grid-template-rows:auto auto 1fr auto;animation:enter .4s var(--ease) both}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;min-width:0}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h2{font-size:16px;font-weight:600;line-height:24px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:16px 20px}
+
+.wind{grid-area:wind;background:var(--wind-fill);border-color:var(--wind-line);display:flex;align-items:center;gap:16px;padding:16px 20px}
+.wind>.i{width:24px;height:24px;color:var(--wind)}
+.wind h2{color:var(--wind)}
+.wind p{color:var(--ink)}
+.wind .btn{margin-left:auto}
+
+/* Day board */
+.board{grid-area:board;padding-bottom:12px}
+.row{display:grid;grid-template-columns:232px minmax(0,1fr);column-gap:16px;padding:0 20px;border-top:1px solid var(--line)}
+.boat{display:flex;align-items:center;gap:12px;min-height:72px}
+.hull{width:20px;height:48px;color:var(--ink-3)}
+.hull path,.hull line,.hull rect,.hull circle{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.is-out .hull{color:var(--accent)}
+.is-out .hull .deck{fill:var(--accent);fill-opacity:.16}
+.is-late .hull{color:var(--late)}
+.boat-text{min-width:0;flex:1}
+.boat-name{font-weight:500}
+.state{font-size:13px;color:var(--ink-3)}
+.is-out .state{color:var(--accent);font-weight:500}
+.is-late .state{color:var(--late);font-weight:500}
+.track{position:relative;min-height:72px;background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:calc(100% / 9) 100%}
+.zone{position:absolute;top:0;bottom:0;left:66.667%;right:0;background:repeating-linear-gradient(135deg,rgba(217,154,43,.16) 0 1px,transparent 1px 8px);border-left:1px solid var(--wind-line)}
+.now{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ink);z-index:2}
+.bk{position:absolute;top:16px;height:40px;padding:0 8px;border-radius:6px;display:flex;align-items:center;font-size:13px;font-weight:500;overflow:hidden;white-space:nowrap;background:var(--raised);border:1px solid var(--line-2);z-index:1}
+.bk span{overflow:hidden;text-overflow:ellipsis}
+.bk.done{background:var(--card);border-color:var(--line);color:var(--ink-3);font-weight:400}
+.bk.out{background:var(--accent);border-color:var(--accent);color:#fff}
+.bk.late{background:var(--late-fill);border:1px dashed var(--late);color:var(--late)}
+.bk.windy{background:var(--wind-fill);border-color:var(--wind-line);color:var(--wind)}
+.axis{border-top:1px solid var(--line)}
+.axis .track{min-height:32px;background:none}
+.axis span{position:absolute;top:8px;transform:translateX(-50%);color:var(--ink-3)}
+.axis span:first-child{transform:none}
+.axis span:nth-child(10){transform:translateX(-100%)}
+.axis .nowtag{top:4px;padding:2px 4px;border-radius:4px;background:var(--ink);color:#fff;z-index:2}
+.key{display:flex;flex-wrap:wrap;gap:8px 16px;padding:8px 20px 0;font-size:12px;color:var(--ink-2)}
+.key span{display:flex;align-items:center;gap:8px}
+.key i{width:16px;height:12px;border-radius:4px;border:1px solid var(--line-2);background:var(--raised)}
+
+/* Next up */
+.next{grid-area:next}
+.late-card{margin:0 8px;padding:12px;border-radius:8px;background:var(--late-fill)}
+.late-card .tag{color:var(--late);font-weight:600}
+.who{font-size:20px;font-weight:500;line-height:28px}
+.actions{display:flex;gap:8px;margin-top:12px}
+.actions .btn{flex:1}
+.queue{list-style:none;padding:8px 20px 8px}
+.queue li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.queue li:first-child{border-top:0}
+.queue .name{font-weight:500}
+.queue .sub{font-size:13px;color:var(--ink-3)}
+.queue .flag{color:var(--wind);display:flex;align-items:center;gap:4px;font-size:13px}
+.empty{padding:0 20px 16px;color:var(--ink-3)}
+
+/* Money */
+.money{grid-area:money;align-self:start;padding:16px 20px 20px}
+.money .big{font-size:32px;line-height:40px;font-weight:500;margin:4px 0 12px}
+.split{display:flex;gap:2px;height:8px;border-radius:4px;overflow:hidden}
+.split i{background:var(--ink-2)}
+.split i+i{background:#b9bfc0}
+.money dl{margin-top:12px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center}
+.money dt{color:var(--ink-2)}
+.money dd{grid-column:3;font-weight:500;text-align:right}
+.money dl i{width:8px;height:8px;border-radius:2px;background:var(--ink-2);grid-column:1}
+.money dl i.dep{background:#b9bfc0}
+
+/* Bookings */
+.list{grid-area:list}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:0 12px;height:44px;border-top:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;font-weight:500;color:var(--ink-3);height:32px}
+th:first-child,td:first-child{padding-left:20px}
+th:last-child,td:last-child{padding-right:20px;text-align:right}
+tr.done td{color:var(--ink-3)}
+.status{display:inline-flex;align-items:center;gap:8px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--ink-3)}
+.status.out::before{background:var(--accent);border-color:var(--accent)}
+.status.late{color:var(--late);font-weight:500}
+.status.late::before{background:var(--late);border-color:var(--late)}
+.status.windy{color:var(--wind);font-weight:500}
+.status.windy::before{background:var(--wind-line);border-color:var(--wind-line)}
+
+/* Message dialog */
+dialog{width:min(560px,100%);max-height:min(720px,92dvh);margin:auto;border:0;border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 16px 48px rgba(0,0,0,.18);overflow:auto}
+dialog[open]{animation:enter .22s var(--ease)}
+dialog::backdrop{background:rgba(21,25,26,.4)}
+.d-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px 0}
+.icon-btn{width:36px;padding:0;border-color:transparent}
+.d-body{padding:12px 20px 20px}
+label{display:block;font-weight:500;margin-bottom:8px}
+textarea{width:100%;min-height:112px;padding:12px;border:1px solid var(--line-2);border-radius:8px;background:var(--card);font-size:16px;line-height:24px;resize:vertical}
+.hint{font-size:13px;color:var(--ink-3);margin-top:8px}
+.person{border-top:1px solid var(--line);padding:16px 0 0;margin-top:16px}
+.person .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.person .actions .btn{flex:0 1 auto}
+.person .told{color:var(--accent);font-weight:500;display:flex;gap:4px;align-items:center}
+
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:16px;width:max-content;max-width:calc(100% - 32px);padding:8px 8px 8px 16px;border-radius:12px;background:var(--ink);color:#fff;z-index:10}
+.toast[hidden]{display:none}
+.toast .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+
+@media (max-width:1100px){
+  main.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"wind wind" "board board" "next money" "list list";grid-template-rows:none}
+  .next{align-self:start}
+}
+@media (max-width:720px){
+  .wrap{padding-left:12px;padding-right:12px}
+  header{position:sticky;top:0;z-index:5}
+  header .wrap{min-height:56px;gap:12px}
+  .date{padding-left:12px;font-size:13px}
+  .clock{font-size:20px}
+  main.wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"wind" "next" "board" "money" "list";padding-top:12px;gap:12px}
+  .wind{flex-wrap:wrap;padding:16px;gap:12px}
+  .wind>div{flex:1;min-width:0}
+  .wind .btn{width:100%;min-height:44px}
+  .head{padding:16px}
+  .row{grid-template-columns:minmax(0,1fr);padding:0 16px}
+  .boat{min-height:56px}
+  .hull{height:40px}
+  .track{min-height:48px;margin-bottom:8px}
+  .bk{top:4px;padding:0 4px;font-size:12px}
+  .axis .boat{display:none}
+  .axis .track{min-height:32px;margin:0}
+  .axis .odd{display:none}
+  .key{padding:8px 16px 0}
+  .btn,.btn.small{min-height:44px}
+  .late-card{margin:0 8px}
+  .queue{padding:8px 16px}
+  .money{padding:16px}
+  table,tbody{display:block}
+  thead{display:none}
+  tr{display:grid;grid-template-columns:96px minmax(0,1fr) auto;column-gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+  th,td,th:first-child,td:first-child,td:last-child{display:block;height:auto;padding:0;border:0;white-space:normal}
+  td:nth-child(1){grid-row:1/3}
+  td:nth-child(2){grid-column:2;grid-row:1;font-weight:500}
+  td:nth-child(3){grid-column:2;grid-row:2;color:var(--ink-3);font-size:13px}
+  td:nth-child(4){grid-column:3;grid-row:1/3;align-self:center}
+  dialog{max-width:100%;width:100%;margin:auto 0 0;border-radius:16px 16px 0 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wind" viewBox="0 0 24 24"><path d="M12.8 19.6A2 2 0 1 0 14 16H2M17.5 8a2.5 2.5 0 1 1 2 4H2M9.8 4.4A2 2 0 1 1 11 8H2"/></symbol>
+  <symbol id="msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2c4 3.5 5 8 3 13H9C7 10 8 5.500 12 2Z"/><path d="M3 20c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>
+      Tidewell
+    </div>
+    <div class="date">Saturday 11 July</div>
+    <time class="clock" datetime="2026-07-11T13:20" aria-label="Time now 13:20">13:20</time>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Today at the desk</h1>
+
+  <section class="wind" aria-labelledby="wind-h">
+    <svg class="i" aria-hidden="true"><use href="#wind"/></svg>
+    <div>
+      <h2 id="wind-h">Wind warning from 15:00</h2>
+      <p id="wind-text"></p>
+    </div>
+    <button class="btn primary" id="open-msg"></button>
+  </section>
+
+  <section class="board" aria-labelledby="board-h">
+    <div class="head"><h2 id="board-h">Boats</h2><span class="muted" id="counts"></span></div>
+    <div id="rows"></div>
+    <div class="key" aria-hidden="true">
+      <span><i style="background:var(--accent);border-color:var(--accent)"></i>Out</span>
+      <span><i></i>Booked</span>
+      <span><i style="background:var(--late-fill);border:1px dashed var(--late)"></i>Late</span>
+      <span><i style="background:var(--wind-fill);border-color:var(--wind-line)"></i>Hit by wind</span>
+      <span><i style="background:var(--card);border-color:var(--line)"></i>Returned</span>
+    </div>
+  </section>
+
+  <section class="next" aria-labelledby="next-h">
+    <div class="head"><h2 id="next-h">Next at the desk</h2></div>
+    <div id="next"></div>
+  </section>
+
+  <section class="money" aria-labelledby="money-h">
+    <h2 id="money-h">Taken today</h2>
+    <div class="big">$1,140</div>
+    <div class="split" aria-hidden="true"><i style="flex:830"></i><i style="flex:310"></i></div>
+    <dl>
+      <i></i><dt>Rentals</dt><dd>$830</dd>
+      <i class="dep"></i><dt>Deposits</dt><dd>$310</dd>
+    </dl>
+  </section>
+
+  <section class="list" aria-labelledby="list-h">
+    <div class="head"><h2 id="list-h">All bookings</h2><span class="muted">9 today, 09:00 to 18:00</span></div>
+    <table>
+      <thead><tr><th scope="col">Time</th><th scope="col">Customer</th><th scope="col">Boat</th><th scope="col">Status</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlg-h">
+  <div class="d-head">
+    <h2 id="dlg-h">Message customers hit by wind</h2>
+    <button class="btn icon-btn" id="close" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#x"/></svg></button>
+  </div>
+  <div class="d-body">
+    <label for="tpl">Message</label>
+    <textarea id="tpl">Hi {name}, this is Tidewell. There is a wind warning from 15:00 today that affects your {boat} booking at {time}. Please reply or call us so we can change it.</textarea>
+    <p class="hint">{name}, {boat} and {time} are filled in for each person. Open text starts the message in your texting app, where you send it. Then mark the person as told.</p>
+    <div id="people"></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden><span></span><button class="btn small" id="undo">Undo</button></div>
+
+<script>
+// Sample day. The clock is fixed at 13:20 so the screen matches the scenario.
+const NOW = 800, OPEN = 540, SPAN = 540;
+const boats = [
+  {id:'k1', name:'Kayak 1', type:'kayak'},
+  {id:'k2', name:'Kayak 2', type:'kayak'},
+  {id:'d1', name:'Dinghy 1', type:'dinghy'},
+  {id:'d2', name:'Dinghy 2', type:'dinghy'},
+  {id:'p',  name:'Pedal boat', type:'pedal'},
+  {id:'m',  name:'Motorboat', type:'motor'}
+];
+const bk = (id,boat,name,start,end,status,phone,wind) => ({id,boat,name,start,end,status,phone,wind:!!wind,told:false});
+const bookings = [
+  bk(1,'k1','Priya Nair',540,660,'done','(555) 010-0112'),
+  bk(2,'d1','Tom Becker',570,720,'done','(555) 010-0127'),
+  bk(3,'m','Luis Ortega',600,720,'done','(555) 010-0134'),
+  bk(4,'k2','Hannah Cole',690,840,'out','(555) 010-0148'),
+  bk(5,'m','Marcus Webb',750,870,'out','(555) 010-0153'),
+  bk(6,'p','Dana Whitfield',780,870,'due','(555) 010-0166'),
+  bk(7,'d2','Sam Okafor',840,960,'due','(555) 010-0171',true),
+  bk(8,'k1','Mei Tanaka',900,1020,'due','(555) 010-0185',true),
+  bk(9,'p','Jo Alvarez',930,1050,'due','(555) 010-0199',true)
+];
+
+const hulls = {
+  kayak:'<path class="deck" d="M10 1C14 9 15 17 15 24s-1 15-5 23C6 39 5 31 5 24S6 9 10 1Z"/><circle cx="10" cy="26" r="2.5"/>',
+  dinghy:'<path class="deck" d="M10 2c6 7 8 14 8 22l-2 22H4L2 24C2 16 4 9 10 2Z"/><line x1="3" y1="24" x2="17" y2="24"/><line x1="4" y1="35" x2="16" y2="35"/>',
+  pedal:'<rect class="deck" x="2" y="8" width="16" height="32" rx="7"/><line x1="10" y1="22" x2="10" y2="34"/><line x1="4" y1="20" x2="16" y2="20"/>',
+  motor:'<path class="deck" d="M10 2c6 8 8 15 8 23v17H2V25C2 17 4 10 10 2Z"/><path d="M5 23c3-3 7-3 10 0"/><rect x="7" y="42" width="6" height="5" rx="1"/>'
+};
+const $ = s => document.querySelector(s);
+const t = m => String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0');
+const pct = m => (m - OPEN) / SPAN * 100;
+const boatOf = b => boats.find(x => x.id === b.boat);
+const first = b => b.name.split(' ')[0];
+const isLate = b => b.status === 'due' && b.start < NOW;
+const icon = id => `<svg class="i" aria-hidden="true"><use href="#${id}"/></svg>`;
+const sms = (b,text) => `sms:${'+1' + b.phone.replace(/\D/g,'')}?&body=${encodeURIComponent(text)}`;
+const kind = b => b.status === 'done' ? 'done' : b.status === 'out' ? 'out' : isLate(b) ? 'late' : b.wind ? 'windy' : '';
+const label = b => b.status === 'done' ? 'Returned' : b.status === 'out' ? 'Out' : isLate(b) ? `${NOW - b.start} min late` : b.wind ? (b.told ? 'Wind, told' : 'Wind, not told') : 'Booked';
+
+function renderBoard(){
+  let out = 0, late = 0;
+  const rows = boats.map(boat => {
+    const mine = bookings.filter(b => b.boat === boat.id);
+    const o = mine.find(b => b.status === 'out');
+    const l = mine.find(isLate);
+    const n = mine.find(b => b.status === 'due');
+    let cls = '', state = 'In, no more bookings', action = '';
+    if (o){ out++; cls = 'is-out'; state = `Out, due ${t(o.end)}`; action = `<button class="btn small" data-back="${o.id}" aria-label="Mark ${boat.name} back in">Back in</button>`; }
+    else if (l){ late++; cls = 'is-late'; state = `In, waiting for ${first(l)}`; }
+    else if (n){ state = `In, next at ${t(n.start)}`; }
+    const bars = mine.map(b => `<div class="bk ${kind(b)}" style="left:calc(${pct(b.start)}% + 1px);width:calc(${pct(b.end) - pct(b.start)}% - 2px)" role="img" aria-label="${b.name}, ${t(b.start)} to ${t(b.end)}, ${label(b)}" title="${b.name} · ${t(b.start)}–${t(b.end)} · ${label(b)}"><span>${first(b)}</span></div>`).join('');
+    return `<div class="row ${cls}">
+      <div class="boat"><svg class="hull" viewBox="0 0 20 48" aria-hidden="true">${hulls[boat.type]}</svg>
+        <div class="boat-text"><div class="boat-name">${boat.name}</div><div class="state">${state}</div></div>${action}</div>
+      <div class="track"><div class="zone"></div><div class="now" style="left:${pct(NOW)}%"></div>${bars}</div>
+    </div>`;
+  }).join('');
+  const hours = Array.from({length:10},(_,i) => {
+    // 13:00 is left out so it does not collide with the time-now tag
+    if (i === 4) return '<span></span>';
+    return `<span class="mono ${i % 3 ? 'odd' : ''}" style="left:${i/9*100}%">${t(OPEN + i*60)}</span>`;
+  }).join('');
+  $('#rows').innerHTML = rows + `<div class="row axis" aria-hidden="true"><div class="boat" style="min-height:0"></div><div class="track">${hours}<span class="mono nowtag" style="left:${pct(NOW)}%">${t(NOW)}</span></div></div>`;
+  $('#counts').textContent = `${out} out, ${boats.length - out} in` + (late ? `, ${late} held for a late customer` : '');
+}
+
+function renderNext(){
+  const due = bookings.filter(b => b.status === 'due').sort((a,b) => a.start - b.start);
+  const late = due.filter(isLate), coming = due.filter(b => !isLate(b));
+  let html = late.map(b => `<div class="late-card">
+      <div class="tag">${NOW - b.start} minutes late</div>
+      <div class="who">${b.name}</div>
+      <div>${boatOf(b).name}, ${t(b.start)} to ${t(b.end)}</div>
+      <div class="mono">${b.phone}</div>
+      <div class="actions">
+        <button class="btn primary" data-out="${b.id}">Hand out boat</button>
+        <a class="btn" href="${sms(b, `Hi ${first(b)}, this is Tidewell. Your ${boatOf(b).name.toLowerCase()} was booked for ${t(b.start)}. Are you still coming?`)}">${icon('msg')}Text ${first(b)}</a>
+      </div>
+    </div>`).join('');
+  html += '<ul class="queue">' + coming.map(b => {
+    const busy = bookings.some(x => x.boat === b.boat && x.status === 'out');
+    const ready = b.start - NOW <= 60;
+    return `<li><span class="mono">${t(b.start)}</span>
+      <div><div class="name">${b.name}</div><div class="sub">${boatOf(b).name}, in ${duration(b.start - NOW)}</div>
+      ${b.wind ? `<div class="flag">${icon('wind')}${b.told ? 'Told about wind' : 'Not told about wind'}</div>` : ''}</div>
+      ${ready ? `<button class="btn small" data-out="${b.id}" ${busy ? 'disabled' : ''}>Hand out</button>` : '<span></span>'}</li>`;
+  }).join('') + '</ul>';
+  if (!due.length) html = '<p class="empty">No one else is due today</p>';
+  $('#next').innerHTML = html;
+}
+const duration = m => m < 60 ? `${m} min` : `${Math.floor(m/60)} h${m % 60 ? ' ' + m % 60 + ' min' : ''}`;
+
+function renderList(){
+  $('#tbody').innerHTML = [...bookings].sort((a,b) => a.start - b.start).map(b =>
+    `<tr class="${b.status === 'done' ? 'done' : ''}"><td class="mono">${t(b.start)}–${t(b.end)}</td><td>${b.name}</td><td>${boatOf(b).name}</td><td><span class="status ${kind(b)}">${label(b)}</span></td></tr>`).join('');
+}
+
+function renderWind(){
+  const hit = bookings.filter(b => b.wind);
+  const left = hit.filter(b => !b.told).length;
+  $('#wind-text').textContent = `${hit.length} bookings affected: ${hit.map(first).join(', ')}. ` + (left === 0 ? 'All have been told' : left === hit.length ? 'None told yet' : `${left} still to tell`);
+  const btn = $('#open-msg');
+  btn.innerHTML = icon(left ? 'msg' : 'check') + (left ? `Message ${left} ${left === 1 ? 'customer' : 'customers'}` : 'View messages');
+  btn.className = 'btn' + (left ? ' primary' : '');
+}
+
+const filled = b => $('#tpl').value.replaceAll('{name}', first(b)).replaceAll('{boat}', boatOf(b).name.toLowerCase()).replaceAll('{time}', t(b.start));
+
+function renderPeople(){
+  $('#people').innerHTML = bookings.filter(b => b.wind).map(b => `<div class="person">
+    <div class="top"><div><strong style="font-weight:500">${b.name}</strong><div class="muted">${boatOf(b).name}, ${t(b.start)} to ${t(b.end)}</div></div><span class="mono">${b.phone}</span></div>
+    <div class="actions">
+      <a class="btn small" data-sms="${b.id}" href="#">${icon('msg')}Open text</a>
+      <button class="btn small" data-copy="${b.id}">Copy message</button>
+      ${b.told ? `<span class="told">${icon('check')}Told</span>` : `<button class="btn small" data-told="${b.id}">Mark told</button>`}
+    </div></div>`).join('');
+  updateLinks();
+}
+function updateLinks(){
+  document.querySelectorAll('[data-sms]').forEach(a => { const b = bookings[a.dataset.sms - 1]; a.href = sms(b, filled(b)); });
+}
+
+function render(){ renderBoard(); renderNext(); renderList(); renderWind(); }
+
+let undoFn, timer;
+function toast(msg, undo){
+  const el = $('#toast');
+  // A toast inside an open dialog stays above its backdrop
+  ($('#dlg').open ? $('#dlg') : document.body).appendChild(el);
+  el.querySelector('span').textContent = msg;
+  $('#undo').hidden = !undo;
+  undoFn = undo; el.hidden = false;
+  clearTimeout(timer); timer = setTimeout(() => el.hidden = true, 8000);
+}
+function change(b, key, value, msg){
+  const old = b[key]; b[key] = value;
+  const refresh = () => { render(); if ($('#dlg').open) renderPeople(); };
+  refresh();
+  toast(msg, () => { b[key] = old; refresh(); });
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-out],[data-back],[data-told],[data-copy]');
+  if (!el) return;
+  const d = el.dataset, b = bookings[(d.out || d.back || d.told || d.copy) - 1];
+  if (d.out) change(b, 'status', 'out', `${boatOf(b).name} handed to ${b.name}`);
+  else if (d.back) change(b, 'status', 'done', `${boatOf(b).name} is back in`);
+  else if (d.told) change(b, 'told', true, `${b.name} marked as told`);
+  else {
+    const fail = () => window.prompt('Copy this message', filled(b));
+    navigator.clipboard ? navigator.clipboard.writeText(filled(b)).then(() => toast(`Message for ${first(b)} copied`), fail) : fail();
+  }
+});
+$('#undo').addEventListener('click', () => { undoFn && undoFn(); $('#toast').hidden = true; });
+$('#open-msg').addEventListener('click', () => { renderPeople(); $('#dlg').showModal(); });
+$('#close').addEventListener('click', () => $('#dlg').close());
+$('#dlg').addEventListener('close', () => document.body.appendChild($('#toast')));
+$('#dlg').addEventListener('click', e => { if (e.target === $('#dlg')) $('#dlg').close(); });
+$('#tpl').addEventListener('input', updateLinks);
+render();
+</script>
+</body>
+</html>

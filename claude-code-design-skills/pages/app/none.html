@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tidewell · Sat 11 July</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e9eff0; --card:#fff; --ink:#0f2a36; --soft:#526a74; --line:#d3dee1;
+  --out:#0d6e7a; --late:#b83a1b; --late-bg:#fdeae4; --wind:#f2b320; --wind-bg:#fff3cf; --done:#dfe6e8;
+  --display:"Barlow Semi Condensed","Arial Narrow",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}
+h1,h2,.big{font-family:var(--display);font-weight:700;line-height:1.1}
+h2{font-size:21px}
+button,textarea,input{font:inherit;color:inherit}
+button,.btn{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid #9fb3ba;background:#fff;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:var(--ink)}
+button.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #2a8cff;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+
+header{background:var(--ink);color:#fff;padding:12px max(16px,calc((100% - 1220px)/2));display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
+header h1{font-size:28px;letter-spacing:.01em}
+.when{color:#bcd2da}
+.when b{color:#fff;font-size:20px;margin-left:8px}
+.money{margin-left:auto;display:flex;gap:22px}
+.money div{display:flex;flex-direction:column;align-items:flex-end}
+.money span{font-size:13px;color:#bcd2da}
+.money b{font:700 24px/1.1 var(--display)}
+
+main{max-width:1252px;margin:0 auto;padding:16px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+
+.alerts{display:grid;gap:16px}
+.alert{border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.alert .big{font-size:26px}
+.alert .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.late{background:var(--late-bg);border:2px solid var(--late)}
+.late .big{color:var(--late)}
+.wind{background:var(--wind-bg);border:2px solid var(--wind)}
+.calm{background:#fff;border:1px solid var(--line)}
+.chips{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.chips li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #e7cf84;padding-top:4px}
+.chips em{font-style:normal;font-weight:600;white-space:nowrap}
+
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.head p{color:var(--soft)}
+
+/* Boat board */
+.row{display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+.boat b{display:block;font:700 19px/1.2 var(--display)}
+.status{font-size:15px;color:var(--soft)}
+.status.out{color:var(--out);font-weight:600}
+.status.late{color:var(--late);font-weight:600;background:none;border:0}
+.act{grid-column:2;grid-row:1}
+.act button{min-width:104px}
+.track{grid-column:1/-1;position:relative;height:34px;background:#f1f5f6;border-radius:6px;overflow:hidden}
+.windzone{position:absolute;top:0;bottom:0;left:66.667%;right:0;background:repeating-linear-gradient(135deg,#ffe9a8 0 6px,#fff6d8 6px 12px)}
+.blk{position:absolute;top:3px;bottom:3px;border-radius:5px;padding:0 5px;font-size:13px;font-weight:600;line-height:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1.5px solid var(--ink);background:#fff}
+.blk.done{background:var(--done);border-color:var(--done);color:var(--soft)}
+.blk.out{background:var(--out);border-color:var(--out);color:#fff}
+.blk.late{background:#fff;border:2px dashed var(--late);color:var(--late);line-height:24px}
+.blk.windy{background:var(--wind);border-color:#8a6200}
+.now{position:absolute;top:0;bottom:0;width:2px;background:var(--late);left:var(--now)}
+.axis{position:relative;height:18px;font-size:12px;color:var(--soft)}
+.axis span{position:absolute;transform:translateX(-50%)}
+.axis span:first-child{transform:none}
+.axis span:last-child{transform:translateX(-100%)}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--soft);margin-top:8px}
+.key i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:5px;border:1px solid transparent}
+
+/* Bookings */
+ol{list-style:none;margin:0;padding:0}
+ol li{display:grid;grid-template-columns:54px 1fr auto;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+ol time{font:700 19px var(--display)}
+ol small{display:block;color:var(--soft);font-size:14px}
+ol li.done{color:var(--soft)}
+.tag{font-size:13px;font-weight:600;border-radius:99px;padding:2px 10px;background:var(--done);white-space:nowrap}
+.tag.out{background:var(--out);color:#fff}
+.tag.late{background:var(--late);color:#fff;border:0}
+.tag.windy{background:var(--wind)}
+.tag.next{background:var(--ink);color:#fff}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--soft);font-weight:600;border-top:1px solid var(--line)}
+
+@media (min-width:700px){
+  .alerts{grid-template-columns:1fr 1fr}
+  .row{grid-template-columns:170px 1fr 120px}
+  .track{grid-column:2;grid-row:1;height:40px}
+  .blk{line-height:34px}.blk.late{line-height:30px}
+  .act{grid-column:3;justify-self:end}
+  .axisrow{display:grid;grid-template-columns:170px 1fr 120px;gap:14px}
+  .axisrow .axis{grid-column:2}
+}
+@media (min-width:1100px){
+  main{grid-template-columns:minmax(0,1fr) 360px;align-items:start}
+  .alerts{grid-column:1/-1}
+}
+@media (max-width:600px){.money{margin-left:0;width:100%;justify-content:space-between}.money div{align-items:flex-start}}
+
+dialog{border:0;border-radius:14px;padding:0;width:min(560px,calc(100% - 20px));max-height:92dvh;color:var(--ink)}
+dialog::backdrop{background:rgba(9,30,40,.6)}
+dialog form{padding:18px;display:grid;gap:12px}
+.to{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+.to input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--ink)}
+.to small{display:block;color:var(--soft)}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.presets button[aria-pressed=true]{background:var(--ink);color:#fff}
+textarea{width:100%;min-height:108px;padding:10px;border:1px solid #9fb3ba;border-radius:8px;resize:vertical}
+.preview{background:#eef4f5;border-radius:8px;padding:10px;font-size:15px}
+.foot{display:flex;gap:8px;justify-content:flex-end}
+
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:8px 10px 8px 16px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 24px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#toast[hidden]{display:none}
+#toast button{min-height:36px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tidewell</h1>
+  <p class="when">Saturday 11 July <b id="clock">13:40</b></p>
+  <div class="money">
+    <div><span>Taken today</span><b>$1,140</b></div>
+    <div><span>of which deposits</span><b>$310</b></div>
+  </div>
+</header>
+
+<main>
+  <div class="alerts">
+    <section class="alert" id="lateCard" aria-live="polite"></section>
+    <section class="alert wind" id="windCard" aria-live="polite"></section>
+  </div>
+
+  <section class="card">
+    <div class="head"><h2>Boats</h2><p id="summary"></p></div>
+    <div class="axisrow"><div></div><div class="axis" id="axis" style="grid-row:1"></div></div>
+    <div id="boats"></div>
+    <div class="key">
+      <span><i style="background:var(--out)"></i>On the water</span>
+      <span><i style="border:1px solid var(--ink)"></i>Booked</span>
+      <span><i style="background:var(--wind)"></i>Hit by wind</span>
+      <span><i style="border:1px dashed var(--late)"></i>Late</span>
+      <span><i style="background:var(--done)"></i>Returned</span>
+      <span><i style="background:#ffe9a8"></i>Wind from 15:00</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="head"><h2>Who’s next</h2><p>9 bookings today</p></div>
+    <ol id="upcoming"></ol>
+    <details id="earlier"><summary></summary><ol id="past"></ol></details>
+  </section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <form method="dialog">
+    <h2 id="dlgTitle">Text about the 15:00 wind</h2>
+    <div id="recipients"></div>
+    <div class="presets" id="presets" role="group" aria-label="Message type"></div>
+    <label for="msg">Message <small>({name}, {boat} and {time} fill in for each person)</small></label>
+    <textarea id="msg"></textarea>
+    <p class="preview" id="preview"></p>
+    <div class="foot">
+      <button type="button" id="cancel">Cancel</button>
+      <button type="button" class="primary" id="send"></button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
+
+<script>
+const NOW = "13:40";
+const mins = t => { const [h,m] = t.split(":").map(Number); return h*60+m; };
+const pct = t => (mins(t)-540)/540*100;
+const boats = ["Kayak 1","Kayak 2","Dinghy 1","Dinghy 2","Pedal boat","Motorboat"];
+let bookings = [
+  {id:1,who:"Priya Nair",boat:"Kayak 1",from:"09:00",to:"11:00",state:"done"},
+  {id:2,who:"Tom Becker",boat:"Dinghy 1",from:"09:30",to:"11:30",state:"done"},
+  {id:3,who:"Grace Okafor",boat:"Pedal boat",from:"10:30",to:"12:00",state:"done"},
+  {id:4,who:"Hannah Cole",boat:"Dinghy 2",from:"12:30",to:"14:30",state:"out",phone:"(555) 010-4417"},
+  {id:5,who:"Luis Ortega",boat:"Motorboat",from:"13:00",to:"14:30",state:"out",phone:"(555) 010-2290"},
+  {id:6,who:"Marco Ruiz",boat:"Kayak 1",from:"13:20",to:"14:20",state:"booked",phone:"(555) 010-7732"},
+  {id:7,who:"Aisha Rahman",boat:"Kayak 2",from:"14:30",to:"16:00",state:"booked",wind:true,phone:"(555) 010-3158"},
+  {id:8,who:"Jonas Lindqvist",boat:"Dinghy 1",from:"15:00",to:"17:00",state:"booked",wind:true,phone:"(555) 010-8824"},
+  {id:9,who:"Mei Tanaka",boat:"Pedal boat",from:"16:00",to:"18:00",state:"booked",wind:true,phone:"(555) 010-6045"}
+];
+const $ = s => document.querySelector(s);
+const isLate = b => b.state==="booked" && mins(b.from) < mins(NOW);
+const lateBy = b => mins(NOW)-mins(b.from);
+const first = b => b.who.split(" ")[0];
+const tel = b => "tel:+1" + b.phone.replace(/\D/g,"");
+const windy = () => bookings.filter(b=>b.wind);
+
+/* Actions, each undoable */
+let toastTimer;
+function change(id, patch, message){
+  const before = bookings.map(b=>({...b}));
+  bookings = bookings.map(b=>b.id===id?{...b,...patch}:b);
+  render(); toast(message, ()=>{bookings=before; render();});
+}
+function toast(message, undo){
+  const t=$("#toast"); t.hidden=false; t.querySelector("span").textContent=message;
+  const btn=t.querySelector("button"); btn.hidden=!undo;
+  btn.onclick=()=>{undo(); t.hidden=true;};
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.hidden=true,7000);
+}
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-do]"); if(!el) return;
+  const b=bookings.find(x=>x.id===+el.dataset.id);
+  if(el.dataset.do==="start") change(b.id,{state:"out"},`${b.boat} is out with ${first(b)}`);
+  if(el.dataset.do==="return") change(b.id,{state:"done"},`${b.boat} is back`);
+  if(el.dataset.do==="noshow") change(b.id,{state:"noshow"},`${first(b)} marked no-show, ${b.boat} freed`);
+  if(el.dataset.do==="message") openDialog();
+});
+
+function render(){
+  /* late card */
+  const late=bookings.find(isLate), lc=$("#lateCard");
+  if(late){
+    lc.className="alert late";
+    lc.innerHTML=`<h2 class="big">${late.who} is ${lateBy(late)} min late</h2>
+      <p>${late.boat}, booked ${late.from}–${late.to}. ${late.phone}</p>
+      <div class="actions"><button class="primary" data-do="start" data-id="${late.id}">He’s here, send out</button>
+      <a class="btn" href="${tel(late)}">Call</a><button data-do="noshow" data-id="${late.id}">No-show</button></div>`;
+  } else {
+    const n=bookings.filter(b=>b.state==="booked").sort((a,b)=>mins(a.from)-mins(b.from))[0];
+    lc.className="alert calm";
+    lc.innerHTML=n?`<h2 class="big">Next: ${n.who} at ${n.from}</h2><p>${n.boat}, until ${n.to}. Nobody is late.</p>`:`<h2 class="big">No one else to come</h2>`;
+  }
+
+  /* wind card */
+  const w=windy(), left=w.filter(b=>!b.sent).length;
+  $("#windCard").innerHTML=`<h2 class="big">${left?"Wind warning from 15:00":"Wind texts sent"}</h2>
+    <ul class="chips">${w.map(b=>`<li><span>${b.from} ${b.who}, ${b.boat}</span><em>${b.sent?"✓ Texted "+b.sent:"Not told"}</em></li>`).join("")}</ul>
+    <div class="actions"><button class="${left?"primary":""}" data-do="message">${left?`Message ${left} booking${left>1?"s":""}`:"Send another message"}</button></div>`;
+
+  /* boats */
+  const out=bookings.filter(b=>b.state==="out").length;
+  $("#summary").textContent=`${out} out on the water, ${6-out} on shore`;
+  $("#boats").innerHTML=boats.map(name=>{
+    const mine=bookings.filter(b=>b.boat===name && b.state!=="noshow");
+    const o=mine.find(b=>b.state==="out"), l=mine.find(isLate);
+    const n=mine.find(b=>b.state==="booked");
+    let cls="",text,act="";
+    if(o){cls="out";text=`Out with ${first(o)}, due ${o.to}`;act=`<button data-do="return" data-id="${o.id}" aria-label="Mark ${name} returned">Returned</button>`;}
+    else if(l){cls="late";text=`Waiting for ${first(l)}`;act=`<button data-do="start" data-id="${l.id}" aria-label="Send ${name} out">Send out</button>`;}
+    else if(n){text=`In, free until ${n.from}`;}
+    else text="In, free rest of day";
+    const blocks=mine.map(b=>{
+      const c=b.state==="done"?"done":b.state==="out"?"out":isLate(b)?"late":b.wind?"windy":"";
+      return `<div class="blk ${c}" style="left:${pct(b.from)}%;width:${pct(b.to)-pct(b.from)}%" title="${b.who}, ${b.from}–${b.to}">${first(b)}</div>`;
+    }).join("");
+    return `<div class="row"><div class="boat"><b>${name}</b><span class="status ${cls}">${text}</span></div>
+      <div class="track" aria-hidden="true"><div class="windzone"></div>${blocks}<div class="now"></div></div>
+      <div class="act">${act}</div></div>`;
+  }).join("");
+
+  /* bookings */
+  const row=(b,isNext)=>{
+    let tag=b.state==="done"?["","Returned"]:b.state==="noshow"?["","No-show"]:b.state==="out"?["out","Out"]:isLate(b)?["late",lateBy(b)+" min late"]:b.wind?["windy",b.sent?"Wind · texted":"Wind"]:isNext?["next","Next"]:null;
+    return `<li class="${b.state}"><time>${b.from}</time><div><b>${b.who}</b><small>${b.boat}, until ${b.to}</small></div>${tag?`<span class="tag ${tag[0]}">${tag[1]}</span>`:"<span></span>"}</li>`;
+  };
+  const up=bookings.filter(b=>b.state==="booked");
+  const onwater=bookings.filter(b=>b.state==="out");
+  const past=bookings.filter(b=>b.state==="done"||b.state==="noshow");
+  const next=up.find(b=>!isLate(b));
+  $("#upcoming").innerHTML=up.map(b=>row(b,b===next)).join("")+(onwater.length?`<li style="display:block;font-weight:600;color:var(--soft)">On the water now</li>`:"")+onwater.map(b=>row(b)).join("");
+  $("#past").innerHTML=past.map(b=>row(b)).join("");
+  $("#earlier summary").textContent=`Finished (${past.length})`;
+}
+
+/* Wind message */
+const presets={
+  "Come earlier":"Hi {name}, wind is forecast from 15:00 today and affects your {time} {boat} booking. Could you come earlier? Reply or call us. Tidewell",
+  "Move day":"Hi {name}, because of wind from 15:00 we’d like to move your {time} {boat} booking to another day. Which day suits you? Tidewell",
+  "Check first":"Hi {name}, there’s a wind warning from 15:00. Please call us before setting off for your {time} {boat} booking. Tidewell"
+};
+const fill=(t,b)=>t.replaceAll("{name}",first(b)).replaceAll("{boat}",b.boat.toLowerCase()).replaceAll("{time}",b.from);
+const picked=()=>[...document.querySelectorAll("#recipients input:checked")].map(i=>bookings.find(b=>b.id===+i.value));
+function refresh(){
+  const p=picked(), text=$("#msg").value;
+  $("#send").textContent=p.length?`Send ${p.length} text${p.length>1?"s":""}`:"Choose someone";
+  $("#send").disabled=!p.length||!text.trim();
+  $("#preview").textContent=p.length?`To ${first(p[0])}: ${fill(text,p[0])}`:"";
+  document.querySelectorAll("#presets button").forEach(b=>b.setAttribute("aria-pressed",presets[b.textContent]===text));
+}
+function openDialog(){
+  const anyUnsent=windy().some(b=>!b.sent);
+  $("#recipients").innerHTML=windy().map(b=>`<label class="to"><input type="checkbox" value="${b.id}" ${!anyUnsent||!b.sent?"checked":""}>
+    <span><b>${b.who}</b><small>${b.from}–${b.to}, ${b.boat} · ${b.phone}${b.sent?" · texted "+b.sent:""}</small></span></label>`).join("");
+  $("#msg").value=presets["Come earlier"];
+  refresh(); $("#dlg").showModal();
+}
+$("#presets").innerHTML=Object.keys(presets).map(k=>`<button type="button">${k}</button>`).join("");
+$("#presets").onclick=e=>{const b=e.target.closest("button"); if(b){$("#msg").value=presets[b.textContent];refresh();}};
+$("#msg").oninput=refresh;
+$("#recipients").onchange=refresh;
+$("#cancel").onclick=()=>$("#dlg").close();
+$("#send").onclick=()=>{
+  /* Demo only: connect an SMS service here. */
+  const ids=picked().map(b=>b.id);
+  bookings=bookings.map(b=>ids.includes(b.id)?{...b,sent:NOW}:b);
+  $("#dlg").close(); render();
+  toast(`${ids.length} text${ids.length>1?"s":""} marked sent (demo)`);
+};
+
+document.documentElement.style.setProperty("--now",pct(NOW)+"%");
+$("#axis").innerHTML=[9,12,15,18].map(h=>`<span style="left:${pct(h+":00")}%">${h}:00</span>`).join("");
+render();
+</script>
+</body>
+</html>

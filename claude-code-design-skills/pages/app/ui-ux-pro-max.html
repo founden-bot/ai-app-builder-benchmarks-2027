@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Today · Tidewell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600&family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#F59E0B; --on-primary:#0F172A; --accent:#2563EB; --accent-press:#1D4ED8; --on-accent:#fff;
+  --bg:#FFFBEB; --fg:#78350F; --card:#fff; --muted:#F1F2EF; --muted-fg:#475569; --border:#FDE68A;
+  --control-border:#A16207; --danger:#B91C1C; --danger-bg:#FEF2F2; --ok:#166534; --wind-bg:#FEF3C7; --ring:#000;
+  --sans:"Fira Sans",system-ui,sans-serif; --mono:"Fira Code",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.5 var(--sans);background:var(--bg);color:var(--fg);-webkit-text-size-adjust:100%}
+h1,h2,h3{line-height:1.25;text-wrap:balance}
+h2{font-size:18px}
+button,input,textarea{font:inherit;color:inherit}
+svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-80px;background:var(--card);padding:12px;z-index:50}
+.skip:focus{top:8px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border:1px solid var(--control-border);border-radius:6px;background:var(--card);font-weight:600;cursor:pointer;text-decoration:none;color:var(--fg);touch-action:manipulation;transition:background-color .2s}
+.btn:hover{background:var(--wind-bg)}
+.btn:active{filter:brightness(.93)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{background:var(--accent-press)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+header{background:var(--card);border-bottom:1px solid var(--border);padding:12px max(16px,env(safe-area-inset-left));display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:20px;color:var(--on-primary)}
+.brand span{display:grid;place-items:center;width:32px;height:32px;border-radius:6px;background:var(--primary)}
+header h1{font-size:16px;font-weight:500}
+.clock{margin-left:auto;font-weight:600;font-size:20px}
+
+main{max-width:1440px;margin:0 auto;padding:16px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr);grid-template-areas:"stats" "next" "wind" "boats" "list"}
+.stats{grid-area:stats;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.stat{background:var(--card);padding:12px 16px}
+.stat dt{font-size:14px;color:var(--muted-fg)}
+.stat dd{font-size:24px;font-weight:600;line-height:1.3}
+.stat small{display:block;font:400 13px/1.4 var(--sans);color:var(--muted-fg)}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;min-width:0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.side{display:contents}
+#next{grid-area:next}
+#wind{grid-area:wind;background:var(--wind-bg);border-color:var(--primary);color:var(--on-primary)}
+#wind h2{display:flex;gap:8px;align-items:center}
+#wind ul{list-style:none;margin:8px 0 12px}
+#wind li{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid #F5D77F}
+#wind .btn{width:100%}
+.sent{color:var(--ok);font-weight:600;display:inline-flex;gap:4px;align-items:center}
+.sent svg{width:16px;height:16px}
+
+.q{list-style:none}
+.q li{padding:12px 0;border-top:1px solid var(--border);display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 12px}
+.q li:first-child{border-top:0;padding-top:0}
+.q time{font-weight:600;padding-top:1px}
+.q .who{font-weight:600}
+.q .sub{font-size:14px;color:var(--muted-fg)}
+.q .acts{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.q li.late{background:var(--danger-bg);border:2px solid var(--danger);border-radius:6px;padding:12px;margin-bottom:4px}
+
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;padding:1px 8px;border-radius:4px;border:1px solid currentColor;white-space:nowrap}
+.tag.out{background:var(--accent);border-color:var(--accent);color:#fff}
+.tag.late{background:var(--danger);border-color:var(--danger);color:#fff}
+.tag.due{color:var(--accent-press)}
+.tag.back{background:var(--muted);border-color:var(--muted);color:var(--muted-fg)}
+.tag.wind{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.tag.free{color:var(--ok)}
+
+#boats{grid-area:boats}
+.row{display:grid;gap:4px;padding:8px 0;border-top:1px solid var(--border)}
+.boat{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.boat strong{font-weight:600}
+.track{position:relative;height:44px;border-radius:4px;background:linear-gradient(90deg,var(--muted) 66.667%,var(--wind-bg) 66.667%)}
+.bar{position:absolute;top:0;bottom:0;border:2px solid var(--card);border-radius:6px;background:var(--card);box-shadow:inset 0 0 0 2px var(--fg);cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px;font-weight:600;padding:0 6px;text-align:left}
+.bar.out{background:var(--accent);color:#fff;box-shadow:none}
+.bar.late{background:var(--danger);color:#fff;box-shadow:none}
+.bar.back{background:#DADCD6;color:#334155;box-shadow:none}
+.bar.wind{background:repeating-linear-gradient(135deg,#FCD34D 0 6px,#FDE68A 6px 12px);color:var(--on-primary);box-shadow:inset 0 0 0 2px #92400E}
+.nowline{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--on-primary);left:48.148%;pointer-events:none}
+.axis{position:relative;height:20px;font-size:12px;color:var(--muted-fg)}
+.axis span{position:absolute;transform:translateX(-50%)}
+.axis span:first-child{transform:none}
+.axis span:last-child{transform:translateX(-100%)}
+.axis .minor{display:none}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:13px}
+
+#list{grid-area:list}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip[aria-pressed="true"]{background:var(--on-primary);border-color:var(--on-primary);color:#fff}
+.search{flex:1 1 200px;min-height:44px;padding:8px 12px;border:1px solid var(--control-border);border-radius:6px;background:var(--card)}
+.cols{display:none}
+#rows{list-style:none}
+.bk{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;text-align:left;background:none;border:0;border-top:1px solid var(--border);padding:10px 4px;min-height:56px;cursor:pointer;transition:background-color .2s}
+.bk:hover{background:var(--bg)}
+.bk .t{grid-column:1;grid-row:2;font-size:14px}
+.bk .w{grid-column:1;grid-row:1;font-weight:600}
+.bk .b{grid-column:1;grid-row:3;font-size:14px;color:var(--muted-fg)}
+.bk .s{grid-column:2;grid-row:1/span 3;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:4px}
+.bk .m{display:none}
+.empty{padding:24px 0;text-align:center;color:var(--muted-fg)}
+
+dialog{border:0;padding:0;color:var(--fg);background:var(--card);width:100%;max-width:100%;max-height:92dvh;margin:auto 0 0;border-radius:12px 12px 0 0;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(15 23 42/.55)}
+dialog[open]{animation:up .2s ease-out}
+@keyframes up{from{transform:translateY(24px);opacity:.3}}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--card)}
+.db{padding:16px 16px max(16px,env(safe-area-inset-bottom));display:grid;gap:16px}
+.x{width:44px;padding:0}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 16px}
+.facts dt{color:var(--muted-fg)}
+.facts dd{font-weight:500}
+.acts2{display:flex;flex-wrap:wrap;gap:8px}
+.acts2 .btn{flex:1 1 140px}
+fieldset{border:0}
+legend,label.lab{font-weight:600;display:block;margin-bottom:4px}
+.pick{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
+.pick input{width:20px;height:20px;accent-color:var(--accent)}
+textarea{width:100%;min-height:128px;padding:10px 12px;border:1px solid var(--control-border);border-radius:6px;resize:vertical}
+.help{font-size:14px;color:var(--muted-fg)}
+.preview{background:var(--muted);border-radius:8px;padding:12px;color:var(--on-primary);overflow-wrap:anywhere}
+.err{color:var(--danger);font-weight:600}
+
+#toast{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));margin:auto;max-width:480px;display:none;align-items:center;gap:12px;background:var(--on-primary);color:#fff;padding:8px 8px 8px 16px;border-radius:8px;z-index:40}
+#toast.on{display:flex}
+#toast span{flex:1;padding:8px 0}
+#toast .btn{color:var(--on-primary)}
+
+@media(min-width:700px){
+  main{padding:24px;gap:24px}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .row{grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+  .boat{display:block}
+  .axisrow .axis .minor{display:block}
+  .cols,.bk{grid-template-columns:112px minmax(0,1.3fr) minmax(0,1fr) 88px 148px;gap:12px}
+  .cols{display:grid;font-size:13px;font-weight:600;color:var(--muted-fg);padding:0 4px 6px}
+  .bk>*{grid-row:1!important;align-self:center}
+  .bk .t{grid-column:1}.bk .w{grid-column:2}.bk .b{grid-column:3}
+  .bk .m{display:block;grid-column:4;text-align:right}
+  .bk .s{grid-column:5;align-items:flex-start}
+  dialog{width:440px;height:100dvh;max-height:100dvh;margin:0 0 0 auto;border-radius:0}
+}
+@media(max-width:699px){.axisrow>div:first-child{display:none}.bar{font-size:12px;padding:0 3px;text-overflow:clip}}
+@media(min-width:1100px){
+  main{grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto auto 1fr;grid-template-areas:"stats stats" "boats side" "list side"}
+  .side{display:flex;flex-direction:column;gap:24px;grid-area:side}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to today's bookings</a>
+
+<header>
+  <div class="brand"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7c3-3 5 3 8 0s5 3 8 0 3 0 4 0M2 13c3-3 5 3 8 0s5 3 8 0 3 0 4 0M2 19c3-3 5 3 8 0s5 3 8 0 3 0 4 0"/></svg></span>Tidewell</div>
+  <h1>Today · Saturday 11 July</h1>
+  <div class="clock num"><span class="sr">Time now </span>13:20</div>
+</header>
+
+<main id="main" tabindex="-1">
+  <dl class="stats" id="stats"></dl>
+
+  <div class="side">
+    <section class="panel" id="next" aria-labelledby="h-next">
+      <div class="head"><h2 id="h-next">Next at the desk</h2></div>
+      <ol class="q" id="queue"></ol>
+    </section>
+    <section class="panel" id="wind" aria-labelledby="h-wind"></section>
+  </div>
+
+  <section class="panel" id="boats" aria-labelledby="h-boats">
+    <div class="head"><h2 id="h-boats">Boats</h2><span class="help">Line marks now. Shaded from 15:00: wind warning.</span></div>
+    <div id="timeline"></div>
+    <div class="legend" aria-hidden="true">
+      <span class="tag out">Out</span><span class="tag late">Late</span><span class="tag">Booked</span><span class="tag wind">Wind risk</span><span class="tag back">Returned</span>
+    </div>
+  </section>
+
+  <section class="panel" id="list" aria-labelledby="h-list">
+    <div class="head"><h2 id="h-list">All bookings</h2><span class="help" id="count" role="status"></span></div>
+    <div class="tools">
+      <label class="sr" for="search">Search name, boat or phone</label>
+      <input class="search" id="search" type="search" placeholder="Search name, boat or phone" autocomplete="off">
+      <div id="filters" class="tools" style="margin:0" role="group" aria-label="Filter bookings"></div>
+    </div>
+    <div class="cols" aria-hidden="true"><span>Time</span><span>Customer</span><span>Boat</span><span style="text-align:right">To pay</span><span>Status</span></div>
+    <ul id="rows"></ul>
+  </section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <div class="dh"><h2 id="dlg-title"></h2><button class="btn x" data-act="close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="db" id="dlg-body"></div>
+</dialog>
+
+<div id="toast"><span id="toast-msg" role="status"></span><button class="btn" data-act="undo" id="undo">Undo</button></div>
+
+<script>
+const NOW = 800; // 13:20, fixed for this sample day
+const boats = [["K1","Kayak 1"],["K2","Kayak 2"],["D1","Dinghy 1"],["D2","Dinghy 2"],["P1","Pedal boat"],["M1","Motorboat"]];
+// paid = taken today; deposit = that payment was a deposit; due = still to collect
+const B = [
+  {id:1,name:"Tom Becker",boat:"D2",s:540,e:660,st:"back",paid:220,due:0,tel:"555-0141"},
+  {id:2,name:"Daniel Okafor",boat:"K2",s:690,e:840,st:"out",paid:180,due:0,tel:"555-0117"},
+  {id:3,name:"Priya Shah",boat:"K1",s:720,e:840,st:"out",paid:150,due:0,tel:"555-0162"},
+  {id:4,name:"Mei Lin",boat:"D1",s:750,e:870,st:"out",paid:280,due:0,tel:"555-0188"},
+  {id:5,name:"Sam Whitaker",boat:"P1",s:780,e:840,st:"late",paid:40,deposit:true,due:30,tel:"555-0129"},
+  {id:6,name:"Rosa Alvarez",boat:"M1",s:810,e:870,st:"due",paid:100,deposit:true,due:80,tel:"555-0155"},
+  {id:7,name:"Hannah Kovac",boat:"K1",s:900,e:990,st:"booked",wind:true,paid:50,deposit:true,due:40,tel:"555-0173"},
+  {id:8,name:"Luis Moreno",boat:"D2",s:930,e:1050,st:"booked",wind:true,paid:70,deposit:true,due:110,tel:"555-0136"},
+  {id:9,name:"Aisha Bello",boat:"K2",s:960,e:1080,st:"booked",wind:true,paid:50,deposit:true,due:70,tel:"555-0194"}
+];
+const WIND_MSG = "Hi {name}, Tidewell here. There is a wind warning from 15:00 today, which affects your {time} booking ({boat}). Please reply or call us so we can move it or cancel.";
+const LATE_MSG = "Hi {name}, Tidewell here. We are still holding your {boat} from {time}. Are you on your way?";
+
+const $ = s => document.querySelector(s);
+const t = m => String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const boatName = id => boats.find(b=>b[0]===id)[1];
+const get = id => B.find(b=>b.id===+id);
+const first = b => b.name.split(" ")[0];
+const money = n => "$"+n.toLocaleString("en-US");
+const ICON = {
+  check:'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>',
+  msg:'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+  phone:'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+  wind:'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h9a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7a3 3 0 1 1-3 3"/></svg>'
+};
+const label = b => ({back:"Returned",out:"Out",late:(NOW-b.s)+" min late",due:"Due in "+(b.s-NOW)+" min",booked:"Booked"})[b.st];
+const tag = b => `<span class="tag ${b.st}">${label(b)}</span>`;
+const windy = b => b.wind && b.st==="booked";
+const sentNote = b => b.sent ? `<span class="sent">${ICON.check}Texted ${b.sent}</span>` : "";
+
+let filter = "all";
+const FILTERS = [["all","All",()=>true],["todo","To arrive",b=>["late","due","booked"].includes(b.st)],["out","Out",b=>b.st==="out"],["wind","Wind",windy]];
+
+function boatState(id){
+  const mine = B.filter(b=>b.boat===id);
+  const out = mine.find(b=>b.st==="out");
+  if(out) return {k:"out",html:`<span class="tag out">Out · back ${t(out.e)}</span>`};
+  if(mine.some(b=>b.st==="late")) return {k:"held",html:'<span class="tag late">Held · late</span>'};
+  const n = mine.filter(b=>b.st==="due"||b.st==="booked").sort((a,c)=>a.s-c.s)[0];
+  return {k:"free",html:`<span class="tag free">${n?"Free until "+t(n.s):"Free"}</span>`};
+}
+
+function render(){
+  const out = B.filter(b=>b.st==="out").sort((a,c)=>a.e-c.e);
+  const free = boats.filter(b=>boatState(b[0]).k==="free");
+  const taken = B.reduce((n,b)=>n+b.paid,0);
+  const dep = B.reduce((n,b)=>n+(b.deposit?(b.dep??b.paid):0),0);
+  $("#stats").innerHTML = [
+    ["Boats out",out.length+" of 6",out.length?"Next back "+t(out[0].e)+", "+boatName(out[0].boat):"All boats are in"],
+    ["Free now",free.length,free.map(b=>b[1]).join(", ")||"None"],
+    ["Bookings today",B.length,B.filter(b=>b.st==="back").length+" returned, "+B.filter(b=>["late","due","booked"].includes(b.st)).length+" to arrive"],
+    ["Taken today",money(taken),"Includes "+money(dep)+" deposits"]
+  ].map(([a,v,s])=>`<div class="stat"><dt>${a}</dt><dd class="num">${v}<small>${s}</small></dd></div>`).join("");
+
+  const queue = B.filter(b=>["late","due","booked"].includes(b.st)).sort((a,c)=>a.s-c.s).slice(0,3);
+  $("#queue").innerHTML = queue.map(b=>`<li class="${b.st==="late"?"late":""}">
+    <time class="num">${t(b.s)}</time>
+    <div><div class="who">${b.name}</div><div class="sub">${boatName(b.boat)} · ${b.due?money(b.due)+" to pay":"Paid"}</div>${b.st==="booked"?(windy(b)?'<span class="tag wind">Wind risk</span> ':""):tag(b)} ${sentNote(b)}</div>
+    <div class="acts">${b.st==="booked"
+      ? `<button class="btn" data-act="open" data-id="${b.id}">Details<span class="sr"> for ${b.name}</span></button>`
+      : `<button class="btn ${b===queue[0]?"primary":""}" data-act="checkin" data-id="${b.id}">${ICON.check}Check in<span class="sr"> ${b.name}</span></button>
+         ${b.st==="late"?`<button class="btn" data-act="text" data-id="${b.id}">${ICON.msg}Text<span class="sr"> ${b.name}</span></button>`:""}
+         <button class="btn" data-act="open" data-id="${b.id}">Details<span class="sr"> for ${b.name}</span></button>`}</div></li>`).join("")
+    || '<li class="empty" style="display:block">No one else is due today.</li>';
+
+  const w = B.filter(windy), unsent = w.filter(b=>!b.sent);
+  $("#wind").innerHTML = `<h2 id="h-wind">${ICON.wind}Wind warning from 15:00</h2>
+    <p>${w.length?`${w.length} booking${w.length>1?"s":""} affected. ${unsent.length?unsent.length+" not yet messaged.":"All messaged."}`:"No upcoming bookings affected."}</p>
+    <ul>${w.map(b=>`<li><span><span class="num">${t(b.s)}</span> ${b.name}, ${boatName(b.boat)}</span>${sentNote(b)||"<span>Not messaged</span>"}</li>`).join("")}</ul>
+    ${w.length?`<button class="btn ${unsent.length?"primary":""}" data-act="windmsg">${ICON.msg}${unsent.length?`Message ${unsent.length} booking${unsent.length>1?"s":""}`:"Message again"}</button>`:""}`;
+
+  const pos = m => ((m-540)/540*100).toFixed(3)+"%";
+  $("#timeline").innerHTML = `<div class="row axisrow" style="border:0;padding:0" aria-hidden="true"><div></div><div class="axis num">${
+      [9,10,11,12,13,14,15,16,17,18].map(h=>`<span class="${h%3?"minor":""}" style="left:${pos(h*60)}">${h}:00</span>`).join("")}</div></div>` +
+    boats.map(([id,name])=>`<div class="row"><div class="boat"><strong>${name}</strong> ${boatState(id).html}</div>
+    <div class="track">${B.filter(b=>b.boat===id).map(b=>`<button class="bar ${windy(b)?"wind":b.st}" style="left:${pos(b.s)};width:${((b.e-b.s)/5.4).toFixed(3)}%" data-act="open" data-id="${b.id}" title="${b.name}, ${t(b.s)} to ${t(b.e)}" aria-label="${name}: ${b.name}, ${t(b.s)} to ${t(b.e)}, ${label(b)}${windy(b)?", wind risk":""}">${first(b)}</button>`).join("")}<i class="nowline"></i></div></div>`).join("");
+
+  $("#filters").innerHTML = FILTERS.map(([k,n,f])=>`<button class="btn chip" data-act="filter" data-id="${k}" aria-pressed="${filter===k}">${n} <span class="num">${B.filter(f).length}</span></button>`).join("");
+  renderRows();
+}
+
+function renderRows(){
+  const q = $("#search").value.trim().toLowerCase();
+  const f = FILTERS.find(x=>x[0]===filter)[2];
+  const list = B.filter(b=>f(b) && (b.name+" "+boatName(b.boat)+" "+b.tel).toLowerCase().includes(q)).sort((a,c)=>a.s-c.s);
+  $("#count").textContent = `${list.length} of ${B.length} shown`;
+  $("#rows").innerHTML = list.map(b=>`<li><button class="bk" data-act="open" data-id="${b.id}">
+    <span class="t num">${t(b.s)}–${t(b.e)}</span><span class="w">${b.name}</span><span class="b">${boatName(b.boat)}</span>
+    <span class="m num">${b.due?money(b.due):"Paid"}</span>
+    <span class="s">${tag(b)}${windy(b)?'<span class="tag wind">Wind risk</span>':""}</span></button></li>`).join("")
+    || '<li class="empty">No bookings match.<br><button class="btn" data-act="clear">Show all bookings</button></li>';
+}
+
+/* dialogs */
+const dlg = $("#dlg");
+let opener = null, compose = null;
+function show(title,html){
+  if(!dlg.open) opener = document.activeElement && {act:document.activeElement.dataset.act,id:document.activeElement.dataset.id,cls:document.activeElement.classList[0]};
+  $("#dlg-title").textContent = title;
+  $("#dlg-body").innerHTML = html;
+  if(!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+}
+// the page re-renders after actions, so find the opener again by its data attributes
+dlg.addEventListener("close",()=>{
+  if(!opener?.act) return;
+  const el = document.querySelector(`.${opener.cls}[data-act="${opener.act}"]${opener.id?`[data-id="${opener.id}"]`:""}`);
+  (el||$("#main")).focus({preventScroll:true});
+});
+
+function openBooking(id){
+  const b = get(id);
+  show(b.name, `<div>${tag(b)} ${windy(b)?'<span class="tag wind">Wind risk</span>':""} ${sentNote(b)}</div>
+    <dl class="facts"><dt>Boat</dt><dd>${boatName(b.boat)}</dd><dt>Time</dt><dd class="num">${t(b.s)}–${t(b.e)}</dd>
+    <dt>Phone</dt><dd class="num">${b.tel}</dd><dt>Paid today</dt><dd class="num">${money(b.paid)}${b.deposit&&b.due?" (deposit)":""}</dd>
+    <dt>To pay</dt><dd class="num">${money(b.due)}</dd></dl>
+    <div class="acts2">
+      ${b.st==="late"||b.st==="due"?`<button class="btn primary" data-act="checkin" data-id="${b.id}">${ICON.check}Check in</button>`:""}
+      ${b.st==="out"?`<button class="btn primary" data-act="return" data-id="${b.id}">${ICON.check}Mark returned</button>`:""}
+      ${b.due?`<button class="btn" data-act="pay" data-id="${b.id}">Record ${money(b.due)} paid</button>`:""}
+      <button class="btn" data-act="text" data-id="${b.id}">${ICON.msg}Text</button>
+      <a class="btn" href="tel:${b.tel}">${ICON.phone}Call</a>
+    </div>`);
+}
+
+function openCompose(ids,template,title){
+  compose = {ids};
+  const many = ids.length>1;
+  show(title, `${many?`<fieldset><legend>Send to</legend>${ids.map(id=>{const b=get(id);return `<label class="pick"><input type="checkbox" name="to" value="${id}" checked><span>${b.name} · <span class="num">${t(b.s)}</span> · ${boatName(b.boat)}</span></label>`}).join("")}</fieldset>`
+      :`<p><strong>To ${get(ids[0]).name}</strong> · <span class="num">${get(ids[0]).tel}</span></p>`}
+    <div><label class="lab" for="msg">Message</label><textarea id="msg" aria-describedby="msg-help">${template}</textarea>
+    <p class="help" id="msg-help">{name}, {time} and {boat} are filled in for each person.</p></div>
+    <div><p class="lab" style="font-weight:600">Preview</p><p class="preview" id="preview"></p></div>
+    <p class="err" id="msg-err" role="alert"></p>
+    <button class="btn primary" data-act="send" id="send"></button>`);
+  updateCompose();
+}
+const picked = () => compose.ids.length>1 ? [...dlg.querySelectorAll('[name=to]:checked')].map(i=>+i.value) : compose.ids;
+function updateCompose(){
+  const ids = picked(), b = get(ids[0] ?? compose.ids[0]);
+  $("#preview").textContent = $("#msg").value.replaceAll("{name}",first(b)).replaceAll("{time}",t(b.s)).replaceAll("{boat}",boatName(b.boat).toLowerCase());
+  $("#send").innerHTML = ICON.msg + (ids.length===1?"Send 1 text":`Send ${ids.length} texts`);
+  $("#msg-err").textContent = "";
+}
+
+/* toast with undo */
+let undoFn = null, timer;
+function toast(msg,undo){
+  undoFn = undo || null;
+  $("#toast-msg").textContent = msg;
+  $("#undo").hidden = !undo;
+  $("#toast").classList.add("on");
+  clearTimeout(timer);
+  timer = setTimeout(hideToast, undo?8000:4000);
+}
+function hideToast(){
+  if($("#toast").contains(document.activeElement)){timer=setTimeout(hideToast,4000);return}
+  $("#toast").classList.remove("on");
+}
+function change(b,patch,msg){
+  const old = {...b};
+  Object.assign(b,patch);
+  if(dlg.open) dlg.close();
+  render();
+  toast(msg,()=>{Object.keys(b).forEach(k=>delete b[k]);Object.assign(b,old);render();toast("Undone")});
+  if(document.activeElement===document.body) $("#main").focus({preventScroll:true});
+}
+
+document.addEventListener("click",e=>{
+  if(e.target===dlg){dlg.close();return}
+  const el = e.target.closest("[data-act]");
+  if(!el) return;
+  const {act,id} = el.dataset, b = id && get(id);
+  if(act==="close") dlg.close();
+  if(act==="open") openBooking(id);
+  if(act==="checkin") change(b,{st:"out"},`${b.name} checked in, ${boatName(b.boat)} is out.${b.due?" "+money(b.due)+" still to pay.":""}`);
+  if(act==="return") change(b,{st:"back"},`${boatName(b.boat)} marked returned.`);
+  if(act==="pay") change(b,{paid:b.paid+b.due,due:0,dep:b.deposit?b.paid:0},`${money(b.due)} recorded for ${b.name}.`);
+  if(act==="text") openCompose([+id], b.st==="late"?LATE_MSG:windy(b)?WIND_MSG:"Hi {name}, Tidewell here. ", "Text "+first(b));
+  if(act==="windmsg"){
+    const w = B.filter(windy), unsent = w.filter(x=>!x.sent);
+    openCompose((unsent.length?unsent:w).map(x=>x.id), WIND_MSG, "Wind warning message");
+  }
+  if(act==="send"){
+    const ids = picked();
+    if(!ids.length){$("#msg-err").textContent="Tick at least one person to send to.";return}
+    if(!$("#msg").value.trim()){$("#msg-err").textContent="Write a message before sending.";$("#msg").focus();return}
+    ids.forEach(i=>get(i).sent=t(NOW));
+    dlg.close(); render();
+    toast(ids.length===1?`Text sent to ${get(ids[0]).name}.`:`${ids.length} texts sent.`);
+    if(document.activeElement===document.body) $("#main").focus({preventScroll:true});
+  }
+  if(act==="undo" && undoFn) undoFn();
+  if(act==="filter"){filter=id;render();document.querySelector(`[data-act=filter][data-id=${id}]`).focus()}
+  if(act==="clear"){filter="all";$("#search").value="";render();$("#search").focus()}
+});
+$("#search").addEventListener("input",renderRows);
+dlg.addEventListener("input",e=>{if(compose && $("#msg") && (e.target.id==="msg"||e.target.name==="to")) updateCompose()});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewell: online booking for small boat-rental shops</title>
+<meta name="description" content="Customers book and pay a deposit on your own page. See every boat's day on one calendar. $29 a month for up to 10 boats, first month free, no card needed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0c2a33; --soft:#48636b; --paper:#eef4f2; --white:#fff; --line:#cddcda;
+  --sea:#0f6b73; --deep:#0a3842; --flag:#ff6a2b; --sun:#ffd34d;
+  --head:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.55;font-size:17px}
+h1,h2,h3{font-family:var(--head);line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:800}
+h2{font-size:clamp(2rem,4.4vw,3.1rem);font-weight:800}
+h3{font-size:1.35rem;font-weight:600}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
+.btn{display:inline-block;border:0;border-radius:999px;background:var(--flag);color:var(--ink);font-weight:700;padding:14px 26px;text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.45;cursor:default;filter:none}
+
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:12px}
+.logo{font-family:var(--head);font-weight:800;font-size:1.5rem;text-decoration:none;display:flex;align-items:center;gap:8px}
+header .btn{padding:9px 18px;font-size:.95rem}
+
+.hero{padding:40px 0 36px;display:grid;gap:22px}
+.hero p{font-size:1.2rem;color:var(--soft);max-width:36em}
+.hero .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.hero small{font-size:.95rem;color:var(--soft)}
+@media(min-width:900px){.hero{grid-template-columns:1.25fr 1fr;align-items:end;gap:56px;padding:64px 0 48px}}
+
+/* calendar */
+.board{background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 24px 50px -30px rgba(10,56,66,.45)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.bar strong{font-family:var(--head);font-size:1.2rem;display:block}
+.bar span{font-size:.9rem;color:var(--soft)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.wind{background:var(--ink);color:#fff}
+.ghost{background:transparent;border:1px solid var(--line)}
+.grid{padding:8px 12px 14px}
+.line{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:8px}
+.line+.line{border-top:1px solid var(--line)}
+.name{font-weight:600;font-size:.85rem;line-height:1.2;padding:6px 0}
+.name small{display:block;font-weight:400;color:var(--soft);font-size:.75rem}
+.track{position:relative;height:56px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 12.5%)}
+.hours{display:grid;grid-template-columns:repeat(8,1fr);font-size:.72rem;color:var(--soft)}
+.slot{position:absolute;top:6px;bottom:6px;border-radius:8px;background:var(--sea);color:#fff;font-size:.74rem;font-weight:600;padding:0 6px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;border:2px solid var(--white);transition:background .35s,color .35s}
+.slot.new{background:var(--sun);color:var(--ink);animation:pop .5s ease-out}
+.slot.blown{background:repeating-linear-gradient(135deg,var(--flag) 0 8px,#ff8a57 8px 16px);color:var(--ink)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.msg{display:none;border-top:1px solid var(--line);background:#fff3ec;padding:16px 18px}
+.msg.on{display:block}
+.bubble{background:var(--white);border:1px solid #f4c9b3;border-radius:14px 14px 14px 4px;padding:12px 14px;max-width:34em;margin-top:8px;font-size:.95rem}
+.note{font-size:.85rem;color:var(--soft);margin-top:10px;text-align:center}
+
+section{padding:72px 0}
+.lead{color:var(--soft);font-size:1.12rem;max-width:36em;margin-top:14px}
+
+.split{display:grid;gap:40px;align-items:center}
+@media(min-width:880px){.split{grid-template-columns:1fr 400px;gap:72px}}
+.shop{background:var(--white);border-radius:28px;border:8px solid var(--ink);padding:20px;max-width:400px;width:100%;margin-inline:auto}
+.shop .url{font-size:.8rem;color:var(--soft);background:var(--paper);border-radius:99px;text-align:center;padding:4px 8px;margin-bottom:16px}
+fieldset{border:0;margin-top:14px}
+legend{font-weight:700;font-size:.9rem;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer;position:relative}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:block;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.92rem;font-weight:500}
+.chips input:checked+span{background:var(--deep);border-color:var(--deep);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--flag);outline-offset:2px}
+.shop .btn{width:100%;margin-top:18px}
+#booked{min-height:3em;margin-top:10px;font-size:.9rem;text-align:center}
+#booked a{font-weight:700}
+
+.weather{background:var(--deep);color:#fff}
+.weather .lead{color:#b9d3d6}
+.steps{list-style:none;counter-reset:s;display:grid;gap:28px;margin-top:40px}
+.steps li{counter-increment:s;border-top:2px solid var(--flag);padding-top:16px}
+.steps li::before{content:counter(s);font-family:var(--head);font-weight:800;color:var(--flag);font-size:1.6rem}
+.steps p{color:#b9d3d6;margin-top:6px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.weather .btn{margin-top:36px}
+
+.start{display:grid;gap:36px}
+@media(min-width:880px){.start{grid-template-columns:1fr 1fr;gap:64px}}
+.price{font-family:var(--head);font-weight:800;font-size:clamp(4.5rem,12vw,7rem);line-height:1;margin-top:24px}
+.price small{font-size:1.15rem;font-family:var(--body);font-weight:500;color:var(--soft)}
+ul.inc{list-style:none;margin-top:20px}
+ul.inc li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
+ul.inc li::before{content:"✓";font-weight:700;color:var(--sea)}
+form{background:var(--white);border-radius:20px;border:1px solid var(--line);padding:26px;align-self:start}
+form label{display:block;font-weight:600;font-size:.92rem;margin-top:16px}
+form input,form select{width:100%;margin-top:6px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--white);font-weight:400;font-size:1rem}
+form .btn{width:100%;margin-top:22px}
+#status{margin-top:12px;font-weight:600;font-size:.95rem}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <a class="logo" href="#top">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#0a3842"/><path d="M5 17q5-6 10 0t10 0" fill="none" stroke="#ff6a2b" stroke-width="3" stroke-linecap="round"/></svg>
+    Tidewell
+  </a>
+  <a class="btn" href="#start">Start free month</a>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <h1>Your boats, booked online. Even when you’re out on the dock.</h1>
+      <div>
+        <p>Tidewell is booking software for small rental shops. Customers pick a boat and a time on your own page and pay a deposit by card. You see the whole day on one calendar.</p>
+        <div class="row" style="margin-top:22px">
+          <a class="btn" href="#start">Start your free month</a>
+          <small>No card needed. Then $29 a month for up to 10 boats.</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="board" id="board">
+      <div class="bar">
+        <div><strong>Saturday</strong><span id="summary" aria-live="polite"></span></div>
+        <div class="actions">
+          <button class="btn wind" id="blow" type="button">Too windy: message everyone</button>
+          <button class="btn ghost" id="reset" type="button" hidden>Reset demo</button>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="line" aria-hidden="true"><span></span><div class="hours"><span>9am</span><span>10</span><span>11</span><span>12</span><span>1pm</span><span>2</span><span>3</span><span>4</span></div></div>
+        <div id="rows"></div>
+      </div>
+      <div class="msg" id="msg">
+        <strong id="sent"></strong>
+        <div class="bubble">Hi, it’s too windy to take the boats out safely on Saturday. We can move you to <b>Sunday, same boat, same time</b>.</div>
+      </div>
+    </div>
+    <p class="note">Try the button. This is a demo with made-up boats and customers.</p>
+  </div>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <h2>Customers book on your page, not over your shoulder.</h2>
+        <p class="lead">They choose a boat, choose a time and pay the deposit by card. The booking lands on your calendar, so you don’t have to stop rigging a boat to answer the phone and find a pencil.</p>
+        <p class="lead">Try it: book a boat here and watch it appear in Saturday’s calendar above.</p>
+      </div>
+      <form class="shop" id="shop">
+        <div class="url">Your shop’s booking page (example)</div>
+        <h3>Rent a boat on Saturday</h3>
+        <fieldset><legend>Boat</legend><div class="chips" id="boats"></div></fieldset>
+        <fieldset><legend>Start time (2 hours)</legend><div class="chips" id="times"></div></fieldset>
+        <button class="btn" id="pay" type="submit">Pay deposit</button>
+        <p id="booked" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="weather">
+    <div class="wrap">
+      <h2>Wind picks up. One button, and everyone knows.</h2>
+      <p class="lead">No working down a list of phone numbers while the flags snap and people are already driving over.</p>
+      <ol class="steps">
+        <li><h3>You make the call</h3><p>You know your water. When it’s too strong to go out, you decide.</p></li>
+        <li><h3>Press the button</h3><p>Everyone booked that day gets your message. Nobody gets missed.</p></li>
+        <li><h3>They get a new date</h3><p>The same message offers another day, so a blown-out Saturday has a way to become a Sunday rental.</p></li>
+      </ol>
+      <a class="btn" href="#start">Start your free month</a>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="wrap start">
+      <div>
+        <h2>One price. First month free.</h2>
+        <p class="price">$29 <small>a month, up to 10 boats</small></p>
+        <ul class="inc">
+          <li>Your own booking page, with card deposits</li>
+          <li>Every boat’s day on one calendar</li>
+          <li>One-button weather messages with a new date</li>
+          <li>Free for the first month, no card needed</li>
+        </ul>
+      </div>
+      <form id="signup">
+        <h3>Start your free month</h3>
+        <label>Shop name<input name="shop" autocomplete="organization" required></label>
+        <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+        <label>How many boats?
+          <select name="boats" required>
+            <option value="">Choose one</option><option>1–3</option><option>4–6</option><option>7–10</option>
+          </select>
+        </label>
+        <button class="btn" type="submit">Start free month</button>
+        <p id="status" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Tidewell: online booking for small boat-rental shops.</div></footer>
+
+<script>
+// Set this to the address that accepts new sign-ups (receives a POST with shop, email, boats).
+const SIGNUP_URL = "";
+
+const OPEN = 9, CLOSE = 17, LENGTH = 2;
+const fleet = [
+  {name:"Skiff 1", type:"Motor", taken:[[9,2,"Ortiz"],[13,3,"Nguyen"]]},
+  {name:"Skiff 2", type:"Motor", taken:[[11,2,"Baker"]]},
+  {name:"Pontoon", type:"8 seats", taken:[[10,3,"Walsh"],[14,3,"Haddad"]]},
+  {name:"Sailboat", type:"16 ft", taken:[[12,4,"Kim"]]},
+  {name:"Kayak", type:"Double", taken:[[9,2,"Rossi"],[15,2,"Cole"]]}
+];
+const start = fleet.map(b => b.taken.slice());
+let windy = false;
+const $ = id => document.getElementById(id);
+const clock = h => (h % 12 || 12) + (h < 12 ? "am" : "pm");
+
+function drawCalendar(fresh){
+  $("rows").innerHTML = fleet.map((b,i) =>
+    `<div class="line"><div class="name">${b.name}<small>${b.type}</small></div><div class="track">` +
+    b.taken.map(([h,len,who]) => {
+      const cls = windy ? "blown" : (fresh && fresh.boat === i && fresh.hour === h ? "new" : "");
+      return `<div class="slot ${cls}" style="left:${(h-OPEN)/(CLOSE-OPEN)*100}%;width:${len/(CLOSE-OPEN)*100}%" title="${who}, ${clock(h)} to ${clock(h+len)}">${who}</div>`;
+    }).join("") + `</div></div>`).join("");
+  const n = fleet.reduce((t,b) => t + b.taken.length, 0);
+  $("summary").textContent = windy ? `${n} bookings offered Sunday` : `${n} bookings, deposits paid`;
+  $("sent").textContent = `Sent to all ${n} customers booked Saturday:`;
+  $("msg").classList.toggle("on", windy);
+  $("blow").disabled = windy;
+  $("blow").textContent = windy ? "Message sent" : "Too windy: message everyone";
+  $("reset").hidden = !windy;
+}
+
+const free = (b,h) => b.taken.every(([s,len]) => h + LENGTH <= s || h >= s + len);
+const chip = (name,value,label,on) => `<label><input type="radio" name="${name}" value="${value}"${on?" checked":""}><span>${label}</span></label>`;
+
+function drawShop(boat){
+  const open = fleet.map(b => { const t=[]; for(let h=OPEN;h<=CLOSE-LENGTH;h++) if(free(b,h)) t.push(h); return t; });
+  if(boat === undefined || !open[boat].length) boat = open.findIndex(t => t.length);
+  $("boats").innerHTML = fleet.map((b,i) => open[i].length ? chip("boat",i,b.name,i===boat) : "").join("");
+  const times = windy || boat < 0 ? [] : open[boat];
+  $("times").innerHTML = times.map((h,i) => chip("time",h,clock(h),i===0)).join("") ||
+    (windy ? "Saturday is closed for wind. Reset the demo to book." : "Saturday is fully booked.");
+  $("pay").disabled = !times.length;
+}
+
+$("boats").addEventListener("change", e => { drawShop(+e.target.value); $("boats").querySelector("input:checked").focus(); });
+$("shop").addEventListener("submit", e => {
+  e.preventDefault();
+  const data = new FormData(e.target), boat = +data.get("boat"), hour = +data.get("time");
+  fleet[boat].taken.push([hour,LENGTH,"You"]);
+  drawCalendar({boat,hour});
+  drawShop(boat);
+  $("booked").innerHTML = `Booked: ${fleet[boat].name} at ${clock(hour)}. No real card charged. <a href="#board">See it on the calendar</a>`;
+});
+$("blow").addEventListener("click", () => { windy = true; drawCalendar(); drawShop(); $("booked").textContent = ""; });
+$("reset").addEventListener("click", () => {
+  windy = false;
+  fleet.forEach((b,i) => b.taken = start[i].slice());
+  drawCalendar(); drawShop(); $("booked").textContent = "";
+});
+
+$("signup").addEventListener("submit", async e => {
+  e.preventDefault();
+  const form = e.target, status = $("status"), button = form.querySelector("button");
+  if(!SIGNUP_URL){
+    status.textContent = "Sign-up isn’t open on this page yet, so your details were not sent.";
+    return;
+  }
+  button.disabled = true;
+  status.textContent = "Sending…";
+  try{
+    const res = await fetch(SIGNUP_URL, {method:"POST", body:new FormData(form), headers:{Accept:"application/json"}});
+    if(!res.ok) throw new Error(res.status);
+    form.reset();
+    status.textContent = "Got it. Your free month request is in.";
+  }catch(err){
+    status.textContent = "That didn’t go through. Please try again.";
+    button.disabled = false;
+    return;
+  }
+  button.disabled = false;
+});
+
+drawCalendar();
+drawShop();
+</script>
+</body>
+</html>

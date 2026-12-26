@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewell: today at the dock</title>
+<meta name="description" content="The desk screen for a boat rental shop: which boats are out, who is next, and who to message about the wind.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · genre: modern-minimal · theme: Wayfind (wayfind: platform) · deal: manual · shape: app screen · screen: day board, next check-out, wind messages · posture: committed · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E3 S5 R4 V4 · weakest: E, no render pass was possible; layout and contrast are judged from the source */
+/* Hallmark · waive 64 · theme material is mono (Chivo Mono) · the departure-board face sets this whole day board */
+/* Hallmark · finish-review: in-thread from source, no screenshots · sloplint not run (no command line) */
+:root {
+  --color-paper: oklch(95.5% 0.006 250); --color-paper-2: oklch(91% 0.009 250); --color-paper-3: oklch(99.5% 0.005 250);
+  --color-ink: oklch(16% 0.014 262); --color-ink-2: oklch(29% 0.014 262); --color-muted: oklch(45% 0.016 260);
+  --color-rule: oklch(80% 0.011 250);
+  --color-accent: oklch(51% 0.22 264); --color-accent-deep: oklch(43% 0.2 264);
+  --color-accent-2: oklch(81% 0.16 82); --color-wind: oklch(91% 0.08 85);
+  --color-accent-ink: oklch(99.5% 0.003 250); --color-focus: oklch(51% 0.22 264);
+  --color-scrim: oklch(16% 0.014 262 / 0.55);
+  --font-body: "Chivo Mono", ui-monospace, monospace; --font-display: var(--font-body);
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.1875rem; --text-xl: 1.5rem; --text-2xl: 2rem;
+  --rule: 2px; --dur-micro: 120ms;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: clip; }
+body { background: var(--color-paper); color: var(--color-ink); font: 400 var(--text-md)/1.55 var(--font-body); font-variant-numeric: tabular-nums; font-synthesis: none; -webkit-text-size-adjust: 100%; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+h2 { font-size: var(--text-xl); }
+h3 { font-size: var(--text-lg); }
+p { text-wrap: pretty; }
+::selection { background: var(--color-accent-2); color: var(--color-ink); }
+input, textarea { caret-color: var(--color-accent); accent-color: var(--color-accent); }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+[hidden] { display: none !important; }
+html:not(.js) .needs-js { display: none; }
+
+.wrap { width: 100%; max-width: 90rem; margin-inline: auto; padding-inline: var(--space-md); }
+.top { border-bottom: var(--rule) solid var(--color-ink); background: var(--color-paper-3); }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-xl); padding-block: var(--space-sm); }
+h1 { font-size: var(--text-xl); }
+.when { font-size: var(--text-sm); }
+.when b { font-weight: 800; font-size: var(--text-lg); margin-left: var(--space-xs); }
+.till { font-size: var(--text-sm); margin-left: auto; }
+.till b { font-weight: 800; font-size: var(--text-lg); }
+
+main.wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); padding-block: var(--space-lg) var(--space-2xl); grid-template-areas: "next" "wind" "boats" "book"; }
+.side, .day { display: contents; }
+.next { grid-area: next; } .wind { grid-area: wind; } .boats { grid-area: boats; } .book { grid-area: book; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--space-md); border: var(--rule) solid var(--color-ink); border-radius: 0; background: var(--color-paper-3); color: var(--color-ink); font: 800 var(--text-sm)/1 var(--font-body); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-micro) steps(1); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn-primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+@media (hover: hover) {
+  .btn:hover:not(:disabled) { background: var(--color-paper-2); }
+  .btn-primary:hover:not(:disabled) { background: var(--color-accent-deep); }
+}
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+
+.panel { border: var(--rule) solid var(--color-ink); background: var(--color-paper-3); align-self: start; }
+.panel-body { padding: var(--space-md); display: grid; gap: var(--space-sm); }
+.panel-head { padding: var(--space-sm) var(--space-md); background: var(--color-ink); color: var(--color-paper); display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm); flex-wrap: wrap; }
+.panel-head strong { color: var(--color-accent-2); font-weight: 800; }
+.who { font-size: var(--text-2xl); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; overflow-wrap: break-word; }
+.sub { font-size: var(--text-sm); color: var(--color-muted); }
+.then { list-style: none; border-top: var(--rule) solid var(--color-ink); }
+.then li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: var(--space-xs); padding: var(--space-xs) var(--space-md); font-size: var(--text-sm); border-bottom: 1px solid var(--color-rule); }
+.then li:last-child { border-bottom: 0; }
+.then b { font-weight: 800; }
+
+.wind .panel-head { background: var(--color-accent-2); color: var(--color-ink); border-bottom: var(--rule) solid var(--color-ink); }
+.wind ul { list-style: none; }
+.wind li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 var(--space-sm); font-size: var(--text-sm); padding-block: var(--space-2xs); border-bottom: 1px solid var(--color-rule); }
+
+.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-2xs) var(--space-md); margin-bottom: var(--space-sm); }
+.boat-list { list-style: none; border: var(--rule) solid var(--color-ink); background: var(--color-paper-3); }
+.axis, .boat { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name act" "state act" "strip strip"; gap: var(--space-2xs) var(--space-sm); padding: var(--space-sm); }
+.boat + .boat { border-top: 1px solid var(--color-rule); }
+.axis { border-bottom: var(--rule) solid var(--color-ink); grid-template-areas: "strip strip"; padding-block: var(--space-xs); }
+.axis span.label { display: none; }
+.hours { grid-area: strip; position: relative; height: 1.25rem; font-size: var(--text-xs); }
+.hours span { position: absolute; top: 0; left: calc((var(--h) - 9) / 9 * 100%); transform: translateX(-50%); }
+.hours span:first-child { transform: none; }
+.hours span:last-child { transform: translateX(-100%); }
+.name { grid-area: name; font-size: var(--text-md); font-weight: 800; }
+.state { grid-area: state; font-size: var(--text-sm); line-height: 1.4; }
+.tag { display: inline-block; padding: 0 var(--space-xs); margin-right: var(--space-xs); border: var(--rule) solid var(--color-ink); font-weight: 800; }
+.tag[data-kind="out"] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.tag[data-kind="late"] { background: var(--color-accent-2); }
+.act { grid-area: act; align-self: center; }
+.strip { grid-area: strip; position: relative; isolation: isolate; height: 2.5rem; margin-top: var(--space-2xs); background: linear-gradient(to right, var(--color-paper) 66.667%, var(--color-wind) 66.667%); }
+.bar { position: absolute; z-index: 1; top: var(--space-xs); bottom: var(--space-xs); left: calc((var(--s) - 9) / 9 * 100%); width: calc((var(--e) - var(--s)) / 9 * 100% - 2px); overflow: hidden; white-space: nowrap; padding-left: var(--space-2xs); border: var(--rule) solid var(--color-ink); background: var(--color-paper-3); font: 500 var(--text-xs)/1.25rem var(--font-body); }
+.bar[data-status="returned"] { border: 1px solid var(--color-muted); background: var(--color-paper-2); color: var(--color-muted); line-height: calc(1.25rem + 2px); }
+.bar[data-status="out"] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.bar[data-status="late"] { background: var(--color-accent-2); }
+.now { position: absolute; top: 0; bottom: 0; width: var(--rule); margin-left: -1px; left: calc((var(--now, 13.333) - 9) / 9 * 100%); background: var(--color-ink); pointer-events: none; }
+.key { font-size: var(--text-xs); color: var(--color-muted); margin-top: var(--space-xs); }
+
+table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+th { text-align: left; font-weight: 500; color: var(--color-muted); padding: var(--space-xs) var(--space-sm) var(--space-xs) 0; border-bottom: var(--rule) solid var(--color-ink); white-space: nowrap; }
+td { padding: var(--space-sm) var(--space-sm) var(--space-sm) 0; border-bottom: 1px solid var(--color-rule); vertical-align: top; }
+td:first-child { font-weight: 800; white-space: nowrap; }
+td a { color: var(--color-ink); text-underline-offset: 3px; display: inline-block; padding-block: var(--space-2xs); }
+td a:hover { color: var(--color-accent); }
+
+dialog { position: fixed; inset: 0; margin: auto; width: min(40rem, 100% - 1rem); height: fit-content; max-height: 92dvh; overflow-y: auto; border: var(--rule) solid var(--color-ink); background: var(--color-paper-3); color: var(--color-ink); }
+dialog::backdrop { background: var(--color-scrim); }
+.dlg-head { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); background: var(--color-paper-3); border-bottom: var(--rule) solid var(--color-ink); }
+.dlg-body { padding: var(--space-md); display: grid; gap: var(--space-md); }
+label.field { display: grid; gap: var(--space-2xs); font-size: var(--text-sm); font-weight: 500; }
+textarea { width: 100%; min-height: 7.5rem; resize: vertical; padding: var(--space-sm); border: var(--rule) solid var(--color-ink); border-radius: 0; background: var(--color-paper-3); color: var(--color-ink); font: 400 var(--text-md)/1.5 var(--font-body); }
+.msg { border-top: var(--rule) solid var(--color-ink); padding-top: var(--space-sm); display: grid; gap: var(--space-xs); }
+.msg blockquote { font-size: var(--text-sm); background: var(--color-paper); padding: var(--space-sm); overflow-wrap: anywhere; }
+.check { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding-inline: var(--space-xs); font-size: var(--text-sm); font-weight: 500; cursor: pointer; }
+.check input { width: 1.25rem; height: 1.25rem; }
+
+.undo { position: fixed; z-index: 500; left: var(--space-md); right: var(--space-md); bottom: var(--space-md); max-width: 34rem; margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); font-size: var(--text-sm); }
+
+@media (min-width: 48rem) {
+  .axis, .boat { grid-template-columns: 13rem minmax(0, 1fr) 9.5rem; grid-template-areas: "name strip act" "state strip act"; align-items: center; column-gap: var(--space-md); }
+  .axis { grid-template-areas: "label strip end"; }
+  .axis span.label { display: block; grid-area: label; font-size: var(--text-xs); color: var(--color-muted); }
+  .strip { align-self: stretch; height: auto; min-height: 2.75rem; margin-top: 0; }
+  .bar { top: var(--space-xs); bottom: var(--space-xs); display: flex; align-items: center; }
+  .act { justify-self: end; }
+}
+@media (min-width: 68rem) {
+  .wrap { padding-inline: var(--space-lg); }
+  main.wrap { grid-template-columns: minmax(0, 1fr) 22rem; grid-template-areas: "day side"; align-items: start; }
+  .day, .side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+  .day { grid-area: day; } .side { grid-area: side; }
+  .next, .wind, .boats, .book { grid-area: auto; }
+}
+@media (max-width: 40rem) {
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table, tbody { display: block; }
+  tr { display: grid; grid-template-columns: 7rem minmax(0, 1fr); column-gap: var(--space-sm); padding-block: var(--space-sm); border-bottom: 1px solid var(--color-rule); }
+  td { display: block; padding: 0; border: 0; }
+  td:first-child { grid-row: span 4; }
+  td a { display: flex; align-items: center; min-height: 44px; }
+  .till { margin-left: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { transform: none; } }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<header class="top">
+  <div class="wrap">
+    <h1>Tidewell</h1>
+    <p class="when">Saturday 11 July <b><time id="clock">13:20</time></b></p>
+    <p class="till"><b>$1,140</b> taken today, <b>$310</b> of it deposits</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="side">
+  <section class="panel next" aria-labelledby="next-title">
+    <div class="panel-head"><h2 id="next-title">Next out</h2> <strong id="next-flag">20 min late</strong></div>
+    <div class="panel-body">
+      <p class="who" id="next-name">Aisha Karim</p>
+      <p id="next-detail">Dinghy 2, booked 13:00 to 14:30</p>
+      <div class="actions" id="next-actions">
+        <button type="button" class="btn needs-js" id="next-out">Check out</button>
+        <a class="btn" id="next-call" href="tel:+12025550146">Call</a>
+        <a class="btn" id="next-text" href="sms:+12025550146?&amp;body=Hi%20Aisha%2C%20your%2013%3A00%20booking%20for%20Dinghy%202%20at%20Tidewell%20is%20waiting.%20Are%20you%20on%20your%20way%3F">Text</a>
+      </div>
+    </div>
+    <ul class="then" id="then" aria-label="After that">
+      <li><b>14:30</b><span>Ben Halloran, Kayak 1</span></li>
+      <li><b>15:00</b><span>Nora Lindqvist, Dinghy 1</span></li>
+      <li><b>16:00</b><span>Diego Santos, Pedal boat</span></li>
+    </ul>
+  </section>
+
+  <section class="panel wind" aria-labelledby="wind-title">
+    <div class="panel-head"><h2 id="wind-title">Wind from 15:00</h2></div>
+    <div class="panel-body">
+      <p id="wind-status">3 bookings are on the water after 15:00. None messaged yet.</p>
+      <ul>
+        <li><span>Ben Halloran</span><span data-wind="7">14:30, Kayak 1</span></li>
+        <li><span>Nora Lindqvist</span><span data-wind="8">15:00, Dinghy 1</span></li>
+        <li><span>Diego Santos</span><span data-wind="9">16:00, Pedal boat</span></li>
+      </ul>
+      <button type="button" class="btn btn-primary needs-js" id="wind-open">Message 3 bookings</button>
+    </div>
+  </section>
+  </div>
+
+  <div class="day">
+  <section class="boats" aria-labelledby="boats-title">
+    <div class="section-head"><h2 id="boats-title">Boats</h2><p id="tally">2 out, 4 at the dock</p></div>
+    <ul class="boat-list">
+      <li class="axis" aria-hidden="true">
+        <span class="label">Today</span>
+        <div class="hours"><span style="--h:9">9:00</span><span style="--h:12">12:00</span><span style="--h:15">15:00</span><span style="--h:18">18:00</span></div>
+      </li>
+      <li class="boat" data-boat="Kayak 1">
+        <h3 class="name">Kayak 1</h3>
+        <p class="state"><span class="tag" data-kind="in">In</span><span class="info">Ben at 14:30</span></p>
+        <div class="strip" role="img" aria-label="Priya 9:00 to 10:30, Ben 14:30 to 16:00"><span class="bar" data-id="1" data-status="returned" style="--s:9;--e:10.5">Priya</span><span class="bar" data-id="7" data-status="upcoming" style="--s:14.5;--e:16">Ben</span><span class="now"></span></div>
+        <div class="act"><button type="button" class="btn needs-js" hidden></button></div>
+      </li>
+      <li class="boat" data-boat="Kayak 2">
+        <h3 class="name">Kayak 2</h3>
+        <p class="state"><span class="tag" data-kind="out">Out</span><span class="info">Marco, back 13:30</span></p>
+        <div class="strip" role="img" aria-label="Marco 11:30 to 13:30"><span class="bar" data-id="4" data-status="out" style="--s:11.5;--e:13.5">Marco</span><span class="now"></span></div>
+        <div class="act"><button type="button" class="btn needs-js">Mark returned</button></div>
+      </li>
+      <li class="boat" data-boat="Dinghy 1">
+        <h3 class="name">Dinghy 1</h3>
+        <p class="state"><span class="tag" data-kind="in">In</span><span class="info">Nora at 15:00</span></p>
+        <div class="strip" role="img" aria-label="Tom 9:30 to 11:30, Nora 15:00 to 17:00"><span class="bar" data-id="2" data-status="returned" style="--s:9.5;--e:11.5">Tom</span><span class="bar" data-id="8" data-status="upcoming" style="--s:15;--e:17">Nora</span><span class="now"></span></div>
+        <div class="act"><button type="button" class="btn needs-js" hidden></button></div>
+      </li>
+      <li class="boat" data-boat="Dinghy 2">
+        <h3 class="name">Dinghy 2</h3>
+        <p class="state"><span class="tag" data-kind="late">Held</span><span class="info">Aisha, 20 min late</span></p>
+        <div class="strip" role="img" aria-label="Aisha 13:00 to 14:30, not arrived"><span class="bar" data-id="6" data-status="late" style="--s:13;--e:14.5">Aisha</span><span class="now"></span></div>
+        <div class="act"><button type="button" class="btn needs-js">Check out</button></div>
+      </li>
+      <li class="boat" data-boat="Pedal boat">
+        <h3 class="name">Pedal boat</h3>
+        <p class="state"><span class="tag" data-kind="in">In</span><span class="info">Diego at 16:00</span></p>
+        <div class="strip" role="img" aria-label="Lena 10:00 to 11:00, Diego 16:00 to 18:00"><span class="bar" data-id="3" data-status="returned" style="--s:10;--e:11">Lena</span><span class="bar" data-id="9" data-status="upcoming" style="--s:16;--e:18">Diego</span><span class="now"></span></div>
+        <div class="act"><button type="button" class="btn needs-js" hidden></button></div>
+      </li>
+      <li class="boat" data-boat="Motorboat">
+        <h3 class="name">Motorboat</h3>
+        <p class="state"><span class="tag" data-kind="out">Out</span><span class="info">Sam, back 14:00</span></p>
+        <div class="strip" role="img" aria-label="Sam 12:30 to 14:00"><span class="bar" data-id="5" data-status="out" style="--s:12.5;--e:14">Sam</span><span class="now"></span></div>
+        <div class="act"><button type="button" class="btn needs-js">Mark returned</button></div>
+      </li>
+    </ul>
+    <p class="key">The black line is the time now. The amber ground is the wind warning.</p>
+  </section>
+
+  <section class="book" aria-labelledby="book-title">
+    <div class="section-head"><h2 id="book-title">All 9 bookings</h2></div>
+    <table>
+      <thead><tr><th scope="col">Time</th><th scope="col">Customer</th><th scope="col">Boat</th><th scope="col">Phone</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        <tr data-id="1"><td>9:00–10:30</td><td>Priya Nair</td><td>Kayak 1</td><td><a href="tel:+12025550141">202-555-0141</a></td><td>Returned</td></tr>
+        <tr data-id="2"><td>9:30–11:30</td><td>Tom Okafor</td><td>Dinghy 1</td><td><a href="tel:+12025550142">202-555-0142</a></td><td>Returned</td></tr>
+        <tr data-id="3"><td>10:00–11:00</td><td>Lena Fischer</td><td>Pedal boat</td><td><a href="tel:+12025550143">202-555-0143</a></td><td>Returned</td></tr>
+        <tr data-id="4"><td>11:30–13:30</td><td>Marco Reyes</td><td>Kayak 2</td><td><a href="tel:+12025550144">202-555-0144</a></td><td>Out</td></tr>
+        <tr data-id="5"><td>12:30–14:00</td><td>Sam Whitfield</td><td>Motorboat</td><td><a href="tel:+12025550145">202-555-0145</a></td><td>Out</td></tr>
+        <tr data-id="6"><td>13:00–14:30</td><td>Aisha Karim</td><td>Dinghy 2</td><td><a href="tel:+12025550146">202-555-0146</a></td><td>20 min late</td></tr>
+        <tr data-id="7"><td>14:30–16:00</td><td>Ben Halloran</td><td>Kayak 1</td><td><a href="tel:+12025550147">202-555-0147</a></td><td>Booked, wind</td></tr>
+        <tr data-id="8"><td>15:00–17:00</td><td>Nora Lindqvist</td><td>Dinghy 1</td><td><a href="tel:+12025550148">202-555-0148</a></td><td>Booked, wind</td></tr>
+        <tr data-id="9"><td>16:00–18:00</td><td>Diego Santos</td><td>Pedal boat</td><td><a href="tel:+12025550149">202-555-0149</a></td><td>Booked, wind</td></tr>
+      </tbody>
+    </table>
+  </section>
+  </div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <div class="dlg-head"><h2 id="dlg-title">Wind messages</h2><button type="button" class="btn" id="dlg-close">Close</button></div>
+  <div class="dlg-body">
+    <label class="field">Message to all three. {name}, {time} and {boat} are filled in for each person.
+      <textarea id="template">Hi {name}, this is Tidewell. There is a wind warning from 15:00 today, which affects your {time} booking ({boat}). Reply to move it earlier, pick another day or cancel.</textarea>
+    </label>
+    <p class="sub">Each button opens your messaging app with the text filled in. Send it there, then tick “Sent”. On a computer without texting, copy the message.</p>
+    <div id="msgs"></div>
+  </div>
+</dialog>
+
+<div class="undo" id="undo" hidden><span id="undo-text" role="status"></span><button type="button" class="btn" id="undo-btn">Undo</button></div>
+
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const hm = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+  const START = 13 * 60 + 20, WIND = 15 * 60, loaded = Date.now();
+  const now = () => START + Math.floor((Date.now() - loaded) / 60000);
+
+  const bookings = $$('tbody tr').map(tr => {
+    const [time, name, boat, phone] = [...tr.cells].map(c => c.textContent);
+    const [s, e] = time.split('–').map(x => { const [h, m] = x.split(':'); return h * 60 + +m; });
+    const status = tr.cells[4].textContent;
+    return { id: tr.dataset.id, tr, time, s, e, name, first: name.split(' ')[0], boat,
+      tel: '+1' + phone.replace(/\D/g, ''), state: status === 'Returned' ? 'returned' : status === 'Out' ? 'out' : 'booked', sent: false };
+  });
+
+  const isLate = b => b.state === 'booked' && now() > b.s;
+  const windList = () => bookings.filter(b => b.e > WIND && b.state !== 'returned');
+  const boatOut = boat => bookings.find(b => b.boat === boat && b.state === 'out');
+  const sms = (b, text) => `sms:${b.tel}?&body=${encodeURIComponent(text)}`;
+  const setText = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+
+  function render() {
+    const t = now();
+    setText($('#clock'), hm(t));
+    document.documentElement.style.setProperty('--now', Math.min(18, Math.max(9, t / 60)));
+
+    bookings.forEach(b => {
+      const windy = b.e > WIND;
+      let label = b.state === 'returned' ? 'Returned'
+        : b.state === 'out' ? (t > b.e ? `${t - b.e} min overdue` : 'Out')
+        : isLate(b) ? `${t - b.s} min late` : 'Booked';
+      if (windy && b.state !== 'returned') label += b.sent ? ', messaged' : ', wind';
+      setText(b.tr.cells[4], label);
+      const bar = $(`.bar[data-id="${b.id}"]`);
+      bar.dataset.status = b.state === 'booked' ? (isLate(b) ? 'late' : 'upcoming') : b.state;
+    });
+
+    $$('.boat').forEach(row => {
+      const boat = row.dataset.boat, out = boatOut(boat);
+      const next = bookings.find(b => b.boat === boat && b.state === 'booked');
+      const tag = $('.tag', row), btn = $('button', row);
+      let kind = 'in', word = 'In', info = 'Free for the rest of the day', action = '', target = null;
+      if (out) {
+        const over = t > out.e;
+        kind = over ? 'late' : 'out'; word = 'Out';
+        info = over ? `${out.first}, due ${hm(out.e)}` : `${out.first}, back ${hm(out.e)}`;
+        action = 'Mark returned'; target = out;
+      } else if (next) {
+        if (isLate(next)) { kind = 'late'; word = 'Held'; info = `${next.first}, ${t - next.s} min late`; }
+        else info = `${next.first} at ${hm(next.s)}`;
+        if (next.s - t <= 15) { action = 'Check out'; target = next; }
+      }
+      tag.dataset.kind = kind; setText(tag, word); setText($('.info', row), info);
+      btn.hidden = !action; setText(btn, action);
+      btn.dataset.id = target ? target.id : '';
+      btn.setAttribute('aria-label', target ? `${action}: ${boat}, ${target.name}` : boat);
+      $('.strip', row).setAttribute('aria-label', bookings.filter(b => b.boat === boat)
+        .map(b => `${b.first} ${hm(b.s)} to ${hm(b.e)}, ${b.tr.cells[4].textContent}`).join('; '));
+    });
+
+    const out = bookings.filter(b => b.state === 'out').length;
+    setText($('#tally'), `${out} out, ${6 - out} at the dock`);
+
+    const queue = bookings.filter(b => b.state === 'booked');
+    const n = queue[0];
+    $('#next-actions').hidden = !n;
+    if (n) {
+      const blocked = boatOut(n.boat);
+      setText($('#next-flag'), isLate(n) ? `${t - n.s} min late` : n.s === t ? 'Due now' : `Due in ${n.s - t} min`);
+      setText($('#next-name'), n.name);
+      setText($('#next-detail'), `${n.boat}, booked ${hm(n.s)} to ${hm(n.e)}` + (blocked ? `. Still out with ${blocked.first}.` : ''));
+      $('#next-out').disabled = !!blocked;
+      $('#next-out').dataset.id = n.id;
+      $('#next-out').setAttribute('aria-label', `Check out ${n.name}`);
+      $('#next-call').href = 'tel:' + n.tel;
+      $('#next-text').href = sms(n, isLate(n)
+        ? `Hi ${n.first}, your ${hm(n.s)} booking for ${n.boat} at Tidewell is waiting. Are you on your way?`
+        : `Hi ${n.first}, this is Tidewell about your ${hm(n.s)} booking for ${n.boat}.`);
+    } else {
+      setText($('#next-flag'), '');
+      setText($('#next-name'), 'Nobody else today');
+      setText($('#next-detail'), 'All bookings are checked out.');
+    }
+    const then = queue.slice(1, 4);
+    $('#then').hidden = !then.length;
+    const thenHTML = then.map(b => `<li><b>${hm(b.s)}</b><span>${b.name}, ${b.boat}</span></li>`).join('');
+    if ($('#then').dataset.html !== thenHTML) { $('#then').innerHTML = thenHTML; $('#then').dataset.html = thenHTML; }
+
+    const windy = windList(), left = windy.filter(b => !b.sent).length;
+    setText($('#wind-status'), !windy.length ? 'No open bookings run past 15:00.'
+      : !left ? `All ${windy.length} are marked as messaged.`
+      : `${windy.length} bookings are on the water after 15:00. ${windy.length - left ? `${left} still to message.` : 'None messaged yet.'}`);
+    bookings.filter(b => b.e > WIND).forEach(b => {
+      setText($(`[data-wind="${b.id}"]`), b.sent ? 'Messaged' : `${hm(b.s)}, ${b.boat}`);
+    });
+    const wb = $('#wind-open');
+    wb.hidden = !windy.length;
+    setText(wb, left ? `Message ${left} booking${left === 1 ? '' : 's'}` : 'See messages');
+  }
+
+  let undoFn, undoTimer;
+  function change(b, state) {
+    const before = b.state;
+    b.state = state;
+    render();
+    undoFn = () => { b.state = before; render(); };
+    setText($('#undo-text'), state === 'out' ? `${b.boat} checked out to ${b.first}.` : `${b.boat} marked returned.`);
+    $('#undo').hidden = false;
+    clearTimeout(undoTimer);
+    undoTimer = setTimeout(hideUndo, 10000);
+  }
+  function hideUndo() {
+    if ($('#undo').contains(document.activeElement)) { undoTimer = setTimeout(hideUndo, 5000); return; }
+    $('#undo').hidden = true;
+  }
+  $('#undo-btn').addEventListener('click', () => { undoFn(); $('#undo').hidden = true; });
+
+  document.addEventListener('click', ev => {
+    const btn = ev.target.closest('.boat button, #next-out');
+    if (!btn) return;
+    const b = bookings.find(x => x.id === btn.dataset.id);
+    if (!b) return;
+    change(b, b.state === 'out' ? 'returned' : 'out');
+    if (btn.hidden) $('#undo-btn').focus();
+  });
+
+  const fill = b => $('#template').value.replaceAll('{name}', b.first).replaceAll('{time}', hm(b.s)).replaceAll('{boat}', b.boat);
+  function preview() {
+    $$('.msg').forEach(el => {
+      const b = bookings.find(x => x.id === el.dataset.id), text = fill(b);
+      const empty = !text.trim();
+      $('blockquote', el).textContent = empty ? 'Write a message above first.' : text;
+      const link = $('a', el);
+      if (empty) link.removeAttribute('href'); else link.href = sms(b, text);
+      $('.copy', el).disabled = empty;
+    });
+  }
+  $('#wind-open').addEventListener('click', () => {
+    $('#msgs').replaceChildren(...windList().map(b => {
+      const el = document.createElement('article');
+      el.className = 'msg'; el.dataset.id = b.id;
+      el.innerHTML = `<h3>${b.name}</h3><p class="sub">${b.time}, ${b.boat}, ${b.tel.slice(2, 5)}-${b.tel.slice(5, 8)}-${b.tel.slice(8)}</p><blockquote></blockquote>
+        <div class="actions"><a class="btn" aria-label="Open text to ${b.name}">Open text</a><button type="button" class="btn copy" aria-label="Copy message for ${b.name}">Copy message</button>
+        <label class="check"><input type="checkbox" ${b.sent ? 'checked' : ''}> Sent</label></div><p class="sub" role="status"></p>`;
+      $('input', el).addEventListener('change', e => { b.sent = e.target.checked; render(); });
+      $('.copy', el).addEventListener('click', () => {
+        const status = $('[role="status"]', el);
+        const fail = () => { getSelection().selectAllChildren($('blockquote', el)); status.textContent = 'Could not copy. The message is selected, so copy it by hand.'; };
+        if (!navigator.clipboard) return fail();
+        navigator.clipboard.writeText(fill(b)).then(() => { status.textContent = 'Copied. Paste it into your messaging app.'; }, fail);
+      });
+      return el;
+    }));
+    preview();
+    $('#dlg').showModal();
+  });
+  $('#template').addEventListener('input', preview);
+  $('#dlg-close').addEventListener('click', () => $('#dlg').close());
+  $('#dlg').addEventListener('click', e => { if (e.target === $('#dlg')) $('#dlg').close(); });
+
+  render();
+  setInterval(render, 5000);
+})();
+</script>
+</body>
+</html>

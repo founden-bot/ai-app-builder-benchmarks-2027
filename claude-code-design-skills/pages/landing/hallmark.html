@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewell: online bookings for boat-rental shops</title>
+<meta name="description" content="Tidewell lets small boat-rental shops take bookings and card deposits on their own page. $29 a month for up to 10 boats, first month free.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · v2.0.0 · theme: Furrow · deal: manual · genre: modern-minimal · job: sign up · shape: Workbench · posture: committed · hero: Stage · nav: edge-aligned wordmark and one action · footer: colophon · imagery: none, product sample built in hero, booking and windy day · signature: the one-button windy day */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, no earlier log to vary against; the chart is drawn as water so it belongs to a boat shop · review: in-thread, source only, not rendered */
+
+:root {
+  --color-paper: oklch(96% 0.011 85); --color-paper-2: oklch(99.5% 0.005 85); --color-paper-3: oklch(92% 0.016 85);
+  --color-ink: oklch(18% 0.006 60); --color-ink-2: oklch(28% 0.008 60); --color-muted: oklch(44% 0.012 60); --color-rule: oklch(88% 0.013 85);
+  --color-accent: oklch(70% 0.19 40); --color-accent-ink: oklch(18% 0.006 60); --color-accent-soft: oklch(91% 0.05 50); --color-focus: oklch(55% 0.19 40);
+  --color-green: oklch(42% 0.11 150); --color-green-soft: oklch(92% 0.04 150);
+  --color-contour: oklch(62% 0.07 58); --color-water: oklch(60% 0.05 232); --color-water-soft: oklch(93% 0.022 232);
+  --color-grid: oklch(92% 0.012 85);
+  --font-display: "Red Hat Display", "Red Hat Text", ui-sans-serif, sans-serif;
+  --font-body: "Red Hat Text", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: "Red Hat Mono", ui-monospace, monospace;
+  --radius-card: 10px; --radius-entry: 14px; --radius-pill: 6px;
+  --shadow-lift: 0 1px 2px oklch(18% 0.006 60 / 0.1), 0 24px 44px -20px oklch(18% 0.006 60 / 0.42);
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-sm: 0.875rem; --text-md: 1rem; --text-lead: 1.3125rem; --text-title: 1.5625rem;
+  --text-section: clamp(2.25rem, 4.2vw, 3.25rem); --text-display: clamp(2.875rem, 5.6vw, 5.25rem); --text-price: clamp(6rem, 15vw, 11rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1440px; --gutter: clamp(16px, 5vw, 64px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-padding-top: 80px; scroll-behavior: smooth; scrollbar-color: var(--color-muted) var(--color-paper); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font: 400 var(--text-md)/1.55 var(--font-body); font-synthesis: none; caret-color: var(--color-focus); }
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+h1 { font-size: var(--text-display); }
+h2 { font-size: var(--text-section); }
+h3 { font-size: var(--text-title); letter-spacing: -0.02em; }
+p { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 0.2em; }
+.lead { font-size: var(--text-lead); line-height: 1.45; color: var(--color-muted); max-width: 34ch; margin-top: var(--space-lg); }
+.small { font-size: var(--text-sm); color: var(--color-muted); }
+.num { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; }
+.container { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: 500; padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
+.skip:focus-visible { top: var(--space-md); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-lg); border: 1px solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-ink); font: 500 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; box-shadow: inset 0 1px 0 var(--color-paper-2), 0 1px 1px var(--color-rule); transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-paper-3); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); border-color: color-mix(in oklab, var(--color-accent) 70%, var(--color-ink)); }
+.btn--primary:hover { background: color-mix(in oklab, var(--color-accent) 85%, var(--color-paper-2)); }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: 300; background: var(--color-paper); border-bottom: 1px solid var(--color-ink); }
+.nav .container { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); height: 68px; }
+.mark { font: 600 var(--text-title)/1 var(--font-display); letter-spacing: -0.02em; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.nav-end { display: flex; align-items: center; gap: var(--space-lg); }
+.nav .btn { min-height: 44px; padding: 0 var(--space-md); }
+
+/* hero */
+.hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: calc(100svh - 69px); padding-block: var(--space-xl); }
+.chart { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; -webkit-mask-image: linear-gradient(90deg, color-mix(in srgb, var(--color-ink) 25%, transparent), var(--color-ink) 60%); mask-image: linear-gradient(90deg, color-mix(in srgb, var(--color-ink) 25%, transparent), var(--color-ink) 60%); }
+.hero .container { width: 100%; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: center; }
+.hero .lead { color: var(--color-ink-2); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
+.terms { margin-top: var(--space-md); }
+
+/* cards */
+.entry { border-radius: var(--radius-entry); background: var(--color-paper-2); box-shadow: 0 0 0 1px var(--color-ink), var(--shadow-lift); overflow: hidden; }
+.entry-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-2xs) var(--space-md); padding: var(--space-md) var(--space-lg); background: var(--color-ink); color: var(--color-paper); }
+.entry-head h2, .entry-head h3 { font-size: var(--text-title); letter-spacing: -0.02em; }
+.entry-head span { font-size: var(--text-sm); }
+
+/* calendar */
+.cal { padding: var(--space-xs) var(--space-md) var(--space-md); }
+.cal-row { display: grid; grid-template-columns: 6.5rem repeat(9, minmax(0, 1fr)); grid-auto-rows: 52px; align-items: center; border-bottom: 1px solid var(--color-rule); }
+.cal-hours { grid-auto-rows: 28px; border-bottom-color: var(--color-ink); }
+.cal-hours span { font-size: 0.75rem; color: var(--color-muted); }
+.boat { grid-column: 1; grid-row: 1; font-weight: 500; font-size: var(--text-sm); line-height: 1.2; }
+.slot { grid-row: 1; height: 44px; margin: 0 1px; padding: 0 var(--space-2xs); min-width: 0; overflow: hidden; white-space: nowrap; border: 1px solid var(--color-water); border-radius: var(--radius-pill); background: var(--color-water-soft); color: var(--color-ink); font: 500 var(--text-sm)/1 var(--font-body); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.slot:hover { background: var(--color-accent-soft); }
+.slot:active { transform: translateY(1px); }
+.slot[aria-pressed="true"] { background: var(--color-accent); border-color: var(--color-ink); }
+.slot i { font-style: normal; }
+.detail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--color-ink); background: linear-gradient(var(--color-grid) 1px, transparent 1px) 0 0 / 8px 8px, linear-gradient(90deg, var(--color-grid) 1px, transparent 1px) 0 0 / 8px 8px, var(--color-paper-2); }
+.detail div { padding: var(--space-sm) var(--space-md); border-left: 1px solid var(--color-rule); }
+.detail div:first-child { border-left: 0; }
+.detail small { display: block; font-size: 0.75rem; color: var(--color-muted); }
+.detail b { font-weight: 500; }
+
+/* booking */
+.section { padding-block: var(--space-4xl); }
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: center; }
+.facts { margin-top: var(--space-xl); border-top: 1px solid var(--color-ink); }
+.facts li { padding: var(--space-md) 0; border-bottom: 1px solid var(--color-rule); font-weight: 500; }
+.shop-body { padding: var(--space-lg); }
+fieldset { border: 0; margin: 0 0 var(--space-lg); padding: 0; min-width: 0; }
+legend { font-weight: 500; padding: 0; margin-bottom: var(--space-xs); }
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: var(--space-xs); }
+.choices label { position: relative; display: block; cursor: pointer; }
+.choices input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.choices span { display: block; min-height: 52px; height: 100%; padding: var(--space-xs) var(--space-sm); border: 1px solid var(--color-muted); border-radius: var(--radius-pill); font-weight: 500; line-height: 1.3; }
+.choices small { display: block; font-size: var(--text-sm); font-weight: 400; }
+.choices label:hover span { background: var(--color-paper-3); }
+.choices input:checked + span { background: var(--color-accent); border-color: var(--color-ink); color: var(--color-accent-ink); }
+.choices input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.pay { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md); border-top: 2px solid var(--color-ink); padding-top: var(--space-md); }
+.pay output { font-weight: 500; }
+.pay .num { display: block; font-size: var(--text-title); }
+.note { min-height: 1lh; margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
+
+/* windy day */
+.wind { background: var(--color-water-soft); border-block: 1px solid var(--color-ink); }
+.head-split { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-xl); align-items: end; margin-bottom: var(--space-2xl); }
+.head-split .lead { color: var(--color-ink-2); margin: 0; }
+.wind-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-xl); align-items: start; }
+.sheet { background: var(--color-paper-2); border-radius: var(--radius-card); box-shadow: 0 0 0 1px var(--color-ink); padding: var(--space-md) var(--space-lg); }
+table { width: 100%; border-collapse: collapse; }
+caption { text-align: left; font-weight: 500; padding-bottom: var(--space-sm); }
+th { text-align: left; font-weight: 500; font-size: var(--text-sm); color: var(--color-muted); border-bottom: 1px solid var(--color-ink); padding: var(--space-xs) var(--space-xs) var(--space-xs) 0; }
+td { height: 52px; border-bottom: 1px solid var(--color-rule); padding-right: var(--space-xs); }
+.chip { display: inline-block; white-space: nowrap; padding: 2px var(--space-xs); border-radius: var(--radius-pill); font-size: var(--text-sm); font-weight: 500; background: var(--color-paper-3); }
+.moved .chip { background: var(--color-green-soft); color: var(--color-green); }
+.message { padding: var(--space-lg); }
+.message p + p { margin-top: var(--space-sm); }
+.message-foot { padding: 0 var(--space-lg) var(--space-lg); }
+.message-foot .btn { width: 100%; white-space: normal; text-align: center; line-height: 1.25; padding-block: var(--space-sm); }
+html:not(.js) .needs-js { display: none; }
+
+/* price and start */
+.price { background: var(--color-accent); color: var(--color-accent-ink); }
+.price .split { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.price h2 .num { display: block; font: 600 var(--text-price)/0.95 var(--font-display); letter-spacing: -0.04em; }
+.price h2 small { display: block; font-size: var(--text-title); letter-spacing: -0.02em; margin-top: var(--space-sm); }
+.price .facts, .price .facts li { border-color: var(--color-ink); }
+.price .facts li { font-size: var(--text-lead); }
+.price :focus-visible { outline-color: var(--color-ink); }
+.start { padding: var(--space-xl); scroll-margin-top: 88px; color: var(--color-ink); }
+.price .start :focus-visible { outline-color: var(--color-focus); }
+.start h3 { margin-bottom: var(--space-lg); font-size: clamp(1.75rem, 3vw, 2.25rem); }
+.field { margin-bottom: var(--space-md); }
+.field label { display: block; font-weight: 500; font-size: var(--text-sm); margin-bottom: var(--space-2xs); }
+.field input { width: 100%; min-height: 52px; padding: 0 var(--space-md); border: 1px solid var(--color-muted); border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-ink); font: 400 var(--text-md) var(--font-body); }
+.field input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -3px; }
+.field input[aria-invalid="true"] { border-color: var(--color-focus); border-width: 1px; box-shadow: inset 0 0 0 1px var(--color-focus); }
+.start .btn { width: 100%; min-height: 52px; }
+
+footer { padding-block: var(--space-2xl); }
+footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); }
+footer nav { display: flex; flex-wrap: wrap; gap: var(--space-lg); }
+footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (max-width: 68rem) {
+  .hero { min-height: 0; }
+  .hero .container, .split, .price .split, .head-split, .wind-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero .container { gap: var(--space-xl); }
+  .chart { -webkit-mask-image: none; mask-image: none; opacity: 0.55; }
+  .section { padding-block: var(--space-3xl); }
+  .head-split { gap: var(--space-md); margin-bottom: var(--space-xl); }
+}
+@media (max-width: 40rem) {
+  .nav-end .small { display: none; }
+  .actions .btn { flex: 1 1 100%; }
+  .cal { padding-inline: var(--space-xs); }
+  .cal-row { grid-template-columns: 4.25rem repeat(9, minmax(0, 1fr)); }
+  .slot i { display: none; }
+  .slot { padding: 0; }
+  .cal-hours span:nth-child(odd) { visibility: hidden; }
+  .entry-head { padding-inline: var(--space-md); }
+  .detail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .detail div:nth-child(3) { border-left: 0; }
+  .detail div:nth-child(n+3) { border-top: 1px solid var(--color-rule); }
+  .shop-body, .message, .start { padding: var(--space-md); }
+  .message-foot { padding: 0 var(--space-md) var(--space-md); }
+  .sheet { padding-inline: var(--space-sm); }
+  td, th { font-size: var(--text-sm); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .slot { transition: none; }
+}
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container">
+    <a class="mark" href="#main" aria-label="Tidewell, top of page">Tidewell</a>
+    <div class="nav-end">
+      <span class="small">$29 a month, first month free</span>
+      <a class="btn" href="#start">Start free month</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <canvas class="chart" aria-hidden="true"></canvas>
+    <div class="container">
+      <div>
+        <h1>Boat bookings on your own page.</h1>
+        <p class="lead">Customers pick a boat and time, then pay a deposit by card.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#start">Start your free month</a>
+          <a class="btn" href="#windy">See a windy day</a>
+        </div>
+        <p class="small terms">No card needed to start.</p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h2>Saturday 12 June</h2>
+          <span>Sample day at Example Boat Hire</span>
+        </div>
+        <div class="cal" role="group" aria-label="Sample calendar: every boat’s bookings from 9:00 to 18:00">
+          <div class="cal-row cal-hours num" aria-hidden="true"><span></span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span></div>
+          <div class="cal-row"><span class="boat">Skiff 1</span>
+            <button type="button" class="slot" style="grid-column:2/span 2" data-b="Skiff 1" data-t="9:00 to 11:00" data-p="3" data-d="$25" aria-pressed="false" aria-label="Skiff 1, 9:00 to 11:00, 3 people">3<i> people</i></button>
+            <button type="button" class="slot" style="grid-column:6/span 3" data-b="Skiff 1" data-t="13:00 to 16:00" data-p="2" data-d="$25" aria-pressed="false" aria-label="Skiff 1, 13:00 to 16:00, 2 people">2<i> people</i></button>
+          </div>
+          <div class="cal-row"><span class="boat">Skiff 2</span>
+            <button type="button" class="slot" style="grid-column:3/span 3" data-b="Skiff 2" data-t="10:00 to 13:00" data-p="4" data-d="$25" aria-pressed="false" aria-label="Skiff 2, 10:00 to 13:00, 4 people">4<i> people</i></button>
+            <button type="button" class="slot" style="grid-column:8/span 2" data-b="Skiff 2" data-t="15:00 to 17:00" data-p="2" data-d="$25" aria-pressed="false" aria-label="Skiff 2, 15:00 to 17:00, 2 people">2<i> people</i></button>
+          </div>
+          <div class="cal-row"><span class="boat">Pontoon</span>
+            <button type="button" class="slot" style="grid-column:4/span 4" data-b="Pontoon" data-t="11:00 to 15:00" data-p="8" data-d="$60" aria-pressed="true" aria-label="Pontoon, 11:00 to 15:00, 8 people">8<i> people</i></button>
+          </div>
+          <div class="cal-row"><span class="boat">Kayak pair</span>
+            <button type="button" class="slot" style="grid-column:2/span 2" data-b="Kayak pair" data-t="9:00 to 11:00" data-p="2" data-d="$15" aria-pressed="false" aria-label="Kayak pair, 9:00 to 11:00, 2 people">2<i> people</i></button>
+            <button type="button" class="slot" style="grid-column:7/span 2" data-b="Kayak pair" data-t="14:00 to 16:00" data-p="2" data-d="$15" aria-pressed="false" aria-label="Kayak pair, 14:00 to 16:00, 2 people">2<i> people</i></button>
+          </div>
+          <div class="cal-row"><span class="boat">Day sailer</span>
+            <button type="button" class="slot" style="grid-column:5/span 5" data-b="Day sailer" data-t="12:00 to 17:00" data-p="3" data-d="$50" aria-pressed="false" aria-label="Day sailer, 12:00 to 17:00, 3 people">3<i> people</i></button>
+          </div>
+        </div>
+        <div class="detail" aria-live="polite">
+          <div><small>Boat</small><b id="d-b">Pontoon</b></div>
+          <div><small>Time</small><b class="num" id="d-t">11:00 to 15:00</b></div>
+          <div><small>People</small><b class="num" id="d-p">8</b></div>
+          <div><small>Deposit paid</small><b class="num" id="d-d">$60</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="booking">
+    <div class="container split">
+      <div>
+        <h2>Booked on your own page</h2>
+        <p class="lead">No phone call while you are out on the water.</p>
+        <ul class="facts">
+          <li>They pick the boat and the time</li>
+          <li>They pay the deposit by card</li>
+          <li>You see it on your calendar</li>
+        </ul>
+      </div>
+      <form class="entry" id="sample-booking">
+        <div class="entry-head"><h3>Example Boat Hire</h3><span>Try it, this is a sample</span></div>
+        <div class="shop-body">
+          <fieldset>
+            <legend>Boat</legend>
+            <div class="choices">
+              <label><input type="radio" name="boat" value="Skiff" data-dep="25" checked><span>Skiff<small>$25 deposit</small></span></label>
+              <label><input type="radio" name="boat" value="Pontoon" data-dep="60"><span>Pontoon<small>$60 deposit</small></span></label>
+              <label><input type="radio" name="boat" value="Kayak pair" data-dep="15"><span>Kayak pair<small>$15 deposit</small></span></label>
+              <label><input type="radio" name="boat" value="Day sailer" data-dep="50"><span>Day sailer<small>$50 deposit</small></span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Time on Saturday 12 June</legend>
+            <div class="choices">
+              <label><input type="radio" name="time" value="9:00" checked><span class="num">9:00</span></label>
+              <label><input type="radio" name="time" value="11:00"><span class="num">11:00</span></label>
+              <label><input type="radio" name="time" value="14:00"><span class="num">14:00</span></label>
+            </div>
+          </fieldset>
+          <div class="pay">
+            <output id="summary">Skiff at 9:00<span class="num">$25 deposit</span></output>
+            <button type="button" class="btn needs-js" id="sample-pay">Pay deposit</button>
+          </div>
+          <p class="note" id="pay-note" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section wind" id="windy">
+    <div class="container">
+      <div class="head-split">
+        <h2>Too windy? Move the whole day.</h2>
+        <p class="lead">Message everyone booked that day and offer a new date, with one button.</p>
+      </div>
+      <div class="wind-grid">
+        <div class="sheet">
+          <table>
+            <caption>Booked for Saturday 12 June (sample)</caption>
+            <thead><tr><th scope="col">Time</th><th scope="col">Boat</th><th scope="col">Status</th></tr></thead>
+            <tbody id="day">
+              <tr><td class="num">9:00</td><td>Skiff 1</td><td><span class="chip">Booked</span></td></tr>
+              <tr><td class="num">9:00</td><td>Kayak pair</td><td><span class="chip">Booked</span></td></tr>
+              <tr><td class="num">10:00</td><td>Skiff 2</td><td><span class="chip">Booked</span></td></tr>
+              <tr><td class="num">11:00</td><td>Pontoon</td><td><span class="chip">Booked</span></td></tr>
+              <tr><td class="num">12:00</td><td>Day sailer</td><td><span class="chip">Booked</span></td></tr>
+              <tr><td class="num">13:00</td><td>Skiff 1</td><td><span class="chip">Booked</span></td></tr>
+              <tr><td class="num">14:00</td><td>Kayak pair</td><td><span class="chip">Booked</span></td></tr>
+              <tr><td class="num">15:00</td><td>Skiff 2</td><td><span class="chip">Booked</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="entry">
+          <div class="entry-head"><h3>Your message</h3><span>To all 8 bookings</span></div>
+          <div class="message">
+            <p>The wind is too strong to go out on Saturday 12 June.</p>
+            <p>We can offer you Sunday 13 June at the same time.</p>
+            <p>Example Boat Hire</p>
+          </div>
+          <div class="message-foot needs-js">
+            <button type="button" class="btn btn--primary" id="move" aria-pressed="false">Message everyone and offer Sunday</button>
+            <p class="note" id="move-note" aria-live="polite">Press it. This sample sends nothing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section price" id="price">
+    <div class="container split">
+      <div>
+        <h2><span class="num">$29</span><small>a month for your shop</small></h2>
+        <ul class="facts">
+          <li>Up to 10 boats</li>
+          <li>First month free</li>
+          <li>No card needed to start</li>
+        </ul>
+      </div>
+      <form class="entry start" id="start" data-endpoint="" method="post" novalidate>
+        <h3>Start your free month</h3>
+        <div class="field"><label for="shop">Shop name</label><input id="shop" name="shop" autocomplete="organization" required></div>
+        <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required></div>
+        <button class="btn btn--primary" type="submit">Start free month</button>
+        <p class="note" id="start-note" aria-live="polite"></p>
+        <noscript><p class="note">Sign-up needs JavaScript. Nothing is sent without it.</p></noscript>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p><span class="mark">Tidewell</span><br><span class="small">Online bookings for small boat-rental shops.</span></p>
+    <nav aria-label="Footer">
+      <a href="#booking">Booking page</a>
+      <a href="#windy">Windy days</a>
+      <a href="#price">Price</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+
+  /* calendar detail */
+  const slots = document.querySelectorAll('.slot');
+  slots.forEach((s) => s.addEventListener('click', () => {
+    slots.forEach((o) => o.setAttribute('aria-pressed', String(o === s)));
+    ['b', 't', 'p', 'd'].forEach((k) => { $('#d-' + k).textContent = s.dataset[k]; });
+  }));
+
+  /* sample booking */
+  const booking = $('#sample-booking');
+  const update = () => {
+    const boat = booking.querySelector('[name=boat]:checked');
+    const time = booking.querySelector('[name=time]:checked').value;
+    const dep = document.createElement('span');
+    dep.className = 'num';
+    dep.textContent = '$' + boat.dataset.dep + ' deposit';
+    $('#summary').replaceChildren(boat.value + ' at ' + time, dep);
+    $('#pay-note').textContent = '';
+  };
+  booking.addEventListener('change', update);
+  booking.addEventListener('submit', (e) => e.preventDefault());
+  $('#sample-pay').addEventListener('click', () => {
+    $('#pay-note').textContent = 'This is a sample, so no card is asked for and nothing is charged.';
+  });
+  update();
+
+  /* windy day */
+  const move = $('#move');
+  move.addEventListener('click', () => {
+    const on = move.getAttribute('aria-pressed') !== 'true';
+    move.setAttribute('aria-pressed', String(on));
+    move.textContent = on ? 'Reset the sample day' : 'Message everyone and offer Sunday';
+    document.querySelectorAll('#day tr').forEach((r) => {
+      r.classList.toggle('moved', on);
+      r.querySelector('.chip').textContent = on ? 'Offered Sunday' : 'Booked';
+    });
+    $('#move-note').textContent = on
+      ? 'In your shop, all 8 bookings would now have this message. Nothing was sent from this page.'
+      : 'Press it. This sample sends nothing.';
+  });
+
+  /* sign-up: set data-endpoint on the form to connect it */
+  const form = $('#start'), note = $('#start-note'), button = form.querySelector('[type=submit]');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fields = [...form.querySelectorAll('input')];
+    fields.forEach((f) => f.setAttribute('aria-invalid', String(!f.value.trim() || !f.checkValidity())));
+    const bad = fields.find((f) => f.getAttribute('aria-invalid') === 'true');
+    if (bad) {
+      note.textContent = bad.id === 'shop' ? 'Add your shop’s name.' : 'Write your email address as name@example.com.';
+      bad.focus();
+      return;
+    }
+    if (!form.dataset.endpoint) { note.textContent = 'Nothing was sent: sign-up is not connected yet.'; return; }
+    button.disabled = true;
+    note.textContent = 'Sending…';
+    fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form) })
+      .then((r) => { if (!r.ok) throw new Error(); note.textContent = 'Your details were sent.'; })
+      .catch(() => { note.textContent = 'That did not go through. Try again in a minute.'; button.disabled = false; });
+  });
+
+  /* water chart: depth lines, shore and jetty, drawn from a height field */
+  const canvas = $('.chart'), ctx = canvas.getContext('2d');
+  const css = getComputedStyle(document.documentElement);
+  const tone = (n) => css.getPropertyValue('--color-' + n).trim();
+  const draw = () => {
+    const w = canvas.clientWidth, h = canvas.clientHeight, r = window.devicePixelRatio || 1;
+    canvas.width = w * r; canvas.height = h * r;
+    ctx.setTransform(r, 0, 0, r, 0, 0);
+    const shore = (x) => h * 0.13 + Math.sin(x / 190) * 26 + Math.sin(x / 67 + 2) * 9;
+    const field = (x, y) => (y - shore(x)) / 70 + Math.sin(x / 130 + y / 210) * 0.7 + Math.sin(y / 85 - x / 240) * 0.55;
+    const step = 9;
+    const line = (level, colour, width) => {
+      ctx.beginPath();
+      for (let x = 0; x < w; x += step) for (let y = 0; y < h; y += step) {
+        const c = [[x, y], [x + step, y], [x + step, y + step], [x, y + step]];
+        const v = c.map((p) => field(p[0], p[1]) - level);
+        const cuts = [];
+        for (let i = 0; i < 4; i++) {
+          const j = (i + 1) % 4;
+          if ((v[i] > 0) !== (v[j] > 0)) {
+            const t = v[i] / (v[i] - v[j]);
+            cuts.push([c[i][0] + (c[j][0] - c[i][0]) * t, c[i][1] + (c[j][1] - c[i][1]) * t]);
+          }
+        }
+        for (let i = 0; i + 1 < cuts.length; i += 2) { ctx.moveTo(...cuts[i]); ctx.lineTo(...cuts[i + 1]); }
+      }
+      ctx.strokeStyle = colour; ctx.lineWidth = width; ctx.stroke();
+    };
+    [-2.4, -1.6, -0.8].forEach((l) => line(l, tone('contour'), 0.7));
+    line(0, tone('ink'), 1.4);
+    for (let l = 0.8; l < 12; l += 0.8) line(l, tone('water'), 0.6);
+    const jx = w * 0.74, jy = shore(jx);
+    ctx.strokeStyle = tone('ink'); ctx.lineWidth = 4; ctx.beginPath();
+    ctx.moveTo(jx, jy - 16); ctx.lineTo(jx, jy + 70);
+    for (let i = 20; i <= 68; i += 16) { ctx.moveTo(jx - 24, jy + i); ctx.lineTo(jx + 24, jy + i); }
+    ctx.stroke();
+  };
+  let frame;
+  new ResizeObserver(() => { cancelAnimationFrame(frame); frame = requestAnimationFrame(draw); }).observe(canvas);
+})();
+</script>
+</body>
+</html>

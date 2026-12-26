@@ -1,0 +1,350 @@
+{
+ "tested_on": "2026-12-26",
+ "runs_per_cell": 1,
+ "results": [
+  {
+   "job": "landing",
+   "skill": "none",
+   "repository": null,
+   "seconds": 47,
+   "output_tokens": 8224,
+   "api_price_usd": 0.13,
+   "model": "claude-sonnet-5-6",
+   "blind_ranks": [
+    5,
+    6,
+    5
+   ],
+   "accessibility_violations_desktop": [],
+   "accessibility_violations_phone": [],
+   "phone_sideways_scroll_px": 0,
+   "script_errors": 0,
+   "headline_font": "Bricolage Grotesque",
+   "words_first_laptop_screen": 99
+  },
+  {
+   "job": "landing",
+   "skill": "frontend-design",
+   "repository": "anthropics/skills",
+   "seconds": 69,
+   "output_tokens": 10890,
+   "api_price_usd": 0.19,
+   "model": "claude-sonnet-5-6",
+   "blind_ranks": [
+    4,
+    3,
+    4
+   ],
+   "accessibility_violations_desktop": [
+    [
+     "aria-prohibited-attr",
+     "serious",
+     15
+    ]
+   ],
+   "accessibility_violations_phone": [
+    [
+     "aria-prohibited-attr",
+     "serious",
+     15
+    ]
+   ],
+   "phone_sideways_scroll_px": 0,
+   "script_errors": 0,
+   "headline_font": "Sofia Sans Extra Condensed",
+   "words_first_laptop_screen": 132
+  },
+  {
+   "job": "landing",
+   "skill": "ui-ux-pro-max",
+   "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "seconds": 74,
+   "output_tokens": 12845,
+   "api_price_usd": 0.39,
+   "model": "claude-sonnet-5-6",
+   "blind_ranks": [
+    6,
+    5,
+    6
+   ],
+   "accessibility_violations_desktop": [],
+   "accessibility_violations_phone": [],
+   "phone_sideways_scroll_px": 0,
+   "script_errors": 0,
+   "headline_font": "Lexend",
+   "words_first_laptop_screen": 138
+  },
+  {
+   "job": "landing",
+   "skill": "impeccable",
+   "repository": "pbakaus/impeccable",
+   "seconds": 122,
+   "output_tokens": 19854,
+   "api_price_usd": 0.46,
+   "model": "claude-sonnet-5-6",
+   "blind_ranks": [
+    1,
+    1,
+    1
+   ],
+   "accessibility_violations_desktop": [],
+   "accessibility_violations_phone": [],
+   "phone_sideways_scroll_px": 0,
+   "script_errors": 0,
+   "headline_font": "Archivo",
+   "words_first_laptop_screen": 145
+  },
+  {
+   "job": "landing",
+   "skill": "taste-skill",
+   "repository": "Leonxlnx/taste-skill",
+   "seconds": 83,
+   "output_tokens": 13686,
+   "api_price_usd": 0.24,
+   "model": "claude-sonnet-5-6",
+   "blind_ranks": [
+    7,
+    7,
+    7
+   ],
+   "accessibility_violations_desktop": [],
+   "accessibility_violations_phone": [],
+   "phone_sideways_scroll_px": 0,
+   "script_errors": 0,
+   "headline_font": "Bricolage Grotesque",
+   "words_first_laptop_screen": 27
+  },
+  {
+   "job": "landing",
+   "skill": "hallmark",
+   "repository": "Nutlope/hallmark",
+   "seconds": 123,
+   "output_tokens": 20980,
+   "api_price_usd": 0.68,
+   "model": "claude-sonnet-5-6",
+   "blind_ranks": [
+    8,
+    8,
+    8
+   ],
+   "accessibility_violations_desktop": [],
+   "accessibility_violations_phone": [],
+   "phone_sideways_scroll_px": 0,
+   "script_errors": 0,
+   "headline_font": "Red Hat Display",
+   "words_first_laptop_screen": 97
+  },
+  {
+   "job": "landing",
+   "skill": "unslop",
+   "repository": "heydamir/unslop",
+   "seconds": 93,
+   "output_tokens": 15843,
+   "api_price_usd": 0.35,
+   "model": "claude-sonnet-5-6",
+   "blind_ranks": [
+    3,
+    4,
+    3
+   ],
+   "accessibility_violations_desktop": [],
+   "accessibility_violations_phone": [],
+   "phone_sideways_scroll_px": 0,
+   "script_errors": 0,
+   "headline_font": "Bricolage Grotesque",
+   "words_first_laptop_screen": 116
+  },
+  {
+   "job": "landing",
+   "skill": "huashu-design",
+   "repository": "alchaincyf/huashu-design",
+   "seconds": 90,
+   "output_tokens": 15165,
+   "api_price_usd": 0.35,
+   "model": "claude-sonnet-5-6",
+   "blind_ranks": [
+    2,
+    2,
+    2
+   ],
+   "accessibility_violations_desktop": [],
+   "accessibility_violations_phone": [],
+   "phone_sideways_scroll_px": 0,
+   "script_errors": 0,
+   "headline_font": "Barlow Condensed",
+   "words_first_laptop_screen": 109
+  },
+  {
+   "job": "app",
+   "skill": "none",
+   "repository": null,
+   "seconds": 63,
+   "output_tokens": 11041,
+   "api_price_usd": 0.16,
+   "model": "claude-sonnet-5-6",
+   "blind_ranks": [
+    6,
+    3,
+    2
+   ],
+   "accessibility_violations_desktop": [],
+   "accessibility_violations_phone": [],
+   "phone_sideways_scroll_px": 0,
+   "script_errors": 0,
+   "headline_font": "Barlow Semi Condensed",
+   "words_first_laptop_screen": 232
+  },
+  {
+   "job": "app",
+   "skill": "frontend-design",
+   "repository": "anthropics/skills",
+   "seconds": 79,
+   "output_tokens": 13258,
+   "api_price_usd": 0.21,
+   "model": "claude-sonnet-5-6",
+   "blind_ranks": [
+    3,
+    5,
+    5
+   ],
+   "accessibility_violations_desktop": [],
+   "accessibility_violations_phone": [],
+   "phone_sideways_scroll_px": 0,
+   "script_errors": 0,
+   "headline_font": "Barlow Condensed",
+   "words_first_laptop_screen": 217
+  },
+  {
+   "job": "app",
+   "skill": "ui-ux-pro-max",
+   "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "seconds": 106,
+   "output_tokens": 18613,
+   "api_price_usd": 0.37,
+   "model": "claude-sonnet-5-6",
+   "blind_ranks": [
+    8,
+    8,
+    8
+   ],
+   "accessibility_violations_desktop": [],
+   "accessibility_violations_phone": [],
+   "phone_sideways_scroll_px": 0,
+   "script_errors": 0,
+   "headline_font": "Fira Sans",
+   "words_first_laptop_screen": 234
+  },
+  {
+   "job": "app",
+   "skill": "impeccable",
+   "repository": "pbakaus/impeccable",
+   "seconds": 127,
+   "output_tokens": 21710,
+   "api_price_usd": 0.49,
+   "model": "claude-sonnet-5-6",
+   "blind_ranks": [
+    2,
+    6,
+    6
+   ],
+   "accessibility_violations_desktop": [],
+   "accessibility_violations_phone": [],
+   "phone_sideways_scroll_px": 0,
+   "script_errors": 0,
+   "headline_font": "Barlow Semi Condensed",
+   "words_first_laptop_screen": 262
+  },
+  {
+   "job": "app",
+   "skill": "taste-skill",
+   "repository": "Leonxlnx/taste-skill",
+   "seconds": 93,
+   "output_tokens": 15560,
+   "api_price_usd": 0.25,
+   "model": "claude-sonnet-5-6",
+   "blind_ranks": [
+    4,
+    4,
+    4
+   ],
+   "accessibility_violations_desktop": [],
+   "accessibility_violations_phone": [],
+   "phone_sideways_scroll_px": 0,
+   "script_errors": 0,
+   "headline_font": "Atkinson Hyperlegible Next",
+   "words_first_laptop_screen": 220
+  },
+  {
+   "job": "app",
+   "skill": "hallmark",
+   "repository": "Nutlope/hallmark",
+   "seconds": 153,
+   "output_tokens": 25452,
+   "api_price_usd": 0.73,
+   "model": "claude-sonnet-5-6",
+   "blind_ranks": [
+    7,
+    7,
+    7
+   ],
+   "accessibility_violations_desktop": [],
+   "accessibility_violations_phone": [],
+   "phone_sideways_scroll_px": 0,
+   "script_errors": 0,
+   "headline_font": "Chivo Mono",
+   "words_first_laptop_screen": 220
+  },
+  {
+   "job": "app",
+   "skill": "unslop",
+   "repository": "heydamir/unslop",
+   "seconds": 101,
+   "output_tokens": 17485,
+   "api_price_usd": 0.36,
+   "model": "claude-sonnet-5-6",
+   "blind_ranks": [
+    1,
+    1,
+    1
+   ],
+   "accessibility_violations_desktop": [
+    [
+     "definition-list",
+     "serious",
+     1
+    ]
+   ],
+   "accessibility_violations_phone": [
+    [
+     "definition-list",
+     "serious",
+     1
+    ]
+   ],
+   "phone_sideways_scroll_px": 0,
+   "script_errors": 0,
+   "headline_font": "IBM Plex Sans",
+   "words_first_laptop_screen": 192
+  },
+  {
+   "job": "app",
+   "skill": "huashu-design",
+   "repository": "alchaincyf/huashu-design",
+   "seconds": 109,
+   "output_tokens": 18210,
+   "api_price_usd": 0.38,
+   "model": "claude-sonnet-5-6",
+   "blind_ranks": [
+    5,
+    2,
+    3
+   ],
+   "accessibility_violations_desktop": [],
+   "accessibility_violations_phone": [],
+   "phone_sideways_scroll_px": 0,
+   "script_errors": 0,
+   "headline_font": "Barlow Semi Condensed",
+   "words_first_laptop_screen": 260
+  }
+ ]
+}
