@@ -1,0 +1,2320 @@
+{
+  "schema_version": "1.0",
+  "verified_on": "2026-12-25",
+  "source": "https://founden.ai/facts.json",
+  "blueprint_estimator": "https://founden.ai/blueprint",
+  "founden_pricing_summary": "The account is free; building starts with Pro at $9 for your first month with 1,000 credits, then $29 a month with 2,000 credits each month, or with no subscription at $19 once for 1,000 credits.",
+  "count": 41,
+  "comparisons": [
+    {
+      "slug": "lovable-vs-founden",
+      "competitor": "Lovable",
+      "category": "AI app builder",
+      "title": "Lovable Alternative for a Real Business: Lovable vs Founden",
+      "url": "https://founden.ai/compare/lovable-vs-founden",
+      "markdown_url": "https://founden.ai/compare/lovable-vs-founden.md",
+      "summary_verdict": "Pick Lovable when you want one web app built fast by chat, with its own cloud backend and payments. Pick Founden when you want the live business around the product (SEO site, Stripe billing, customer sign-in, custom domain email, and ongoing autonomous development) built and operated together.",
+      "verified_facts": [
+        {
+          "field": "free_tier",
+          "label": "Free",
+          "competitor_value": "5 daily build credits (up to 30 a month), 20 Cloud credits a month",
+          "founden_value": "Account, homepage draft and domain check",
+          "source_url": "https://lovable.dev/pricing",
+          "source_publisher": "Lovable",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "starting_price",
+          "label": "First paid plan",
+          "competitor_value": "$25 per month (Pro, 100 credits)",
+          "founden_value": "$9 the first month, then $29 per month (Pro)",
+          "source_url": "https://docs.lovable.dev/introduction/subscription-plans",
+          "source_publisher": "Lovable",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "pay_once",
+          "label": "Without a subscription",
+          "competitor_value": "No, top-ups need Pro or Business",
+          "founden_value": "Yes, $19 once for 1,000 credits",
+          "source_url": "https://docs.lovable.dev/introduction/credit-top-ups",
+          "source_publisher": "Lovable",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "next_price",
+          "label": "Next plan up",
+          "competitor_value": "$50 per month (Business)",
+          "founden_value": "$99 per month (Max)",
+          "source_url": "https://lovable.dev/pricing",
+          "source_publisher": "Lovable",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "over_limit",
+          "label": "When you run out",
+          "competitor_value": "Building stops and apps on Lovable Cloud pause",
+          "founden_value": "6 cents per extra credit, off until you turn it on",
+          "source_url": "https://docs.lovable.dev/introduction/credits-and-usage",
+          "source_publisher": "Lovable",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "hosting",
+          "label": "Hosting",
+          "competitor_value": "Included",
+          "founden_value": "Included",
+          "source_url": "https://docs.lovable.dev/features/publish",
+          "source_publisher": "Lovable",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "custom_domain",
+          "label": "Your own domain",
+          "competitor_value": "On paid plans",
+          "founden_value": "From Pro, registered in your name",
+          "source_url": "https://docs.lovable.dev/features/custom-domain",
+          "source_publisher": "Lovable",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "database",
+          "label": "Database",
+          "competitor_value": "Built in (Lovable Cloud)",
+          "founden_value": "Included",
+          "source_url": "https://docs.lovable.dev/features/cloud",
+          "source_publisher": "Lovable",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "payments",
+          "label": "Taking payments",
+          "competitor_value": "Built in, on paid plans",
+          "founden_value": "Your own Stripe account, paid out to your bank",
+          "source_url": "https://docs.lovable.dev/features/payments",
+          "source_publisher": "Lovable",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "email",
+          "label": "Email",
+          "competitor_value": "Built in, sent from your own domain",
+          "founden_value": "Company mailbox at your own domain",
+          "source_url": "https://docs.lovable.dev/features/custom-emails",
+          "source_publisher": "Lovable",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "code_access",
+          "label": "Your code",
+          "competitor_value": "GitHub sync on every plan",
+          "founden_value": "Full source on your Mac with the desktop app",
+          "source_url": "https://docs.lovable.dev/integrations/github",
+          "source_publisher": "Lovable",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "bolt-vs-founden",
+      "competitor": "Bolt.new",
+      "category": "Browser AI builder",
+      "title": "Bolt.new Alternative with Hosting and a Database: Bolt.new vs Founden",
+      "url": "https://founden.ai/compare/bolt-vs-founden",
+      "markdown_url": "https://founden.ai/compare/bolt-vs-founden.md",
+      "summary_verdict": "Pick Bolt.new when you want rapid in-browser prototyping with instant live code edits. Pick Founden when you want the whole business: public site, customer app, Stripe billing, company email, and a back office that keep improving after launch.",
+      "verified_facts": [
+        {
+          "field": "free_tier",
+          "label": "Free",
+          "competitor_value": "1M tokens a month, up to 300K a day",
+          "founden_value": "Account, homepage draft and domain check",
+          "source_url": "https://support.bolt.new/account/tokens",
+          "source_publisher": "Bolt",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "starting_price",
+          "label": "First paid plan",
+          "competitor_value": "$25 per month (Pro, billed monthly)",
+          "founden_value": "$9 the first month, then $29 per month (Pro)",
+          "source_url": "https://support.bolt.new/account/billing",
+          "source_publisher": "Bolt",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "pay_once",
+          "label": "Without a subscription",
+          "competitor_value": "No, token reloads need a Pro plan",
+          "founden_value": "Yes, $19 once for 1,000 credits",
+          "source_url": "https://support.bolt.new/account-and-subscription/tokens",
+          "source_publisher": "Bolt.new",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "over_limit",
+          "label": "When you run out",
+          "competitor_value": "Buy a token reload, on some Pro plans",
+          "founden_value": "6 cents per extra credit, off until you turn it on",
+          "source_url": "https://support.bolt.new/account/tokens",
+          "source_publisher": "Bolt",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "hosting",
+          "label": "Hosting",
+          "competitor_value": "Included, 10 GB bandwidth on the free plan",
+          "founden_value": "Included",
+          "source_url": "https://support.bolt.new/bolt-cloud/hosting/plans",
+          "source_publisher": "Bolt",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "custom_domain",
+          "label": "Your own domain",
+          "competitor_value": "On paid plans",
+          "founden_value": "From Pro, registered in your name",
+          "source_url": "https://support.bolt.new/bolt-cloud/domains",
+          "source_publisher": "Bolt",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "database",
+          "label": "Database",
+          "competitor_value": "Built in on every plan",
+          "founden_value": "Included",
+          "source_url": "https://support.bolt.new/bolt-cloud/database",
+          "source_publisher": "Bolt",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "payments",
+          "label": "Taking payments",
+          "competitor_value": "Stripe, built in",
+          "founden_value": "Your own Stripe account, paid out to your bank",
+          "source_url": "https://support.bolt.new/integrations/stripe",
+          "source_publisher": "Bolt",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "email",
+          "label": "Email",
+          "competitor_value": "Through your own Resend account",
+          "founden_value": "Company mailbox at your own domain",
+          "source_url": "https://support.bolt.new/bolt-cloud/database/send-emails",
+          "source_publisher": "Bolt",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "code_access",
+          "label": "Your code",
+          "competitor_value": "Zip download of the project",
+          "founden_value": "Full source on your Mac with the desktop app",
+          "source_url": "https://support.bolt.new/managing-projects/projects-files",
+          "source_publisher": "Bolt",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "v0-vs-founden",
+      "competitor": "v0",
+      "category": "UI component generator",
+      "title": "v0 Alternative for a Whole Product: v0 vs Founden",
+      "url": "https://founden.ai/compare/v0-vs-founden",
+      "markdown_url": "https://founden.ai/compare/v0-vs-founden.md",
+      "summary_verdict": "Pick v0 when you want Next.js screens and apps generated fast and deployed to Vercel. Pick Founden when you want the whole business built, hosted, monetized, and improved autonomously.",
+      "verified_facts": [
+        {
+          "field": "free_tier",
+          "label": "Free",
+          "competitor_value": "7 messages per day, deploy to Vercel, GitHub sync, Design Mode",
+          "founden_value": "Account, homepage draft and domain check",
+          "source_url": "https://v0.app/pricing",
+          "source_publisher": "Vercel",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "starting_price",
+          "label": "First paid plan",
+          "competitor_value": "$30 per user per month (Plus)",
+          "founden_value": "$9 the first month, then $29 per month (Pro)",
+          "source_url": "https://v0.app/pricing",
+          "source_publisher": "Vercel",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "pay_once",
+          "label": "Without a subscription",
+          "competitor_value": "No, bought credits need a paid plan",
+          "founden_value": "Yes, $19 once for 1,000 credits",
+          "source_url": "https://v0.app/docs/pricing",
+          "source_publisher": "v0 by Vercel",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "next_price",
+          "label": "Next plan up",
+          "competitor_value": "$100 per user per month (Business)",
+          "founden_value": "$99 per month (Max)",
+          "source_url": "https://v0.app/docs/pricing",
+          "source_publisher": "v0 by Vercel",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "over_limit",
+          "label": "When you run out",
+          "competitor_value": "Generation pauses until you buy credits",
+          "founden_value": "6 cents per extra credit, off until you turn it on",
+          "source_url": "https://v0.app/docs/pricing",
+          "source_publisher": "v0 by Vercel",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "hosting",
+          "label": "Hosting",
+          "competitor_value": "Deploys to Vercel, from the free plan",
+          "founden_value": "Included",
+          "source_url": "https://v0.app/pricing",
+          "source_publisher": "v0 by Vercel",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "custom_domain",
+          "label": "Your own domain",
+          "competitor_value": "Yes, on v0 deployments",
+          "founden_value": "From Pro, registered in your name",
+          "source_url": "https://v0.app/docs/custom-domains",
+          "source_publisher": "v0 by Vercel",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "database",
+          "label": "Database",
+          "competitor_value": "Neon, Supabase or Upstash, connected",
+          "founden_value": "Included",
+          "source_url": "https://v0.app/docs/agentic-features",
+          "source_publisher": "v0 by Vercel",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "payments",
+          "label": "Taking payments",
+          "competitor_value": "Stripe, connected",
+          "founden_value": "Your own Stripe account, paid out to your bank",
+          "source_url": "https://v0.app/docs/agentic-features",
+          "source_publisher": "v0 by Vercel",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "code_access",
+          "label": "Your code",
+          "competitor_value": "GitHub sync, from the free plan",
+          "founden_value": "Full source on your Mac with the desktop app",
+          "source_url": "https://v0.app/pricing",
+          "source_publisher": "v0 by Vercel",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "replit-vs-founden",
+      "competitor": "Replit",
+      "category": "Cloud IDE and AI agent",
+      "title": "Replit Agent Alternative: Replit vs Founden",
+      "url": "https://founden.ai/compare/replit-vs-founden",
+      "markdown_url": "https://founden.ai/compare/replit-vs-founden.md",
+      "summary_verdict": "Pick Replit when you want a general-purpose cloud IDE to learn, write custom scripts, or host arbitrary code in multiple languages. Pick Founden when your goal is launching and growing real web businesses with less glue work.",
+      "verified_facts": [
+        {
+          "field": "free_tier",
+          "label": "Free",
+          "competitor_value": "None for new builders",
+          "founden_value": "Account, homepage draft and domain check",
+          "source_url": "https://docs.replit.com/billing/plans/starter-plan",
+          "source_publisher": "Replit",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "starting_price",
+          "label": "First paid plan",
+          "competitor_value": "$20 per month, or $18 a month billed annually (Core)",
+          "founden_value": "$9 the first month, then $29 per month (Pro)",
+          "source_url": "https://replit.com/pricing",
+          "source_publisher": "Replit",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "next_price",
+          "label": "Next plan up",
+          "competitor_value": "$100 per month, or $90 a month billed annually (Pro)",
+          "founden_value": "$99 per month (Max)",
+          "source_url": "https://replit.com/pricing",
+          "source_publisher": "Replit",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "over_limit",
+          "label": "When you run out",
+          "competitor_value": "Buy more credits",
+          "founden_value": "6 cents per extra credit, off until you turn it on",
+          "source_url": "https://docs.replit.com/category/billing",
+          "source_publisher": "Replit",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "hosting",
+          "label": "Hosting",
+          "competitor_value": "Included, paid from your monthly credits",
+          "founden_value": "Included",
+          "source_url": "https://docs.replit.com/billing/deployment-pricing",
+          "source_publisher": "Replit",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "database",
+          "label": "Database",
+          "competitor_value": "Built in, no signup or keys",
+          "founden_value": "Included",
+          "source_url": "https://docs.replit.com/build/add-database",
+          "source_publisher": "Replit",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "payments",
+          "label": "Taking payments",
+          "competitor_value": "Stripe, built in",
+          "founden_value": "Your own Stripe account, paid out to your bank",
+          "source_url": "https://docs.replit.com/features/monetization/stripe-payments",
+          "source_publisher": "Replit",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "cursor-vs-founden",
+      "competitor": "Cursor",
+      "category": "AI code editor",
+      "title": "Cursor Alternative That Puts Your App Live: Cursor vs Founden",
+      "url": "https://founden.ai/compare/cursor-vs-founden",
+      "markdown_url": "https://founden.ai/compare/cursor-vs-founden.md",
+      "summary_verdict": "Pick Cursor when you are an engineer actively editing a complex existing repository every day. Pick Founden when you want to go from business idea to live site, app, billing, email, and continuous autonomous shipping without managing infrastructure yourself.",
+      "verified_facts": [
+        {
+          "field": "free_tier",
+          "label": "Free",
+          "competitor_value": "Limited agent requests and limited Chat requests",
+          "founden_value": "Account, homepage draft and domain check",
+          "source_url": "https://grok.com/pricing",
+          "source_publisher": "Grok (SpaceX)",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "starting_price",
+          "label": "First paid plan",
+          "competitor_value": "$8 per month (Plus)",
+          "founden_value": "$9 the first month, then $29 per month (Pro)",
+          "source_url": "https://grok.com/pricing",
+          "source_publisher": "Grok (SpaceX)",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "next_price",
+          "label": "Next plan up",
+          "competitor_value": "$30 per month (Premium)",
+          "founden_value": "$99 per month (Max)",
+          "source_url": "https://grok.com/pricing",
+          "source_publisher": "xAI (Grok)",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "over_limit",
+          "label": "When you run out",
+          "competitor_value": "Wait, upgrade, or use prepaid credit",
+          "founden_value": "6 cents per extra credit, off until you turn it on",
+          "source_url": "https://grok.com/help/models-and-usage/usage-limits",
+          "source_publisher": "xAI (Grok)",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "runs_on",
+          "label": "Where it runs",
+          "competitor_value": "Desktop app, terminal, Slack and GitHub",
+          "founden_value": "In the cloud, or on your Mac with your own AI plan",
+          "source_url": "https://cursor.com/",
+          "source_publisher": "Cursor",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "background",
+          "label": "Work without you",
+          "competitor_value": "Cloud agents, your laptop can be off",
+          "founden_value": "Improvement rounds on a schedule you turn on",
+          "source_url": "https://docs.grok.com/build/agents-window/cloud-agent",
+          "source_publisher": "xAI (Grok)",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "hosting",
+          "label": "Hosting",
+          "competitor_value": "Code and app hosting, from Premium",
+          "founden_value": "Included",
+          "source_url": "https://grok.com/pricing",
+          "source_publisher": "xAI (Grok)",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "code_access",
+          "label": "Your code",
+          "competitor_value": "Your own repository, cloned to the cloud",
+          "founden_value": "Full source on your Mac with the desktop app",
+          "source_url": "https://docs.grok.com/build/agents-window/cloud-agent",
+          "source_publisher": "xAI (Grok)",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "devin-vs-founden",
+      "competitor": "Devin",
+      "category": "Autonomous AI engineer",
+      "title": "Devin Alternative for Founders: Devin vs Founden",
+      "url": "https://founden.ai/compare/devin-vs-founden",
+      "markdown_url": "https://founden.ai/compare/devin-vs-founden.md",
+      "summary_verdict": "Pick Devin when you already have an engineering organization, Jira backlog, and production infrastructure and want an agent tackling tickets. Pick Founden when you want to create, host, and keep growing a complete business, not only its code.",
+      "verified_facts": [
+        {
+          "field": "free_tier",
+          "label": "Free",
+          "competitor_value": "Light quota to code with agents, unlimited Tab completions and inline edits",
+          "founden_value": "Account, homepage draft and domain check",
+          "source_url": "https://devin.ai/pricing",
+          "source_publisher": "Cognition",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "starting_price",
+          "label": "First paid plan",
+          "competitor_value": "$20 per month (Pro)",
+          "founden_value": "$9 the first month, then $29 per month (Pro)",
+          "source_url": "https://devin.ai/pricing",
+          "source_publisher": "Cognition",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "next_price",
+          "label": "Next plan up",
+          "competitor_value": "$80 per month, flat (Teams)",
+          "founden_value": "$99 per month (Max)",
+          "source_url": "https://devin.ai/pricing",
+          "source_publisher": "Devin",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "over_limit",
+          "label": "When you run out",
+          "competitor_value": "Extra usage at API pricing",
+          "founden_value": "6 cents per extra credit, off until you turn it on",
+          "source_url": "https://devin.ai/pricing",
+          "source_publisher": "Devin",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "runs_on",
+          "label": "Where it runs",
+          "competitor_value": "Desktop app and cloud",
+          "founden_value": "In the cloud, or on your Mac with your own AI plan",
+          "source_url": "https://docs.devin.ai/work-with-devin/cloud-setup",
+          "source_publisher": "Devin",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "background",
+          "label": "Work without you",
+          "competitor_value": "On a schedule",
+          "founden_value": "Improvement rounds on a schedule you turn on",
+          "source_url": "https://docs.devin.ai/product-guides/automations",
+          "source_publisher": "Devin",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "hosting",
+          "label": "Hosting",
+          "competitor_value": "Private previews only",
+          "founden_value": "Included",
+          "source_url": "https://docs.devin.ai/work-with-devin/browser-previews",
+          "source_publisher": "Devin",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "windsurf-vs-founden",
+      "competitor": "Windsurf",
+      "category": "Agentic AI IDE",
+      "title": "Windsurf Alternative That Puts Your App Live: Windsurf vs Founden",
+      "url": "https://founden.ai/compare/windsurf-vs-founden",
+      "markdown_url": "https://founden.ai/compare/windsurf-vs-founden.md",
+      "summary_verdict": "Pick Windsurf when you are a developer coding inside your own local repository and infrastructure. Pick Founden when you want a live, revenue-ready company hosted and continuously improved without manual DevOps.",
+      "verified_facts": [
+        {
+          "field": "free_tier",
+          "label": "Free",
+          "competitor_value": "Light quota to code with agents, unlimited Tab completions and inline edits",
+          "founden_value": "Account, homepage draft and domain check",
+          "source_url": "https://windsurf.com/pricing",
+          "source_publisher": "Windsurf",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "starting_price",
+          "label": "First paid plan",
+          "competitor_value": "$20 per month (Pro)",
+          "founden_value": "$9 the first month, then $29 per month (Pro)",
+          "source_url": "https://windsurf.com",
+          "source_publisher": "Windsurf",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "next_price",
+          "label": "Next plan up",
+          "competitor_value": "$80 per month (Teams)",
+          "founden_value": "$99 per month (Max)",
+          "source_url": "https://windsurf.com",
+          "source_publisher": "Windsurf",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "over_limit",
+          "label": "When you run out",
+          "competitor_value": "On-demand credits at API pricing",
+          "founden_value": "6 cents per extra credit, off until you turn it on",
+          "source_url": "https://devin.ai/pricing",
+          "source_publisher": "Cognition",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "runs_on",
+          "label": "Where it runs",
+          "competitor_value": "Desktop app, locally or in the cloud",
+          "founden_value": "In the cloud, or on your Mac with your own AI plan",
+          "source_url": "https://windsurf.com",
+          "source_publisher": "Windsurf",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "background",
+          "label": "Work without you",
+          "competitor_value": "Cloud sessions keep running",
+          "founden_value": "Improvement rounds on a schedule you turn on",
+          "source_url": "https://windsurf.com",
+          "source_publisher": "Windsurf",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "base44-vs-founden",
+      "competitor": "Base44",
+      "category": "All-in-one AI app builder",
+      "title": "Base44 Alternative with the Code on Your Mac: Base44 vs Founden",
+      "url": "https://founden.ai/compare/base44-vs-founden",
+      "markdown_url": "https://founden.ai/compare/base44-vs-founden.md",
+      "summary_verdict": "Pick Base44 for quick internal tools or single-app MVPs inside its browser builder. Pick Founden when you want a customer-acquiring business with SEO pages, Stripe billing, email, unlimited companies, and an autonomous loop that keeps improving your product.",
+      "verified_facts": [
+        {
+          "field": "free_tier",
+          "label": "Free",
+          "competitor_value": "25 message credits a month, up to 5 apps",
+          "founden_value": "Account, homepage draft and domain check",
+          "source_url": "https://base44.com/pricing",
+          "source_publisher": "Base44",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "starting_price",
+          "label": "First paid plan",
+          "competitor_value": "$16 per month (Starter, billed annually)",
+          "founden_value": "$9 the first month, then $29 per month (Pro)",
+          "source_url": "https://base44.com/pricing",
+          "source_publisher": "Base44",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "pay_once",
+          "label": "Without a subscription",
+          "competitor_value": "No, top-ups are no longer sold",
+          "founden_value": "Yes, $19 once for 1,000 credits",
+          "source_url": "https://docs.base44.com/Account-and-billing/credit-top-ups",
+          "source_publisher": "Base44",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "next_price",
+          "label": "Next plan up",
+          "competitor_value": "$40 per month (Builder, billed annually)",
+          "founden_value": "$99 per month (Max)",
+          "source_url": "https://base44.com/pricing",
+          "source_publisher": "Base44",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "over_limit",
+          "label": "When you run out",
+          "competitor_value": "Features pause until your credits renew",
+          "founden_value": "6 cents per extra credit, off until you turn it on",
+          "source_url": "https://docs.base44.com/Account-and-billing/Credits",
+          "source_publisher": "Base44",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "hosting",
+          "label": "Hosting",
+          "competitor_value": "Included",
+          "founden_value": "Included",
+          "source_url": "https://base44.com/pricing",
+          "source_publisher": "Base44",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "custom_domain",
+          "label": "Your own domain",
+          "competitor_value": "From the Starter plan",
+          "founden_value": "From Pro, registered in your name",
+          "source_url": "https://base44.com/pricing",
+          "source_publisher": "Base44",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "database",
+          "label": "Database",
+          "competitor_value": "Built in on every plan",
+          "founden_value": "Included",
+          "source_url": "https://base44.com/pricing",
+          "source_publisher": "Base44",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "payments",
+          "label": "Taking payments",
+          "competitor_value": "Stripe, PayPal or Base44 Payments",
+          "founden_value": "Your own Stripe account, paid out to your bank",
+          "source_url": "https://docs.base44.com/Integrations/Using-integrations",
+          "source_publisher": "Base44",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "email",
+          "label": "Email",
+          "competitor_value": "Built in, no setup or keys",
+          "founden_value": "Company mailbox at your own domain",
+          "source_url": "https://docs.base44.com/documentation/building-your-app/sending-emails",
+          "source_publisher": "Base44",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "code_access",
+          "label": "Your code",
+          "competitor_value": "GitHub, from the Builder plan",
+          "founden_value": "Full source on your Mac with the desktop app",
+          "source_url": "https://base44.com/pricing",
+          "source_publisher": "Base44",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "bubble-vs-founden",
+      "competitor": "Bubble",
+      "category": "Visual no-code platform",
+      "title": "Bubble Alternative with Real Code: Bubble vs Founden",
+      "url": "https://founden.ai/compare/bubble-vs-founden",
+      "markdown_url": "https://founden.ai/compare/bubble-vs-founden.md",
+      "summary_verdict": "Pick Bubble if you already have certified Bubble builders maintaining a complex visual workflow app. Pick Founden if you want to describe the business in plain words, get real web code, and have it keep improving after launch.",
+      "verified_facts": [
+        {
+          "field": "pay_once",
+          "label": "Without a subscription",
+          "competitor_value": "No, extra credits need a paid plan",
+          "founden_value": "Yes, $19 once for 1,000 credits",
+          "source_url": "https://manual.bubble.io/help-guides/ai/ai-credits",
+          "source_publisher": "Bubble",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "next_price",
+          "label": "Next plan up",
+          "competitor_value": "$134 per month, or $119 billed annually (Growth)",
+          "founden_value": "$99 per month (Max)",
+          "source_url": "https://bubble.io/blog/app-builder-cost/",
+          "source_publisher": "Bubble",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "over_limit",
+          "label": "When you run out",
+          "competitor_value": "Charged per 1,000 extra workload units",
+          "founden_value": "6 cents per extra credit, off until you turn it on",
+          "source_url": "https://bubble.io/blog/app-builder-cost/",
+          "source_publisher": "Bubble",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "hosting",
+          "label": "Hosting",
+          "competitor_value": "On paid plans",
+          "founden_value": "Included",
+          "source_url": "https://bubble.io/blog/app-builder-cost/",
+          "source_publisher": "Bubble",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "custom_domain",
+          "label": "Your own domain",
+          "competitor_value": "On paid web plans",
+          "founden_value": "From Pro, registered in your name",
+          "source_url": "https://bubble.io/blog/app-builder-cost/",
+          "source_publisher": "Bubble",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "database",
+          "label": "Database",
+          "competitor_value": "Built in on every plan",
+          "founden_value": "Included",
+          "source_url": "https://bubble.io/blog/app-builder-cost/",
+          "source_publisher": "Bubble",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "payments",
+          "label": "Taking payments",
+          "competitor_value": "An outside processor, paid separately",
+          "founden_value": "Your own Stripe account, paid out to your bank",
+          "source_url": "https://bubble.io/blog/app-builder-cost/",
+          "source_publisher": "Bubble",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "email",
+          "label": "Email",
+          "competitor_value": "An outside provider, paid separately",
+          "founden_value": "Company mailbox at your own domain",
+          "source_url": "https://bubble.io/blog/app-builder-cost/",
+          "source_publisher": "Bubble",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "code_access",
+          "label": "Your code",
+          "competitor_value": "An AI agent can rebuild it in code",
+          "founden_value": "Full source on your Mac with the desktop app",
+          "source_url": "https://bubble.io/blog/app-builder-cost/",
+          "source_publisher": "Bubble",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "webflow-vs-founden",
+      "competitor": "Webflow",
+      "category": "Visual website builder",
+      "title": "Webflow Alternative with an App and Payments: Webflow vs Founden",
+      "url": "https://founden.ai/compare/webflow-vs-founden",
+      "markdown_url": "https://founden.ai/compare/webflow-vs-founden.md",
+      "summary_verdict": "Pick Webflow when a dedicated design team wants pixel-level animation control over a brochure or editorial site. Pick Founden when your site needs real logged-in software, payments, email, and autonomous growth in one place.",
+      "verified_facts": [
+        {
+          "field": "free_tier",
+          "label": "Free",
+          "competitor_value": "A webflow.io domain, 2 static pages, 1 GB bandwidth, 50 form submissions",
+          "founden_value": "Account, homepage draft and domain check",
+          "source_url": "https://webflow.com/pricing",
+          "source_publisher": "Webflow",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "starting_price",
+          "label": "First paid plan",
+          "competitor_value": "$15 per month (Basic site plan, billed yearly)",
+          "founden_value": "$9 the first month, then $29 per month (Pro)",
+          "source_url": "https://webflow.com/pricing",
+          "source_publisher": "Webflow",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "next_price",
+          "label": "Next plan up",
+          "competitor_value": "$25 per month (Premium site plan, billed yearly)",
+          "founden_value": "$99 per month (Max)",
+          "source_url": "https://webflow.com/pricing",
+          "source_publisher": "Webflow",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "over_limit",
+          "label": "When you run out",
+          "competitor_value": "Overages charged after 30 days' notice",
+          "founden_value": "6 cents per extra credit, off until you turn it on",
+          "source_url": "https://webflow.com/pricing",
+          "source_publisher": "Webflow",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "hosting",
+          "label": "Hosting",
+          "competitor_value": "Included in a paid site plan",
+          "founden_value": "Included",
+          "source_url": "https://webflow.com/pricing",
+          "source_publisher": "Webflow",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "custom_domain",
+          "label": "Your own domain",
+          "competitor_value": "On any paid site plan",
+          "founden_value": "From Pro, registered in your name",
+          "source_url": "https://webflow.com/pricing",
+          "source_publisher": "Webflow",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "database",
+          "label": "Database",
+          "competitor_value": "CMS for content, from the Premium plan",
+          "founden_value": "Included",
+          "source_url": "https://webflow.com/pricing",
+          "source_publisher": "Webflow",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "payments",
+          "label": "Taking payments",
+          "competitor_value": "Ecommerce site plans, bought separately",
+          "founden_value": "Your own Stripe account, paid out to your bank",
+          "source_url": "https://webflow.com/pricing",
+          "source_publisher": "Webflow",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "code_access",
+          "label": "Your code",
+          "competitor_value": "Code export on paid Workspace plans",
+          "founden_value": "Full source on your Mac with the desktop app",
+          "source_url": "https://webflow.com/pricing",
+          "source_publisher": "Webflow",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "framer-vs-founden",
+      "competitor": "Framer",
+      "category": "Design-first site builder",
+      "title": "Framer Alternative with an App and Payments: Framer vs Founden",
+      "url": "https://founden.ai/compare/framer-vs-founden",
+      "markdown_url": "https://founden.ai/compare/framer-vs-founden.md",
+      "summary_verdict": "Pick Framer for design-heavy landing pages, portfolios, and waitlists where a designer wants direct canvas control. Pick Founden when you need a real working product, payments, email, and continuous autonomous shipping on the same domain.",
+      "verified_facts": [
+        {
+          "field": "pay_once",
+          "label": "Without a subscription",
+          "competitor_value": "No, top-ups need a recurring add-on",
+          "founden_value": "Yes, $19 once for 1,000 credits",
+          "source_url": "https://www.framer.com/help/articles/how-ai-credits-and-agents-pricing-work/",
+          "source_publisher": "Framer",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "over_limit",
+          "label": "When you run out",
+          "competitor_value": "$6 per 10 GB of extra bandwidth",
+          "founden_value": "6 cents per extra credit, off until you turn it on",
+          "source_url": "https://www.framer.com/pricing",
+          "source_publisher": "Framer",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "hosting",
+          "label": "Hosting",
+          "competitor_value": "Included",
+          "founden_value": "Included",
+          "source_url": "https://www.framer.com/pricing",
+          "source_publisher": "Framer",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "database",
+          "label": "Database",
+          "competitor_value": "CMS for content, 2 collections on Basic",
+          "founden_value": "Included",
+          "source_url": "https://www.framer.com/pricing",
+          "source_publisher": "Framer",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "emergent-vs-founden",
+      "competitor": "Emergent",
+      "category": "Multi-agent app builder",
+      "title": "Emergent Alternative: Emergent vs Founden",
+      "url": "https://founden.ai/compare/emergent-vs-founden",
+      "markdown_url": "https://founden.ai/compare/emergent-vs-founden.md",
+      "summary_verdict": "Pick Emergent if you want agents to generate a standalone web or mobile app from a prompt. Pick Founden when you want the complete operating company, predictable founder plans across unlimited companies, and scheduled autonomous development after v1.",
+      "verified_facts": [
+        {
+          "field": "free_tier",
+          "label": "Free",
+          "competitor_value": "10 free credits",
+          "founden_value": "Account, homepage draft and domain check",
+          "source_url": "https://emergent.sh/pricing",
+          "source_publisher": "Emergent",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "starting_price",
+          "label": "First paid plan",
+          "competitor_value": "$20 per month (Standard)",
+          "founden_value": "$9 the first month, then $29 per month (Pro)",
+          "source_url": "https://emergent.sh/pricing",
+          "source_publisher": "Emergent",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "next_price",
+          "label": "Next plan up",
+          "competitor_value": "$200 per month, or $167 billed annually (Pro)",
+          "founden_value": "$99 per month (Max)",
+          "source_url": "https://emergent.sh/pricing",
+          "source_publisher": "Emergent",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "over_limit",
+          "label": "When you run out",
+          "competitor_value": "Builds pause until you add credits",
+          "founden_value": "6 cents per extra credit, off until you turn it on",
+          "source_url": "https://help.emergent.sh/how-credits-work-basics",
+          "source_publisher": "Emergent",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "hosting",
+          "label": "Hosting",
+          "competitor_value": "Publishing tiers with a fixed monthly fee",
+          "founden_value": "Included",
+          "source_url": "https://help.emergent.sh/managing-credit-usage",
+          "source_publisher": "Emergent",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "custom_domain",
+          "label": "Your own domain",
+          "competitor_value": "Yes, link your own",
+          "founden_value": "From Pro, registered in your name",
+          "source_url": "https://help.emergent.sh/use-your-own-web-address",
+          "source_publisher": "Emergent",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "database",
+          "label": "Database",
+          "competitor_value": "Built in, set up for you",
+          "founden_value": "Included",
+          "source_url": "https://emergent.sh/",
+          "source_publisher": "Emergent",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "payments",
+          "label": "Taking payments",
+          "competitor_value": "Stripe, set up by prompt",
+          "founden_value": "Your own Stripe account, paid out to your bank",
+          "source_url": "https://emergent.sh/integrations",
+          "source_publisher": "Emergent",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "email",
+          "label": "Email",
+          "competitor_value": "SendGrid, set up by prompt",
+          "founden_value": "Company mailbox at your own domain",
+          "source_url": "https://emergent.sh/integrations",
+          "source_publisher": "Emergent",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "code_access",
+          "label": "Your code",
+          "competitor_value": "GitHub, from the Standard plan",
+          "founden_value": "Full source on your Mac with the desktop app",
+          "source_url": "https://emergent.sh/pricing",
+          "source_publisher": "Emergent",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "manus-vs-founden",
+      "competitor": "Manus",
+      "category": "General AI task agent",
+      "title": "Manus Alternative for Building a Company: Manus vs Founden",
+      "url": "https://founden.ai/compare/manus-vs-founden",
+      "markdown_url": "https://founden.ai/compare/manus-vs-founden.md",
+      "summary_verdict": "Pick Manus when you want a general assistant to run web research, assemble reports, or complete ad-hoc tasks. Pick Founden when you want to launch and operate a live business with its own codebase, domain, email, Stripe billing, and continuous product development.",
+      "verified_facts": [
+        {
+          "field": "free_tier",
+          "label": "Free",
+          "competitor_value": "300 credits per day",
+          "founden_value": "Account, homepage draft and domain check",
+          "source_url": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
+          "source_publisher": "Manus",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "starting_price",
+          "label": "First paid plan",
+          "competitor_value": "$20 per month (Pro)",
+          "founden_value": "$9 the first month, then $29 per month (Pro)",
+          "source_url": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
+          "source_publisher": "Manus",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "pay_once",
+          "label": "Without a subscription",
+          "competitor_value": "No, extra credits need a paid plan",
+          "founden_value": "Yes, $19 once for 1,000 credits",
+          "source_url": "https://help.manus.im/en/articles/11711097",
+          "source_publisher": "Manus",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "next_price",
+          "label": "Next plan up",
+          "competitor_value": "$40 per month (Pro, 8,000 credits)",
+          "founden_value": "$99 per month (Max)",
+          "source_url": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
+          "source_publisher": "Manus",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "over_limit",
+          "label": "When you run out",
+          "competitor_value": "Buy more credits or upgrade",
+          "founden_value": "6 cents per extra credit, off until you turn it on",
+          "source_url": "https://manus.im/docs/introduction/plans",
+          "source_publisher": "Manus",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "runs_on",
+          "label": "Where it runs",
+          "competitor_value": "Desktop and mobile apps",
+          "founden_value": "In the cloud, or on your Mac with your own AI plan",
+          "source_url": "https://manus.im/blog/introducing-manus-2-0",
+          "source_publisher": "Manus",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "background",
+          "label": "Work without you",
+          "competitor_value": "Scheduled tasks",
+          "founden_value": "Improvement rounds on a schedule you turn on",
+          "source_url": "https://manus.im/blog/manus-schedules",
+          "source_publisher": "Manus",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "hosting",
+          "label": "Hosting",
+          "competitor_value": "Included for every user",
+          "founden_value": "Included",
+          "source_url": "https://manus.im/blog/manus-hosting-web-builder",
+          "source_publisher": "Manus",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "custom_domain",
+          "label": "Your own domain",
+          "competitor_value": "On paid plans",
+          "founden_value": "From Pro, registered in your name",
+          "source_url": "https://help.manus.im/en/articles/11711203-how-can-i-connect-manage-the-website-created-by-manus-to-my-custom-domain",
+          "source_publisher": "Manus",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "database",
+          "label": "Database",
+          "competitor_value": "Built in, $10 of cloud use a month free",
+          "founden_value": "Included",
+          "source_url": "https://manus.im/blog/manus-hosting-web-builder",
+          "source_publisher": "Manus",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "payments",
+          "label": "Taking payments",
+          "competitor_value": "Stripe, set up by Manus",
+          "founden_value": "Your own Stripe account, paid out to your bank",
+          "source_url": "https://manus.im/blog/manus-stripe",
+          "source_publisher": "Manus",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "claude-code-vs-founden",
+      "competitor": "Claude Code",
+      "category": "Terminal AI coding agent",
+      "title": "Claude Code with Hosting, a Database and Payments: Claude Code vs Founden",
+      "url": "https://founden.ai/compare/claude-code-vs-founden",
+      "markdown_url": "https://founden.ai/compare/claude-code-vs-founden.md",
+      "summary_verdict": "Pick standalone Claude Code when you already have a repo, hosting, payments, and email set up. Pick Founden when you want the complete hosted company stack and autonomous loop, and even pair it with your Claude Code subscription on Mac or over MCP.",
+      "verified_facts": [
+        {
+          "field": "free_tier",
+          "label": "Free",
+          "competitor_value": "None (Claude Code is not on the Free plan)",
+          "founden_value": "Account, homepage draft and domain check",
+          "source_url": "https://claude.com/pricing",
+          "source_publisher": "Anthropic",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "starting_price",
+          "label": "First paid plan",
+          "competitor_value": "$20 per month (Pro)",
+          "founden_value": "$9 the first month, then $29 per month (Pro)",
+          "source_url": "https://claude.com/pricing",
+          "source_publisher": "Anthropic",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "next_price",
+          "label": "Next plan up",
+          "competitor_value": "$100 per month (Max)",
+          "founden_value": "$99 per month (Max)",
+          "source_url": "https://claude.com/pricing",
+          "source_publisher": "Anthropic",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "over_limit",
+          "label": "When you run out",
+          "competitor_value": "Wait, or pay for usage at API rates",
+          "founden_value": "6 cents per extra credit, off until you turn it on",
+          "source_url": "https://claude.com/pricing",
+          "source_publisher": "Anthropic",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "runs_on",
+          "label": "Where it runs",
+          "competitor_value": "Terminal, IDE, desktop app and web",
+          "founden_value": "In the cloud, or on your Mac with your own AI plan",
+          "source_url": "https://code.claude.com/docs/en/overview",
+          "source_publisher": "Anthropic",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "background",
+          "label": "Work without you",
+          "competitor_value": "Scheduled tasks in Anthropic's cloud",
+          "founden_value": "Improvement rounds on a schedule you turn on",
+          "source_url": "https://code.claude.com/docs/en/routines",
+          "source_publisher": "Anthropic",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "code_access",
+          "label": "Your code",
+          "competitor_value": "Works in your own codebase",
+          "founden_value": "Full source on your Mac with the desktop app",
+          "source_url": "https://code.claude.com/docs/en/overview",
+          "source_publisher": "Anthropic",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "codex-vs-founden",
+      "competitor": "OpenAI Codex",
+      "category": "Cloud and CLI coding agent",
+      "title": "Codex with Hosting, a Database and Payments: Codex vs Founden",
+      "url": "https://founden.ai/compare/codex-vs-founden",
+      "markdown_url": "https://founden.ai/compare/codex-vs-founden.md",
+      "summary_verdict": "Pick standalone Codex when you already run your own GitHub repo, hosting, database, and billing stack and want async code PRs. Pick Founden when you want to spin up, host, monetize, and autonomously develop whole companies from one platform.",
+      "verified_facts": [
+        {
+          "field": "free_tier",
+          "label": "Free",
+          "competitor_value": "Codex with GPT-6 Luna at standard speed in the desktop app",
+          "founden_value": "Account, homepage draft and domain check",
+          "source_url": "https://learn.chatgpt.com/docs/pricing",
+          "source_publisher": "OpenAI",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "starting_price",
+          "label": "First paid plan",
+          "competitor_value": "$8 per month (ChatGPT Go)",
+          "founden_value": "$9 the first month, then $29 per month (Pro)",
+          "source_url": "https://learn.chatgpt.com/docs/pricing",
+          "source_publisher": "OpenAI",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "next_price",
+          "label": "Next plan up",
+          "competitor_value": "$20 per month (ChatGPT Plus)",
+          "founden_value": "$99 per month (Max)",
+          "source_url": "https://developers.openai.com/codex/pricing",
+          "source_publisher": "OpenAI",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "over_limit",
+          "label": "When you run out",
+          "competitor_value": "Credits or usage billing, on eligible plans",
+          "founden_value": "6 cents per extra credit, off until you turn it on",
+          "source_url": "https://developers.openai.com/codex/pricing",
+          "source_publisher": "OpenAI",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "runs_on",
+          "label": "Where it runs",
+          "competitor_value": "Terminal, IDE extension and cloud",
+          "founden_value": "In the cloud, or on your Mac with your own AI plan",
+          "source_url": "https://developers.openai.com/codex",
+          "source_publisher": "OpenAI",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "background",
+          "label": "Work without you",
+          "competitor_value": "Scheduled tasks",
+          "founden_value": "Improvement rounds on a schedule you turn on",
+          "source_url": "https://developers.openai.com/codex/app/automations",
+          "source_publisher": "OpenAI",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "code_access",
+          "label": "Your code",
+          "competitor_value": "Works on the files on your machine",
+          "founden_value": "Full source on your Mac with the desktop app",
+          "source_url": "https://developers.openai.com/codex/cli",
+          "source_publisher": "OpenAI",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "wix-vs-founden",
+      "competitor": "Wix",
+      "category": "Template website builder",
+      "title": "Wix Alternative With Editable Code and Lower Cost: Wix vs Founden",
+      "url": "https://founden.ai/compare/wix-vs-founden",
+      "markdown_url": "https://founden.ai/compare/wix-vs-founden.md",
+      "summary_verdict": "Pick Wix if you want a classic drag-and-drop visual editor with built-in Wix app widgets. Pick Founden when you want fast, real web code you can edit by chat, built-in forms, booking, Stripe checkout, and lower ongoing cost without rebuilding from scratch.",
+      "verified_facts": [
+        {
+          "field": "free_tier",
+          "label": "Free",
+          "competitor_value": "Free to build a site; own domain and removal of Wix branding need a Premium plan",
+          "founden_value": "Account, homepage draft and domain check",
+          "source_url": "https://www.wix.com/plans",
+          "source_publisher": "Wix",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "starting_price",
+          "label": "First paid plan",
+          "competitor_value": "$17 per month (Light, billed yearly)",
+          "founden_value": "$9 the first month, then $29 per month (Pro)",
+          "source_url": "https://www.wix.com/plans",
+          "source_publisher": "Wix",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "pay_once",
+          "label": "Without a subscription",
+          "competitor_value": "No, paid plans renew until you cancel",
+          "founden_value": "Yes, $19 once for 1,000 credits",
+          "source_url": "https://www.wix.com/about/terms",
+          "source_publisher": "Wix",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "next_price",
+          "label": "Next plan up",
+          "competitor_value": "$29 per month (Core, billed yearly; Business $39/mo)",
+          "founden_value": "$99 per month (Max)",
+          "source_url": "https://www.wix.com/plans",
+          "source_publisher": "Wix",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "hosting",
+          "label": "Hosting",
+          "competitor_value": "Multi-cloud web hosting included",
+          "founden_value": "Included",
+          "source_url": "https://www.wix.com/plans",
+          "source_publisher": "Wix",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "custom_domain",
+          "label": "Your own domain",
+          "competitor_value": "Custom domain on paid plans (1-year free domain voucher on annual plans)",
+          "founden_value": "From Pro, registered in your name",
+          "source_url": "https://www.wix.com/plans",
+          "source_publisher": "Wix",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "payments",
+          "label": "Taking payments",
+          "competitor_value": "Online payments and basic ecommerce from the Core plan ($29/mo) up",
+          "founden_value": "Your own Stripe account, paid out to your bank",
+          "source_url": "https://www.wix.com/plans",
+          "source_publisher": "Wix",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "squarespace-vs-founden",
+      "competitor": "Squarespace",
+      "category": "Hosted website builder",
+      "title": "Squarespace Alternative With Real Software: Squarespace vs Founden",
+      "url": "https://founden.ai/compare/squarespace-vs-founden",
+      "markdown_url": "https://founden.ai/compare/squarespace-vs-founden.md",
+      "summary_verdict": "Pick Squarespace if you want a curated visual theme and never need custom customer portals, databases, or AI-driven updates. Pick Founden when you want your brand rebuilt into real web software with booking, Stripe, email, and lower cost.",
+      "verified_facts": [
+        {
+          "field": "free_tier",
+          "label": "Free",
+          "competitor_value": "No free plan; every site starts with a 14-day free trial",
+          "founden_value": "Account, homepage draft and domain check",
+          "source_url": "https://www.squarespace.com/pricing",
+          "source_publisher": "Squarespace",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "starting_price",
+          "label": "First paid plan",
+          "competitor_value": "$19 per month (subscriptions start at this price after the free trial; the sentence does not state the billing cycle)",
+          "founden_value": "$9 the first month, then $29 per month (Pro)",
+          "source_url": "https://www.squarespace.com/",
+          "source_publisher": "Squarespace",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "pay_once",
+          "label": "Without a subscription",
+          "competitor_value": "No, subscriptions renew until you cancel",
+          "founden_value": "Yes, $19 once for 1,000 credits",
+          "source_url": "https://www.squarespace.com/terms-of-use",
+          "source_publisher": "Squarespace",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "hosting",
+          "label": "Hosting",
+          "competitor_value": "Secure hosting and unlimited bandwidth included on all paid plans",
+          "founden_value": "Included",
+          "source_url": "https://www.squarespace.com/pricing",
+          "source_publisher": "Squarespace",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "custom_domain",
+          "label": "Your own domain",
+          "competitor_value": "Custom domain on any paid plan (1-year free domain on annual plans)",
+          "founden_value": "From Pro, registered in your name",
+          "source_url": "https://www.squarespace.com/pricing",
+          "source_publisher": "Squarespace",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "payments",
+          "label": "Taking payments",
+          "competitor_value": "Squarespace Payments, Stripe, or PayPal (2% store fee on Basic)",
+          "founden_value": "Your own Stripe account, paid out to your bank",
+          "source_url": "https://www.squarespace.com/pricing",
+          "source_publisher": "Squarespace",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "code_access",
+          "label": "Your code",
+          "competitor_value": "Custom code injection on Core and above (not included on Basic)",
+          "founden_value": "Full source on your Mac with the desktop app",
+          "source_url": "https://www.squarespace.com/pricing",
+          "source_publisher": "Squarespace",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "wordpress-vs-founden",
+      "competitor": "WordPress",
+      "category": "Plugin-based CMS",
+      "title": "WordPress Alternative With Zero Plugin Maintenance: WordPress vs Founden",
+      "url": "https://founden.ai/compare/wordpress-vs-founden",
+      "markdown_url": "https://founden.ai/compare/wordpress-vs-founden.md",
+      "summary_verdict": "Pick WordPress if you already employ a WordPress developer or depend on specialized PHP/WooCommerce plugins. Pick Founden when you want fast, hosted software with zero plugin patching, built-in forms and Stripe, and chat-driven updates.",
+      "verified_facts": [
+        {
+          "field": "free_tier",
+          "label": "Free",
+          "competitor_value": "Free plan ($0, displays WordPress.com ads, no custom domain)",
+          "founden_value": "Account, homepage draft and domain check",
+          "source_url": "https://wordpress.com/pricing/",
+          "source_publisher": "WordPress.com",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "starting_price",
+          "label": "First paid plan",
+          "competitor_value": "$4 per month (Personal, billed yearly; $9/mo monthly)",
+          "founden_value": "$9 the first month, then $29 per month (Pro)",
+          "source_url": "https://wordpress.com/pricing/",
+          "source_publisher": "WordPress.com",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "next_price",
+          "label": "Next plan up",
+          "competitor_value": "$25 per month (Business, billed yearly; $40/mo monthly; Premium $8/mo yearly)",
+          "founden_value": "$99 per month (Max)",
+          "source_url": "https://wordpress.com/pricing/",
+          "source_publisher": "WordPress.com",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "hosting",
+          "label": "Hosting",
+          "competitor_value": "Managed WordPress hosting included (6 GB on Personal, 50 GB on Business)",
+          "founden_value": "Included",
+          "source_url": "https://wordpress.com/pricing/",
+          "source_publisher": "WordPress.com",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "custom_domain",
+          "label": "Your own domain",
+          "competitor_value": "Custom domain included (free for the first year on annual paid plans)",
+          "founden_value": "From Pro, registered in your name",
+          "source_url": "https://wordpress.com/pricing/",
+          "source_publisher": "WordPress.com",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "payments",
+          "label": "Taking payments",
+          "competitor_value": "PayPal and Stripe payment buttons on paid plans; WooCommerce on Business/Commerce",
+          "founden_value": "Your own Stripe account, paid out to your bank",
+          "source_url": "https://wordpress.com/pricing/",
+          "source_publisher": "WordPress.com",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "code_access",
+          "label": "Your code",
+          "competitor_value": "Plugin uploads and 60,000+ WordPress plugins on paid plans",
+          "founden_value": "Full source on your Mac with the desktop app",
+          "source_url": "https://wordpress.com/pricing/",
+          "source_publisher": "WordPress.com",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "kajabi-vs-founden",
+      "competitor": "Kajabi",
+      "category": "All-in-one creator and course platform",
+      "title": "Kajabi Alternative Without the $179/mo Floor: Kajabi vs Founden",
+      "url": "https://founden.ai/compare/kajabi-vs-founden",
+      "markdown_url": "https://founden.ai/compare/kajabi-vs-founden.md",
+      "summary_verdict": "Pick Kajabi if you want a pre-packaged creator suite with Kajabi's native course player, podcast host, and mobile app out of the box. Pick Founden when you want to cut a $179 to $249 monthly bill to $9 first month then $29 a month, own your site and member portal code, and take Stripe payments directly.",
+      "verified_facts": [
+        {
+          "field": "free_tier",
+          "label": "Free",
+          "competitor_value": "No free plan; 14-day free trial with 30-day money-back guarantee",
+          "founden_value": "Account, homepage draft and domain check",
+          "source_url": "https://kajabi.com/pricing",
+          "source_publisher": "Kajabi",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "starting_price",
+          "label": "First paid plan",
+          "competitor_value": "$179 per month (Basic; 20% off billed annually)",
+          "founden_value": "$9 the first month, then $29 per month (Pro)",
+          "source_url": "https://kajabi.com/pricing",
+          "source_publisher": "Kajabi",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "next_price",
+          "label": "Next plan up",
+          "competitor_value": "$249 per month (Growth; Pro $499/mo)",
+          "founden_value": "$99 per month (Max)",
+          "source_url": "https://kajabi.com/pricing",
+          "source_publisher": "Kajabi",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "hosting",
+          "label": "Hosting",
+          "competitor_value": "Hosted website, courses, community, and unlimited email sends included",
+          "founden_value": "Included",
+          "source_url": "https://kajabi.com/pricing",
+          "source_publisher": "Kajabi",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "custom_domain",
+          "label": "Your own domain",
+          "competitor_value": "Custom domain included on all plans",
+          "founden_value": "From Pro, registered in your name",
+          "source_url": "https://kajabi.com/pricing",
+          "source_publisher": "Kajabi",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "payments",
+          "label": "Taking payments",
+          "competitor_value": "Built-in Kajabi Payments checkout with 0% Kajabi revenue share",
+          "founden_value": "Your own Stripe account, paid out to your bank",
+          "source_url": "https://kajabi.com/pricing",
+          "source_publisher": "Kajabi",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "shopify-vs-founden",
+      "competitor": "Shopify",
+      "category": "Hosted ecommerce platform",
+      "title": "Shopify Alternative for Custom Stores and Services: Shopify vs Founden",
+      "url": "https://founden.ai/compare/shopify-vs-founden",
+      "markdown_url": "https://founden.ai/compare/shopify-vs-founden.md",
+      "summary_verdict": "Pick Shopify if you run high-volume physical retail with POS hardware, multi-warehouse fulfillment, and carrier shipping integrations. Pick Founden when you sell services, subscriptions, digital products, or a focused catalog and want custom storefront software with direct Stripe checkout and no paid app stack.",
+      "verified_facts": [
+        {
+          "field": "free_tier",
+          "label": "Free",
+          "competitor_value": "No free plan; 3-day free trial",
+          "founden_value": "Account, homepage draft and domain check",
+          "source_url": "https://www.shopify.com/pricing",
+          "source_publisher": "Shopify",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "starting_price",
+          "label": "First paid plan",
+          "competitor_value": "Basic plan ($29/mo yearly, $39/mo monthly US; EUR 21/28 EU)",
+          "founden_value": "$9 the first month, then $29 per month (Pro)",
+          "source_url": "https://www.shopify.com/pricing",
+          "source_publisher": "Shopify",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "next_price",
+          "label": "Next plan up",
+          "competitor_value": "Grow plan ($79/mo yearly, $105/mo monthly US; up to 5 staff)",
+          "founden_value": "$99 per month (Max)",
+          "source_url": "https://www.shopify.com/pricing",
+          "source_publisher": "Shopify",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "hosting",
+          "label": "Hosting",
+          "competitor_value": "Unlimited web hosting and free SSL included",
+          "founden_value": "Included",
+          "source_url": "https://www.shopify.com/pricing",
+          "source_publisher": "Shopify",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "custom_domain",
+          "label": "Your own domain",
+          "competitor_value": "Custom domain support included on all store plans",
+          "founden_value": "From Pro, registered in your name",
+          "source_url": "https://www.shopify.com/pricing",
+          "source_publisher": "Shopify",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "payments",
+          "label": "Taking payments",
+          "competitor_value": "Shopify Payments built in; third-party gateways carry extra fees",
+          "founden_value": "Your own Stripe account, paid out to your bank",
+          "source_url": "https://www.shopify.com/pricing",
+          "source_publisher": "Shopify",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "carrd-vs-founden",
+      "competitor": "Carrd",
+      "category": "One-page website builder",
+      "title": "Carrd Alternative When You Outgrow One Page: Carrd vs Founden",
+      "url": "https://founden.ai/compare/carrd-vs-founden",
+      "markdown_url": "https://founden.ai/compare/carrd-vs-founden.md",
+      "summary_verdict": "Pick Carrd if all you need is a fast, ultra-cheap static one-page link card or simple waitlist. Pick Founden the day your business outgrows a single page and needs multi-page SEO, working forms, booking, customer login, Stripe payments, or a back office without paying for separate embed tools.",
+      "verified_facts": [
+        {
+          "field": "free_tier",
+          "label": "Free",
+          "competitor_value": "Free plan (up to 3 one-page sites on carrd.co with Carrd branding)",
+          "founden_value": "Account, homepage draft and domain check",
+          "source_url": "https://carrd.co/",
+          "source_publisher": "Carrd",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "starting_price",
+          "label": "First paid plan",
+          "competitor_value": "$9 per year (Pro Lite; Pro Standard $19/yr for custom domains)",
+          "founden_value": "$9 the first month, then $29 per month (Pro)",
+          "source_url": "https://carrd.co/pro",
+          "source_publisher": "Carrd",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "next_price",
+          "label": "Next plan up",
+          "competitor_value": "$19 per year (Pro Standard, 10 sites + custom domains; Pro Plus $49/yr)",
+          "founden_value": "$99 per month (Max)",
+          "source_url": "https://carrd.co/pro",
+          "source_publisher": "Carrd",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "hosting",
+          "label": "Hosting",
+          "competitor_value": "Static one-page hosting included (no database or multi-page backend)",
+          "founden_value": "Included",
+          "source_url": "https://carrd.co/",
+          "source_publisher": "Carrd",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "custom_domain",
+          "label": "Your own domain",
+          "competitor_value": "Custom domains with SSL from Pro Standard ($19/yr)",
+          "founden_value": "From Pro, registered in your name",
+          "source_url": "https://carrd.co/pro",
+          "source_publisher": "Carrd",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "payments",
+          "label": "Taking payments",
+          "competitor_value": "Third-party embeds (Stripe, PayPal, Gumroad) from Pro Standard",
+          "founden_value": "Your own Stripe account, paid out to your bank",
+          "source_url": "https://carrd.co/pro",
+          "source_publisher": "Carrd",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "rocket-new-vs-founden",
+      "competitor": "Rocket.new",
+      "category": "Shutting-down AI app builder",
+      "title": "Moving Off Rocket.new Before Dec 31, 2026: Rocket.new vs Founden",
+      "url": "https://founden.ai/compare/rocket-new-vs-founden",
+      "markdown_url": "https://founden.ai/compare/rocket-new-vs-founden.md",
+      "summary_verdict": "Rocket.new is winding down on December 31, 2026, so every live app needs a new home now. Founden takes either your exported .zip (checking for missing env vars, Supabase data, and img.rocket.new assets first) or your live URL if you are on a free plan without code export, then rebuilds and hosts it with your own domain, Stripe, and database.",
+      "verified_facts": [
+        {
+          "field": "hosting",
+          "label": "Hosting",
+          "competitor_value": "Hosting shuts down Dec 31, 2026; move to another host",
+          "founden_value": "Included",
+          "source_url": "https://docs.rocket.new/help/migrate-to-vercel/code-download/",
+          "source_publisher": "Rocket.new",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "code_access",
+          "label": "Your code",
+          "competitor_value": "ZIP code download or GitHub Sync for manual self-hosting",
+          "founden_value": "Full source on your Mac with the desktop app",
+          "source_url": "https://docs.rocket.new/help/migrate-to-vercel/code-download/",
+          "source_publisher": "Rocket.new",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "anything-vs-founden",
+      "competitor": "Anything",
+      "category": "Shutting-down AI app builder",
+      "title": "Moving Off Anything (Create.xyz) Before Jan 4, 2027: Anything vs Founden",
+      "url": "https://founden.ai/compare/anything-vs-founden",
+      "markdown_url": "https://founden.ai/compare/anything-vs-founden.md",
+      "summary_verdict": "Anything is shutting down its AI app builder on January 4, 2027. Founden lets you inspect your Anything export .zip locally in your browser (flagging truncated database dumps, missing secrets, or builder-hosted uploads) or capture your live URL directly, then rebuilds and hosts your full app with database, auth, Stripe, and custom domain.",
+      "verified_facts": [
+        {
+          "field": "free_tier",
+          "label": "Free",
+          "competitor_value": "New signups closed; editor shut down Dec 11, 2026",
+          "founden_value": "Account, homepage draft and domain check",
+          "source_url": "https://www.anything.com/docs/closure",
+          "source_publisher": "Anything",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "hosting",
+          "label": "Hosting",
+          "competitor_value": "Hosting ends January 4, 2027 (projects deleted after March 4)",
+          "founden_value": "Included",
+          "source_url": "https://www.anything.com/docs/closure",
+          "source_publisher": "Anything",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "code_access",
+          "label": "Your code",
+          "competitor_value": "One-time export at anything.com/migrate until March 4, 2027",
+          "founden_value": "Full source on your Mac with the desktop app",
+          "source_url": "https://www.anything.com/docs/closure",
+          "source_publisher": "Anything",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "gumroad-vs-founden",
+      "competitor": "Gumroad",
+      "category": "Creator digital storefront",
+      "title": "Gumroad Alternative Without the 10% Cut: Gumroad vs Founden",
+      "url": "https://founden.ai/compare/gumroad-vs-founden",
+      "markdown_url": "https://founden.ai/compare/gumroad-vs-founden.md",
+      "summary_verdict": "Pick Gumroad when you are testing your very first $20 digital download and want a merchant of record with zero fixed monthly cost. Pick Founden the moment direct sales pass ~$350 a month: keep 100% of your revenue minus standard Stripe card fees, own your domain and customer list, and build real member portals or tools around your products.",
+      "verified_facts": [
+        {
+          "field": "free_tier",
+          "label": "Free",
+          "competitor_value": "$0/mo fixed fee; 10% + $0.50 taken on every direct sale",
+          "founden_value": "Account, homepage draft and domain check",
+          "source_url": "https://gumroad.com/pricing",
+          "source_publisher": "Gumroad",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "hosting",
+          "label": "Hosting",
+          "competitor_value": "Hosted Gumroad storefront and digital delivery included",
+          "founden_value": "Included",
+          "source_url": "https://gumroad.com/pricing",
+          "source_publisher": "Gumroad",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "payments",
+          "label": "Taking payments",
+          "competitor_value": "10% + $0.50 direct; 30% on Discover marketplace; Merchant of Record",
+          "founden_value": "Your own Stripe account, paid out to your bank",
+          "source_url": "https://gumroad.com/pricing",
+          "source_publisher": "Gumroad",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "ghost-vs-founden",
+      "competitor": "Ghost",
+      "category": "Publication & newsletter CMS",
+      "title": "Ghost(Pro) Alternative With Custom Apps & Flat Pricing: Ghost vs Founden",
+      "url": "https://founden.ai/compare/ghost-vs-founden",
+      "markdown_url": "https://founden.ai/compare/ghost-vs-founden.md",
+      "summary_verdict": "Pick Ghost if you run a pure editorial newsletter and love Ghost's dedicated writing editor and built-in newsletter delivery. Pick Founden when you want to grow past 1,000 members without tier-based price hikes, or when you want interactive tools, directories, job boards, and paid apps alongside your content.",
+      "verified_facts": [
+        {
+          "field": "starting_price",
+          "label": "First paid plan",
+          "competitor_value": "$18 per month (Starter, billed yearly; up to 1,000 members)",
+          "founden_value": "$9 the first month, then $29 per month (Pro)",
+          "source_url": "https://ghost.org/pricing/",
+          "source_publisher": "Ghost",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "next_price",
+          "label": "Next plan up",
+          "competitor_value": "$29 per month (Publisher, billed yearly; Business $199/mo)",
+          "founden_value": "$99 per month (Max)",
+          "source_url": "https://ghost.org/pricing/",
+          "source_publisher": "Ghost",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "hosting",
+          "label": "Hosting",
+          "competitor_value": "Managed Ghost(Pro) hosting scaled by member count",
+          "founden_value": "Included",
+          "source_url": "https://ghost.org/pricing/",
+          "source_publisher": "Ghost",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "custom_domain",
+          "label": "Your own domain",
+          "competitor_value": "Custom domain via CNAME on all plans (1-year free .link domain)",
+          "founden_value": "From Pro, registered in your name",
+          "source_url": "https://ghost.org/pricing/",
+          "source_publisher": "Ghost",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "payments",
+          "label": "Taking payments",
+          "competitor_value": "0% Ghost payment fees (Stripe paid subscriptions from Publisher)",
+          "founden_value": "Your own Stripe account, paid out to your bank",
+          "source_url": "https://ghost.org/pricing/",
+          "source_publisher": "Ghost",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "weebly-vs-founden",
+      "competitor": "Weebly",
+      "category": "Legacy website builder",
+      "title": "Weebly Alternative With Modern Code & Booking: Weebly vs Founden",
+      "url": "https://founden.ai/compare/weebly-vs-founden",
+      "markdown_url": "https://founden.ai/compare/weebly-vs-founden.md",
+      "summary_verdict": "Keep Weebly only if your in-store register is tied tightly to Square POS inventory and you have no need to modernize your web presence. Pick Founden to replace an aging Weebly site with fast modern web code, working forms, booking, Stripe checkout, and effortless plain-English edits.",
+      "verified_facts": [
+        {
+          "field": "free_tier",
+          "label": "Free",
+          "competitor_value": "Free plan ($0/mo with Square ads and no custom domain)",
+          "founden_value": "Account, homepage draft and domain check",
+          "source_url": "https://www.weebly.com/pricing",
+          "source_publisher": "Weebly",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "hosting",
+          "label": "Hosting",
+          "competitor_value": "Hosted templates with free SSL included",
+          "founden_value": "Included",
+          "source_url": "https://www.weebly.com/pricing",
+          "source_publisher": "Weebly",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "custom_domain",
+          "label": "Your own domain",
+          "competitor_value": "Custom domain from Personal plan; Remove Square Ads from Professional",
+          "founden_value": "From Pro, registered in your name",
+          "source_url": "https://www.weebly.com/pricing",
+          "source_publisher": "Weebly",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "payments",
+          "label": "Taking payments",
+          "competitor_value": "Shopping cart included via Square ecommerce",
+          "founden_value": "Your own Stripe account, paid out to your bank",
+          "source_url": "https://www.weebly.com/pricing",
+          "source_publisher": "Weebly",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "glide-vs-founden",
+      "competitor": "Glide",
+      "category": "Spreadsheet app builder",
+      "title": "Glide vs Founden: Spreadsheet Wrapper vs Real Hosted Web App",
+      "url": "https://founden.ai/compare/glide-vs-founden",
+      "markdown_url": "https://founden.ai/compare/glide-vs-founden.md",
+      "summary_verdict": "Glide is quick for internal wrappers on top of Google Sheets, but update caps, business-user seats, and no real app codebase add up fast. Founden imports every row into a real database with Stripe checkout and a back office.",
+      "verified_facts": []
+    },
+    {
+      "slug": "softr-vs-founden",
+      "competitor": "Softr",
+      "category": "Client portal & spreadsheet app builder",
+      "title": "Softr vs Founden: Seat-Capped Portals vs Real Hosted Web Apps",
+      "url": "https://founden.ai/compare/softr-vs-founden",
+      "markdown_url": "https://founden.ai/compare/softr-vs-founden.md",
+      "summary_verdict": "Softr is convenient if your data must stay live inside Airtable, but client-user caps and $99 to $395/mo jumps penalize growing portals. Founden builds a real database-backed portal, directory, or calculator with Stripe checkout.",
+      "verified_facts": []
+    },
+    {
+      "slug": "calendly-vs-founden",
+      "competitor": "Calendly",
+      "category": "Scheduling & client booking tool",
+      "title": "Calendly vs Founden: Scheduling Widget vs Full Practice Site with Booking & Stripe",
+      "url": "https://founden.ai/compare/calendly-vs-founden",
+      "markdown_url": "https://founden.ai/compare/calendly-vs-founden.md",
+      "summary_verdict": "Calendly is built for bare scheduling links embedded into another site. Founden builds and hosts your branded practice website, double-booking-proof calendar, client intake questions, Stripe payments, custom-domain email, and back office in one codebase.",
+      "verified_facts": [
+        {
+          "field": "free_tier",
+          "label": "Free",
+          "competitor_value": "Free plan with 1 event type and 1 calendar connection",
+          "founden_value": "Account, homepage draft and domain check",
+          "source_url": "https://calendly.com/pricing",
+          "source_publisher": "Calendly",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "starting_price",
+          "label": "First paid plan",
+          "competitor_value": "$10 per seat/month billed yearly ($12/seat/mo monthly; Standard)",
+          "founden_value": "$9 the first month, then $29 per month (Pro)",
+          "source_url": "https://calendly.com/pricing",
+          "source_publisher": "Calendly",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "next_price",
+          "label": "Next plan up",
+          "competitor_value": "$16 per seat/month billed yearly ($20/seat/mo monthly; Teams)",
+          "founden_value": "$99 per month (Max)",
+          "source_url": "https://calendly.com/pricing",
+          "source_publisher": "Calendly",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "payments",
+          "label": "Taking payments",
+          "competitor_value": "Stripe and PayPal payments on Standard and above (scheduling only; separate website needed)",
+          "founden_value": "Your own Stripe account, paid out to your bank",
+          "source_url": "https://calendly.com/pricing",
+          "source_publisher": "Calendly",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "honeybook-vs-founden",
+      "competitor": "HoneyBook",
+      "category": "Client booking & practice platform",
+      "title": "HoneyBook vs Founden: Regional Client CRM vs Worldwide Branded Practice Site",
+      "url": "https://founden.ai/compare/honeybook-vs-founden",
+      "markdown_url": "https://founden.ai/compare/honeybook-vs-founden.md",
+      "summary_verdict": "HoneyBook is a regional client-management suite with no public SEO website and Scheduler locked behind $49 to $59/mo Essentials. Founden works worldwide and builds your public practice website, booking, intake, and Stripe payments in one codebase from $9 first month then $29/mo.",
+      "verified_facts": [
+        {
+          "field": "free_tier",
+          "label": "Free",
+          "competitor_value": "No permanent free plan; starts with a free trial (US, Canada, UK, and Australia only)",
+          "founden_value": "Account, homepage draft and domain check",
+          "source_url": "https://www.honeybook.com/pricing",
+          "source_publisher": "HoneyBook",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "starting_price",
+          "label": "First paid plan",
+          "competitor_value": "$29/mo billed yearly ($36/mo monthly; Starter, up to 2 lead forms, no Scheduler)",
+          "founden_value": "$9 the first month, then $29 per month (Pro)",
+          "source_url": "https://www.honeybook.com/pricing",
+          "source_publisher": "HoneyBook",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "next_price",
+          "label": "Next plan up",
+          "competitor_value": "$49/mo billed yearly ($59/mo monthly; Essentials unlocks Scheduler and removes HoneyBook branding; Premium $109-$129/mo)",
+          "founden_value": "$99 per month (Max)",
+          "source_url": "https://www.honeybook.com/pricing",
+          "source_publisher": "HoneyBook",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "payments",
+          "label": "Taking payments",
+          "competitor_value": "Card and ACH payments, invoicing, and schedule-and-pay (US, Canada, UK, Australia only)",
+          "founden_value": "Your own Stripe account, paid out to your bank",
+          "source_url": "https://www.honeybook.com/pricing",
+          "source_publisher": "HoneyBook",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "dubsado-vs-founden",
+      "competitor": "Dubsado",
+      "category": "Client booking & practice platform",
+      "title": "Dubsado vs Founden: $525/yr Premier Scheduling vs All-in-One Practice Site",
+      "url": "https://founden.ai/compare/dubsado-vs-founden",
+      "markdown_url": "https://founden.ai/compare/dubsado-vs-founden.md",
+      "summary_verdict": "Dubsado is a workflow-heavy back-office CRM that requires Premier ($525/yr) for scheduling and still does not host your public website. Founden ships your branded site, double-booking-proof calendar, client intake, and Stripe payments in one self-serve sitting.",
+      "verified_facts": [
+        {
+          "field": "free_tier",
+          "label": "Free",
+          "competitor_value": "No permanent free plan; 21-day free trial of Premier",
+          "founden_value": "Account, homepage draft and domain check",
+          "source_url": "https://www.dubsado.com/pricing",
+          "source_publisher": "Dubsado",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "starting_price",
+          "label": "First paid plan",
+          "competitor_value": "$335/yr (~$28/mo billed yearly; Starter, 1 lead capture form, no scheduling)",
+          "founden_value": "$9 the first month, then $29 per month (Pro)",
+          "source_url": "https://www.dubsado.com/pricing",
+          "source_publisher": "Dubsado",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "next_price",
+          "label": "Next plan up",
+          "competitor_value": "$525/yr (~$44/mo billed yearly; Premier unlocks scheduling and workflows; +$10/mo per extra brand)",
+          "founden_value": "$99 per month (Max)",
+          "source_url": "https://www.dubsado.com/pricing",
+          "source_publisher": "Dubsado",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "payments",
+          "label": "Taking payments",
+          "competitor_value": "Invoicing and payment plans included; scheduling requires Premier ($525/yr)",
+          "founden_value": "Your own Stripe account, paid out to your bank",
+          "source_url": "https://www.dubsado.com/pricing",
+          "source_publisher": "Dubsado",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "acuity-scheduling-vs-founden",
+      "competitor": "Acuity Scheduling",
+      "category": "Scheduling & client booking tool",
+      "title": "Acuity Scheduling vs Founden: $69/mo White-Label Scheduler vs Full Practice Site",
+      "url": "https://founden.ai/compare/acuity-scheduling-vs-founden",
+      "markdown_url": "https://founden.ai/compare/acuity-scheduling-vs-founden.md",
+      "summary_verdict": "Acuity Scheduling is a standalone scheduling widget whose white-label branding removal costs $55 to $69/mo before you even host a website. Founden gives you a badge-free branded website, booking calendar, client intake, and Stripe payments on Pro ($9 first month, then $29/mo).",
+      "verified_facts": [
+        {
+          "field": "free_tier",
+          "label": "Free",
+          "competitor_value": "No free plan; 7-day free trial",
+          "founden_value": "Account, homepage draft and domain check",
+          "source_url": "https://www.acuityscheduling.com/pricing",
+          "source_publisher": "Acuity Scheduling",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "starting_price",
+          "label": "First paid plan",
+          "competitor_value": "$16/mo billed annually ($20/mo monthly; Starter, 1 calendar)",
+          "founden_value": "$9 the first month, then $29 per month (Pro)",
+          "source_url": "https://www.acuityscheduling.com/pricing",
+          "source_publisher": "Acuity Scheduling",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "next_price",
+          "label": "Next plan up",
+          "competitor_value": "$27/mo billed annually ($34/mo monthly; Standard, up to 6 calendars; Premium $55-$69/mo to hide Acuity logo)",
+          "founden_value": "$99 per month (Max)",
+          "source_url": "https://www.acuityscheduling.com/pricing",
+          "source_publisher": "Acuity Scheduling",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "payments",
+          "label": "Taking payments",
+          "competitor_value": "Stripe, Square, PayPal, or Venmo payments and deposits (scheduling only; separate website needed)",
+          "founden_value": "Your own Stripe account, paid out to your bank",
+          "source_url": "https://www.acuityscheduling.com/pricing",
+          "source_publisher": "Acuity Scheduling",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "github-copilot-vs-founden",
+      "competitor": "GitHub Copilot",
+      "category": "AI coding assistant",
+      "title": "GitHub Copilot Alternative for Shipping a Full Business: GitHub Copilot vs Founden",
+      "url": "https://founden.ai/compare/github-copilot-vs-founden",
+      "markdown_url": "https://founden.ai/compare/github-copilot-vs-founden.md",
+      "summary_verdict": "Pick GitHub Copilot when you already run your own hosting, auth, billing, and deployment stack and want inline code assistance in your editor. Pick Founden when you want an AI builder that ships and operates the live site, customer app, Stripe billing, custom-domain email, and back office together.",
+      "verified_facts": [
+        {
+          "field": "free_tier",
+          "label": "Free",
+          "competitor_value": "2,000 inline suggestions a month",
+          "founden_value": "Account, homepage draft and domain check",
+          "source_url": "https://github.com/features/copilot/plans",
+          "source_publisher": "GitHub",
+          "verified_on": "2026-12-25"
+        },
+        {
+          "field": "starting_price",
+          "label": "First paid plan",
+          "competitor_value": "$10 per month (Pro)",
+          "founden_value": "$9 the first month, then $29 per month (Pro)",
+          "source_url": "https://github.com/features/copilot/plans",
+          "source_publisher": "GitHub",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "hostinger-vs-founden",
+      "competitor": "Hostinger",
+      "category": "AI website builder",
+      "title": "Hostinger AI Website Builder Alternative: Hostinger vs Founden",
+      "url": "https://founden.ai/compare/hostinger-vs-founden",
+      "markdown_url": "https://founden.ai/compare/hostinger-vs-founden.md",
+      "summary_verdict": "Pick Hostinger when you want low-cost shared hosting or a basic brochure website on a multi-year upfront plan. Pick Founden when you want real interactive software (customer logins, database, Stripe billing, custom-domain email, and a back office) without 48-month lock-in or expiring AI build credits.",
+      "verified_facts": [
+        {
+          "field": "pay_once",
+          "label": "Without a subscription",
+          "competitor_value": "No, building needs a hosting plan",
+          "founden_value": "Yes, $19 once for 1,000 credits",
+          "source_url": "https://www.hostinger.com/support/11136677-hostinger-ai-builder-agentic-mode-ai-credits/",
+          "source_publisher": "Hostinger",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "flutterflow-vs-founden",
+      "competitor": "FlutterFlow",
+      "category": "Visual app builder",
+      "title": "FlutterFlow Alternative for Web SaaS and Business Launch: FlutterFlow vs Founden",
+      "url": "https://founden.ai/compare/flutterflow-vs-founden",
+      "markdown_url": "https://founden.ai/compare/flutterflow-vs-founden.md",
+      "summary_verdict": "Pick FlutterFlow when your core need is compiling a native iOS and Android Flutter binary from a visual drag-and-drop canvas. Pick Founden when you want a fast web product plus its marketing site, Stripe billing, custom-domain email, and back office built and operated from conversation.",
+      "verified_facts": []
+    },
+    {
+      "slug": "builder-io-vs-founden",
+      "competitor": "Builder.io",
+      "category": "Visual CMS and AI builder",
+      "title": "Builder.io Alternative for Solo Founders and Full Products: Builder.io vs Founden",
+      "url": "https://founden.ai/compare/builder-io-vs-founden",
+      "markdown_url": "https://founden.ai/compare/builder-io-vs-founden.md",
+      "summary_verdict": "Pick Builder.io when an engineering team already runs a storefront or web app and wants marketers editing visual CMS sections per seat. Pick Founden when you want the whole business (site, customer app, database, Stripe checkout, company email, and back office) built and hosted in one place.",
+      "verified_facts": [
+        {
+          "field": "starting_price",
+          "label": "First paid plan",
+          "competitor_value": "$24 per user per month (Pro)",
+          "founden_value": "$9 the first month, then $29 per month (Pro)",
+          "source_url": "https://www.builder.io/m/pricing",
+          "source_publisher": "Builder.io",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "kiro-vs-founden",
+      "competitor": "Kiro",
+      "category": "Spec-driven AI IDE",
+      "title": "Amazon Kiro Alternative for Live Businesses: Kiro vs Founden",
+      "url": "https://founden.ai/compare/kiro-vs-founden",
+      "markdown_url": "https://founden.ai/compare/kiro-vs-founden.md",
+      "summary_verdict": "Pick Kiro when you are a developer who wants spec-driven agent editing inside a local IDE and prefers wiring AWS or custom hosting yourself. Pick Founden when you want the entire hosted business (marketing site, customer app, Stripe billing, company email, and back office) live without DevOps setup.",
+      "verified_facts": [
+        {
+          "field": "starting_price",
+          "label": "First paid plan",
+          "competitor_value": "$20 per month (Pro)",
+          "founden_value": "$9 the first month, then $29 per month (Pro)",
+          "source_url": "https://kiro.dev/pricing/",
+          "source_publisher": "Amazon Web Services",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "jules-vs-founden",
+      "competitor": "Google Jules",
+      "category": "Async coding agent",
+      "title": "Google Jules Alternative for Launching a Business: Jules vs Founden",
+      "url": "https://founden.ai/compare/jules-vs-founden",
+      "markdown_url": "https://founden.ai/compare/jules-vs-founden.md",
+      "summary_verdict": "Pick Google Jules when you already have a live GitHub repo and deployment pipeline and want an async agent opening pull requests on bugs or features. Pick Founden when you want to build, host, monetize, and grow a complete live business without assembling DevOps yourself.",
+      "verified_facts": [
+        {
+          "field": "free_tier",
+          "label": "Free",
+          "competitor_value": "15 tasks a day, 3 concurrent tasks",
+          "founden_value": "Account, homepage draft and domain check",
+          "source_url": "https://jules.google/",
+          "source_publisher": "Google",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "softgen-vs-founden",
+      "competitor": "Softgen",
+      "category": "AI full-stack builder",
+      "title": "Softgen Alternative for Running a Live Company: Softgen vs Founden",
+      "url": "https://founden.ai/compare/softgen-vs-founden",
+      "markdown_url": "https://founden.ai/compare/softgen-vs-founden.md",
+      "summary_verdict": "Pick Softgen when you want a prompt-generated web app skeleton to iterate on manually. Pick Founden when you want the complete live business (marketing site, customer app, Stripe billing, custom-domain email, operator back office, and opt-in autonomous improvement loop) in one system.",
+      "verified_facts": [
+        {
+          "field": "starting_price",
+          "label": "First paid plan",
+          "competitor_value": "$25 per month (Starter)",
+          "founden_value": "$9 the first month, then $29 per month (Pro)",
+          "source_url": "https://www.softgen.ai/pricing",
+          "source_publisher": "Softgen Labs",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "subframe-vs-founden",
+      "competitor": "Subframe",
+      "category": "UI design-to-code builder",
+      "title": "Subframe Alternative for Complete Live Products: Subframe vs Founden",
+      "url": "https://founden.ai/compare/subframe-vs-founden",
+      "markdown_url": "https://founden.ai/compare/subframe-vs-founden.md",
+      "summary_verdict": "Pick Subframe when you have an engineering team building backend logic and want a visual drag-and-drop React UI builder billed per editor. Pick Founden when you want the complete live business (UI, backend, database, auth, Stripe checkout, company email, and back office) built and hosted in one place.",
+      "verified_facts": [
+        {
+          "field": "starting_price",
+          "label": "First paid plan",
+          "competitor_value": "$20 per editor per month (Pro)",
+          "founden_value": "$9 the first month, then $29 per month (Pro)",
+          "source_url": "https://www.subframe.com/pricing",
+          "source_publisher": "Subframe",
+          "verified_on": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slug": "tempo-labs-vs-founden",
+      "competitor": "Tempo Labs",
+      "category": "AI React product builder",
+      "title": "Tempo Labs Alternative for Solo Founders and Live Businesses: Tempo Labs vs Founden",
+      "url": "https://founden.ai/compare/tempo-labs-vs-founden",
+      "markdown_url": "https://founden.ai/compare/tempo-labs-vs-founden.md",
+      "summary_verdict": "Pick Tempo Labs when a product team wants a visual React canvas and issue/doc workflow on an existing frontend codebase. Pick Founden when you want to launch and run a complete revenue-ready business (SEO site, customer app, database, Stripe checkout, custom-domain email, and back office) at a lower starting price.",
+      "verified_facts": []
+    }
+  ]
+}
