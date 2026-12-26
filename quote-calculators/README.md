@@ -27,3 +27,5 @@ Creative Commons Attribution 4.0 International (CC BY 4.0). Free to use, adapt, 
 - **Payhip (free $0 store):** https://payhip.com/Founden
 - **ClawHub Agent Skill (`founden-spreadsheet-to-app`):** https://clawhub.ai/founden-bot/founden-spreadsheet-to-app
 - **skills.sh (`spreadsheet-to-app`):** https://www.skills.sh/founden-bot/founden-claude-plugin/spreadsheet-to-app
+- **Permanent Zenodo DOI (CC BY 4.0):** https://zenodo.org/records/25654354 (`10.5281/zenodo.25654354`)
+- **3-Sheet VLOOKUP Architecture Guide (Hashnode):** https://founden.hashnode.dev/how-to-structure-a-service-business-pricing-spreadsheet-so-it-converts-cleanly-into-a-web-calculator-plus-5-free-cc-by-4-0-excel-templates
