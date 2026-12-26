@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Service Business Quote Calculators (Excel &amp; Google Sheets, CC BY 4.0) | Founden</title>
+<meta name="description" content="Five free, open-formula Excel and Google Sheets quote calculators for house cleaning, lawn care, pressure washing, mobile car detailing, and interior painting. Test live in your browser or download the .xlsx files.">
+<link rel="canonical" href="https://founden-bot.github.io/ai-app-builder-benchmarks-2027/quote-calculators/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Free Service Business Quote Calculators (Excel and Google Sheets)",
+  "description": "Five open-formula CC BY 4.0 Excel and Google Sheets quote calculators for house cleaning, lawn care, pressure washing, mobile car detailing, and interior painting, with live browser previews.",
+  "url": "https://founden-bot.github.io/ai-app-builder-benchmarks-2027/quote-calculators/",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "creator": {
+    "@type": "Organization",
+    "name": "Founden",
+    "url": "https://founden.ai"
+  },
+  "distribution": [
+    {"@type": "DataDownload", "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "name": "House cleaning quote calculator (.xlsx)", "contentUrl": "https://founden-bot.github.io/ai-app-builder-benchmarks-2027/quote-calculators/files/house-cleaning-quote-calculator.xlsx"},
+    {"@type": "DataDownload", "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "name": "Lawn care quote calculator (.xlsx)", "contentUrl": "https://founden-bot.github.io/ai-app-builder-benchmarks-2027/quote-calculators/files/lawn-care-quote-calculator.xlsx"},
+    {"@type": "DataDownload", "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "name": "Pressure washing quote calculator (.xlsx)", "contentUrl": "https://founden-bot.github.io/ai-app-builder-benchmarks-2027/quote-calculators/files/pressure-washing-quote-calculator.xlsx"},
+    {"@type": "DataDownload", "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "name": "Mobile car detailing price calculator (.xlsx)", "contentUrl": "https://founden-bot.github.io/ai-app-builder-benchmarks-2027/quote-calculators/files/mobile-car-detailing-price-calculator.xlsx"},
+    {"@type": "DataDownload", "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "name": "Interior painting estimate calculator (.xlsx)", "contentUrl": "https://founden-bot.github.io/ai-app-builder-benchmarks-2027/quote-calculators/files/interior-painting-estimate-calculator.xlsx"}
+  ]
+}
+</script>
+<style>
+:root {
+  --navy: #001052;
+  --blue: #004BE6;
+  --mid: #1f3f9e;
+  --pale: #ECF3FB;
+  --ink: #1b2340;
+  --muted: #5a6385;
+  --line: #d6e2f5;
+  --bg: #ffffff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px 18px 64px;
+}
+.kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin: 0 0 8px;
+}
+h1 {
+  font-size: clamp(26px, 4vw, 34px);
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0 0 12px;
+  line-height: 1.2;
+}
+h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 28px 0 10px;
+}
+p.lead {
+  font-size: 16px;
+  color: var(--muted);
+  margin: 0 0 22px;
+  max-width: 720px;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+}
+.tab {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.tab:hover { border-color: var(--blue); }
+.tab.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+.card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #ffffff;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+.card-pale {
+  background: var(--pale);
+  border-color: var(--line);
+}
+.calc-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.calc-title {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--navy);
+}
+.calc-sub {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 640px;
+}
+.field-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 18px 0 22px;
+}
+.field-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.field-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 190px;
+  flex: 1;
+}
+.field-label strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.field-label span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.field-input {
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--navy);
+  background: var(--pale);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  min-width: 170px;
+  max-width: 100%;
+}
+.field-input:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+.results {
+  background: var(--pale);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 16px 0 20px;
+}
+.res-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 6px 0;
+  font-size: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.res-row:last-child {
+  border-bottom: none;
+  padding-top: 12px;
+  margin-top: 4px;
+  border-top: 2px solid var(--navy);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.btn-primary {
+  background: var(--blue);
+  color: #ffffff;
+}
+.btn-primary:hover { background: var(--mid); }
+.btn-navy {
+  background: var(--navy);
+  color: #ffffff;
+}
+.btn-navy:hover { background: var(--mid); }
+.btn-outline {
+  background: #ffffff;
+  color: var(--navy);
+  border-color: var(--line);
+}
+.btn-outline:hover { border-color: var(--blue); }
+.note-box {
+  font-size: 14px;
+  color: var(--ink);
+  margin: 14px 0 0;
+}
+.note-box p { margin: 0 0 10px; }
+.note-box p:last-child { margin-bottom: 0; }
+.catalog-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin-top: 10px;
+}
+.catalog-table th {
+  text-align: left;
+  background: var(--pale);
+  color: var(--navy);
+  font-weight: 600;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.catalog-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.catalog-table a { color: var(--blue); font-weight: 600; text-decoration: none; }
+.catalog-table a:hover { text-decoration: underline; }
+.table-wrap { overflow-x: auto; }
+footer {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+footer a { color: var(--blue); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">Open Templates (CC BY 4.0) by Founden</p>
+  <h1>Free Service Business Quote Calculators (Excel &amp; Google Sheets)</h1>
+  <p class="lead">Five open-formula quote spreadsheets for local service businesses: house cleaning, lawn care, pressure washing, mobile car detailing, and interior painting. Test each calculator below, download the .xlsx file free with no sign-up, and edit your own prices on the "My rates" tab.</p>
+
+  <div class="tabs" id="tabs" role="tablist" aria-label="Service business trades"></div>
+
+  <div class="card" id="calc-card"></div>
+
+  <div class="card card-pale">
+    <h2 style="margin-top:0;">Turn your pricing spreadsheet into a live customer website</h2>
+    <p style="margin:0 0 12px;">Every .xlsx file below puts all prices on one sheet ("My rates") and computes the quote with plain VLOOKUP formulas (no macros). If you want customers to enter their own job details on your website while your rates stay private, upload any of these files at Founden to see it working as a web calculator first with no account required.</p>
+    <p style="margin:0 0 14px; font-size:14px; color:var(--muted);">Putting a live site on your own domain with online client booking, intake forms, and Stripe payments is a paid plan (Pro starts at $29/month; see current plans on founden.ai/plans).</p>
+    <div class="actions">
+      <a class="btn btn-primary" id="cta-sheet" href="https://founden.ai/spreadsheet-to-app?utm_source=github-pages&amp;utm_medium=template&amp;utm_campaign=quote-calculators&amp;utm_content=house-cleaning">Preview this sheet as a web calculator</a>
+      <a class="btn btn-outline" id="cta-booking" href="https://founden.ai/client-booking?utm_source=github-pages&amp;utm_medium=template&amp;utm_campaign=quote-calculators&amp;utm_content=house-cleaning">Add client booking &amp; Stripe deposits</a>
+    </div>
+  </div>
+
+  <h2>All five downloadable .xlsx spreadsheets</h2>
+  <p style="margin:0 0 10px; font-size:14px; color:var(--muted);">Works in Microsoft Excel, LibreOffice Calc, Apple Numbers, and Google Sheets (in Google Sheets: File &rarr; Import &rarr; Upload). Example rates are placeholders so you can see the math; replace the blue cells on "My rates" with your own numbers.</p>
+  <div class="table-wrap">
+    <table class="catalog-table">
+      <thead>
+        <tr>
+          <th>Trade calculator</th>
+          <th>Example default</th>
+          <th>Download (.xlsx)</th>
+          <th>Turn into web app</th>
+        </tr>
+      </thead>
+      <tbody id="catalog-body"></tbody>
+    </table>
+  </div>
+
+  <footer>
+    <p>Published under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 (CC BY 4.0)</a> by <a href="https://founden.ai?utm_source=github-pages&amp;utm_medium=template&amp;utm_campaign=quote-calculators">Founden</a>. Source files and checksums live in <a href="https://github.com/founden-bot/ai-app-builder-benchmarks-2027/tree/main/quote-calculators">GitHub (founden-bot/ai-app-builder-benchmarks-2027)</a>. Also see the <a href="../">41-Builder 2027 Comparison Benchmark</a>.</p>
+  </footer>
+</div>
+
+<script>
+const r2 = (x) => Math.floor(x * 100 + 0.5 + 1e-9) / 100;
+const usd = (x) => (x < 0 ? "-$" : "$") + Math.abs(x).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const num = (x) => Math.round(x).toLocaleString("en-US");
+
+const TRADES = [
+  {
+    key: "house-cleaning",
+    label: "House cleaning",
+    title: "House cleaning quote calculator",
+    file: "files/house-cleaning-quote-calculator.xlsx",
+    example: "$178.20 / visit",
+    who: "For people who clean homes and want to price every visit with the same method from home size, bathrooms, clean type, frequency, and extras.",
+    notCovered: "Does not know your local market, wages, or travel time. Replace the example numbers on the My rates sheet with your own first.",
+    fields: [
+      { id: "sqft", label: "Home size in square feet", note: "Living space, without garage", type: "number", value: 1800, min: 0, step: 50 },
+      { id: "baths", label: "Bathrooms", note: "Count a half bath as one", type: "number", value: 2, min: 0, step: 1 },
+      { id: "cleanType", label: "Type of clean", note: "Pick one", type: "select", value: "Regular clean", options: ["Regular clean", "Deep clean", "Move out clean"] },
+      { id: "freq", label: "How often", note: "Pick one", type: "select", value: "Every two weeks", options: ["One time", "Every month", "Every two weeks", "Every week"] },
+      { id: "oven", label: "Inside of the oven", note: "Yes or No", type: "select", value: "No", options: ["No", "Yes"] },
+      { id: "fridge", label: "Inside of the fridge", note: "Yes or No", type: "select", value: "No", options: ["No", "Yes"] }
+    ],
+    calc(v) {
+      const rateMap = { "Regular clean": 0.09, "Deep clean": 0.16, "Move out clean": 0.19 };
+      const discMap = { "One time": 0, "Every month": 0.05, "Every two weeks": 0.10, "Every week": 0.15 };
+      const rooms = Math.max(0, Number(v.sqft) || 0) * rateMap[v.cleanType];
+      const baths = Math.max(0, Number(v.baths) || 0) * 18;
+      const extras = (v.oven === "Yes" ? 35 : 0) + (v.fridge === "Yes" ? 30 : 0);
+      const disc = -r2((rooms + baths) * discMap[v.freq]);
+      const total = r2(Math.max(rooms + baths + extras + disc, 110));
+      return [
+        ["Rooms and floors", usd(rooms)],
+        ["Bathrooms", usd(baths)],
+        ["Extras", usd(extras)],
+        ["Discount for regular visits", usd(disc)],
+        ["Price per visit", usd(total)]
+      ];
+    }
+  },
+  {
+    key: "lawn-care",
+    label: "Lawn care",
+    title: "Lawn care quote calculator",
+    file: "files/lawn-care-quote-calculator.xlsx",
+    example: "$47.60 / visit",
+    who: "For lawn care operators pricing mowing visits from square feet, schedule, grass height, slope, feet of edging, and clipping haul-away.",
+    notCovered: "Does not price planting, fertilizer, leaf removal, or snow. Add those as separate lines on your quote.",
+    fields: [
+      { id: "sqft", label: "Lawn size in square feet", note: "Grass only, without house and driveway", type: "number", value: 7500, min: 0, step: 250 },
+      { id: "freq", label: "How often", note: "Pick one", type: "select", value: "Every week", options: ["One time", "Every two weeks", "Every week"] },
+      { id: "height", label: "Height of the grass", note: "Pick one", type: "select", value: "Kept short", options: ["Kept short", "Over 6 inches", "Over 12 inches"] },
+      { id: "slope", label: "Slope", note: "Pick one", type: "select", value: "Flat", options: ["Flat", "Some slope", "Steep"] },
+      { id: "edging", label: "Feet of edging", note: "Along paths, beds and the driveway", type: "number", value: 220, min: 0, step: 10 },
+      { id: "clippings", label: "Take the clippings away", note: "Yes or No", type: "select", value: "No", options: ["No", "Yes"] }
+    ],
+    calc(v) {
+      const discMap = { "One time": 0, "Every two weeks": 0.05, "Every week": 0.15 };
+      const heightMap = { "Kept short": 0, "Over 6 inches": 0.35, "Over 12 inches": 0.80 };
+      const slopeMap = { "Flat": 0, "Some slope": 0.15, "Steep": 0.35 };
+      const mowing = (Math.max(0, Number(v.sqft) || 0) / 1000) * 6.0 * (1 + heightMap[v.height] + slopeMap[v.slope]);
+      const edging = Math.max(0, Number(v.edging) || 0) * 0.05;
+      const clippings = v.clippings === "Yes" ? 15 : 0;
+      const disc = -r2((mowing + edging) * discMap[v.freq]);
+      const total = r2(Math.max(mowing + edging + clippings + disc, 45));
+      return [
+        ["Mowing", usd(mowing)],
+        ["Edging", usd(edging)],
+        ["Clippings", usd(clippings)],
+        ["Discount for regular visits", usd(disc)],
+        ["Price per visit", usd(total)]
+      ];
+    }
+  },
+  {
+    key: "pressure-washing",
+    label: "Pressure washing",
+    title: "Pressure washing quote calculator",
+    file: "files/pressure-washing-quote-calculator.xlsx",
+    example: "$287.50 / job",
+    who: "For pressure washing businesses quoting driveways, house walls, decks, and patios by the square foot with dirt condition and travel miles.",
+    notCovered: "Does not price roof work, sealing, or graffiti, and does not specify PSI per surface.",
+    fields: [
+      { id: "driveway", label: "Driveway and paths in square feet", note: "Length times width, 0 for none", type: "number", value: 900, min: 0, step: 50 },
+      { id: "walls", label: "House walls in square feet", note: "Around the house times wall height, 0 for none", type: "number", value: 0, min: 0, step: 50 },
+      { id: "deck", label: "Deck or patio in square feet", note: "0 for none", type: "number", value: 200, min: 0, step: 25 },
+      { id: "dirt", label: "How dirty", note: "Pick one", type: "select", value: "Some moss or stains", options: ["Light dust", "Some moss or stains", "Oil or heavy moss"] },
+      { id: "miles", label: "Miles from your base", note: "One way (10 miles included in example)", type: "number", value: 8, min: 0, step: 1 }
+    ],
+    calc(v) {
+      const dirtMap = { "Light dust": 0, "Some moss or stains": 0.15, "Oil or heavy moss": 0.40 };
+      const d = Math.max(0, Number(v.driveway) || 0) * 0.20;
+      const w = Math.max(0, Number(v.walls) || 0) * 0.25;
+      const p = Math.max(0, Number(v.deck) || 0) * 0.35;
+      const extra = r2((d + w + p) * dirtMap[v.dirt]);
+      const travel = Math.max((Number(v.miles) || 0) - 10, 0) * 2.5;
+      const total = r2(Math.max(d + w + p + extra + travel, 150));
+      return [
+        ["Driveway and paths", usd(d)],
+        ["House walls", usd(w)],
+        ["Deck or patio", usd(p)],
+        ["Extra for the dirt", usd(extra)],
+        ["Travel", usd(travel)],
+        ["Price for the job", usd(total)]
+      ];
+    }
+  },
+  {
+    key: "mobile-detailing",
+    label: "Mobile car detailing",
+    title: "Mobile car detailing price calculator",
+    file: "files/mobile-car-detailing-price-calculator.xlsx",
+    example: "$173.25 / visit",
+    who: "For mobile auto detailers pricing by package, vehicle size multiplier, condition, pet hair, engine bay, and multi-car discounts.",
+    notCovered: "Does not price ceramic coating or paint correction, where hours vary widely vehicle to vehicle.",
+    fields: [
+      { id: "vehicle", label: "Vehicle", note: "Pick one", type: "select", value: "Sedan", options: ["Coupe", "Sedan", "SUV or truck", "Van or three rows"] },
+      { id: "pkg", label: "Package", note: "Pick one", type: "select", value: "Inside and outside", options: ["Outside only", "Inside only", "Inside and outside", "Full detail with wax"] },
+      { id: "cond", label: "Condition", note: "Pick one", type: "select", value: "Normal use", options: ["Well kept", "Normal use", "Very dirty"] },
+      { id: "pet", label: "Pet hair", note: "Yes or No", type: "select", value: "No", options: ["No", "Yes"] },
+      { id: "engine", label: "Engine bay", note: "Yes or No", type: "select", value: "No", options: ["No", "Yes"] },
+      { id: "count", label: "Vehicles at the same address", note: "10% discount starts at two", type: "number", value: 1, min: 1, step: 1 }
+    ],
+    calc(v) {
+      const pkgMap = { "Outside only": 70, "Inside only": 110, "Inside and outside": 165, "Full detail with wax": 260 };
+      const vehMap = { "Coupe": 0.95, "Sedan": 1.0, "SUV or truck": 1.2, "Van or three rows": 1.35 };
+      const condMap = { "Well kept": 0, "Normal use": 0.05, "Very dirty": 0.30 };
+      const base = r2(pkgMap[v.pkg] * vehMap[v.vehicle] * (1 + condMap[v.cond]));
+      const extras = (v.pet === "Yes" ? 40 : 0) + (v.engine === "Yes" ? 35 : 0);
+      const count = Math.max(1, Number(v.count) || 1);
+      const disc = count >= 2 ? -r2((base + extras) * count * 0.10) : 0;
+      const total = r2((base + extras) * count + disc);
+      return [
+        ["Package for this vehicle", usd(base)],
+        ["Extras", usd(extras)],
+        ["Discount for more vehicles", usd(disc)],
+        ["Price for the visit", usd(total)]
+      ];
+    }
+  },
+  {
+    key: "interior-painting",
+    label: "Interior painting",
+    title: "Interior painting estimate calculator",
+    file: "files/interior-painting-estimate-calculator.xlsx",
+    example: "$1,038.60 / room",
+    who: "For interior painters measuring a room on site and estimating wall area, labor, ceiling, trim, and whole gallons of paint together.",
+    notCovered: "Does not price exterior painting, wallpaper removal, or lead paint, and calculates one room at a time.",
+    fields: [
+      { id: "len", label: "Room length in feet", note: "Longest wall", type: "number", value: 14, min: 0, step: 1 },
+      { id: "wid", label: "Room width in feet", note: "Shortest wall", type: "number", value: 12, min: 0, step: 1 },
+      { id: "hgt", label: "Ceiling height in feet", note: "Floor to ceiling", type: "number", value: 8, min: 0, step: 0.5 },
+      { id: "openings", label: "Doors and windows", note: "Each takes 18 sq ft off the walls", type: "number", value: 3, min: 0, step: 1 },
+      { id: "coats", label: "Coats", note: "Two is usual over a new color", type: "number", value: 2, min: 1, step: 1 },
+      { id: "wallsNow", label: "Walls now", note: "Pick one", type: "select", value: "Small holes to fill", options: ["Smooth", "Small holes to fill", "Cracks or peeling paint"] },
+      { id: "ceiling", label: "Paint the ceiling", note: "Yes or No", type: "select", value: "Yes", options: ["No", "Yes"] },
+      { id: "trim", label: "Feet of trim", note: "Baseboards and door frames, 0 for none", type: "number", value: 50, min: 0, step: 5 }
+    ],
+    calc(v) {
+      const wallMap = { "Smooth": 0, "Small holes to fill": 0.10, "Cracks or peeling paint": 0.35 };
+      const len = Math.max(0, Number(v.len) || 0);
+      const wid = Math.max(0, Number(v.wid) || 0);
+      const hgt = Math.max(0, Number(v.hgt) || 0);
+      const openings = Math.max(0, Number(v.openings) || 0);
+      const coats = Math.max(0, Number(v.coats) || 0);
+      const trimFt = Math.max(0, Number(v.trim) || 0);
+      const area = Math.max(2 * (len + wid) * hgt - openings * 18, 0);
+      const walls = r2(area * coats * 0.75 * (1 + wallMap[v.wallsNow]));
+      const ceil = r2(len * wid * (v.ceiling === "Yes" ? 1.10 : 0));
+      const trim = r2(trimFt * 2.25);
+      const paint = Math.ceil(Number(((area * coats) / 350).toFixed(9))) * 48;
+      const total = r2(Math.max(walls + ceil + trim + paint, 250));
+      return [
+        ["Wall area in square feet", num(area) + " sq ft"],
+        ["Walls", usd(walls)],
+        ["Ceiling", usd(ceil)],
+        ["Trim", usd(trim)],
+        ["Paint", usd(paint)],
+        ["Price for the room", usd(total)]
+      ];
+    }
+  }
+];
+
+const state = {};
+TRADES.forEach(t => {
+  state[t.key] = {};
+  t.fields.forEach(f => { state[t.key][f.id] = f.value; });
+});
+
+let activeKey = (location.hash || "").replace(/^#/, "");
+if (!TRADES.some(t => t.key === activeKey)) activeKey = TRADES[0].key;
+
+function sheetUrl(key) {
+  return "https://founden.ai/spreadsheet-to-app?utm_source=github-pages&utm_medium=template&utm_campaign=quote-calculators&utm_content=" + encodeURIComponent(key);
+}
+function bookingUrl(key) {
+  return "https://founden.ai/client-booking?utm_source=github-pages&utm_medium=template&utm_campaign=quote-calculators&utm_content=" + encodeURIComponent(key);
+}
+
+function renderCatalog() {
+  const tbody = document.getElementById("catalog-body");
+  tbody.innerHTML = TRADES.map(t => `
+    <tr>
+      <td><strong>${t.title}</strong></td>
+      <td>${t.example}</td>
+      <td><a href="${t.file}" download>Download .xlsx</a></td>
+      <td><a href="${sheetUrl(t.key)}">Open in Founden</a></td>
+    </tr>
+  `).join("");
+}
+
+function renderTabs() {
+  const el = document.getElementById("tabs");
+  el.innerHTML = TRADES.map(t => `
+    <button type="button" role="tab" aria-selected="${t.key === activeKey}" class="tab ${t.key === activeKey ? "active" : ""}" data-key="${t.key}">${t.label}</button>
+  `).join("");
+  el.querySelectorAll(".tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeKey = btn.dataset.key;
+      history.replaceState(null, "", "#" + activeKey);
+      renderTabs();
+      renderActive();
+    });
+  });
+}
+
+function renderResults(trade) {
+  const rows = trade.calc(state[trade.key]);
+  const resEl = document.getElementById("calc-results");
+  resEl.innerHTML = rows.map(([k, v]) => `
+    <div class="res-row"><span>${k}</span><span>${v}</span></div>
+  `).join("");
+}
+
+function renderActive() {
+  const t = TRADES.find(x => x.key === activeKey);
+  document.getElementById("cta-sheet").href = sheetUrl(t.key);
+  document.getElementById("cta-booking").href = bookingUrl(t.key);
+
+  const card = document.getElementById("calc-card");
+  card.innerHTML = `
+    <div class="calc-header">
+      <div>
+        <h2 class="calc-title">${t.title}</h2>
+        <p class="calc-sub">${t.who}</p>
+      </div>
+      <a class="btn btn-navy" href="${t.file}" download>Download .xlsx (Free)</a>
+    </div>
+    <div class="field-list" id="field-list"></div>
+    <div class="results" id="calc-results"></div>
+    <div class="actions">
+      <a class="btn btn-navy" href="${t.file}" download>Download Excel / Sheets (.xlsx)</a>
+      <a class="btn btn-primary" href="${sheetUrl(t.key)}">Turn this sheet into a web calculator</a>
+      <button type="button" class="btn btn-outline" id="reset-btn">Reset example</button>
+    </div>
+    <div class="note-box">
+      <p><strong>Scope note:</strong> ${t.notCovered}</p>
+    </div>
+  `;
+
+  const list = document.getElementById("field-list");
+  t.fields.forEach(f => {
+    const row = document.createElement("div");
+    row.className = "field-row";
+    const lbl = document.createElement("label");
+    lbl.className = "field-label";
+    lbl.htmlFor = "f-" + f.id;
+    lbl.innerHTML = `<strong>${f.label}</strong><span>${f.note}</span>`;
+    let ctrl;
+    if (f.type === "select") {
+      ctrl = document.createElement("select");
+      ctrl.className = "field-input";
+      ctrl.id = "f-" + f.id;
+      f.options.forEach(opt => {
+        const o = document.createElement("option");
+        o.value = opt;
+        o.textContent = opt;
+        if (state[t.key][f.id] === opt) o.selected = true;
+        ctrl.appendChild(o);
+      });
+      ctrl.addEventListener("change", () => {
+        state[t.key][f.id] = ctrl.value;
+        renderResults(t);
+      });
+    } else {
+      ctrl = document.createElement("input");
+      ctrl.type = "number";
+      ctrl.className = "field-input";
+      ctrl.id = "f-" + f.id;
+      ctrl.value = state[t.key][f.id];
+      if (f.min !== undefined) ctrl.min = f.min;
+      if (f.step !== undefined) ctrl.step = f.step;
+      ctrl.addEventListener("input", () => {
+        state[t.key][f.id] = ctrl.value;
+        renderResults(t);
+      });
+    }
+    row.appendChild(lbl);
+    row.appendChild(ctrl);
+    list.appendChild(row);
+  });
+
+  document.getElementById("reset-btn").addEventListener("click", () => {
+    t.fields.forEach(f => { state[t.key][f.id] = f.value; });
+    renderActive();
+  });
+
+  renderResults(t);
+}
+
+renderCatalog();
+renderTabs();
+renderActive();
+</script>
+</body>
+</html>

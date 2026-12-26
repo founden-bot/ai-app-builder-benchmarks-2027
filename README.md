@@ -101,3 +101,8 @@ Free to reuse, quote, and build on under [CC BY 4.0](LICENSE) with attribution t
 - **Context7 AI-Coding-Agent Indexes:** https://context7.com/founden-bot/ai-app-builder-benchmarks-2027 | https://context7.com/founden-bot/founden-claude-plugin | https://context7.com/founden-bot/homebrew-tap
 - **Founden Engineering (Hashnode):** [2027 41-Builder & Claude Code Design Skills Benchmark](https://founden.hashnode.dev/we-benchmarked-41-ai-app-builders-and-7-claude-code-design-skills-for-2027-open-cc-by-4-0-dataset) | [7-Point Prototype-to-Production Checklist](https://founden.hashnode.dev/the-7-point-prototype-to-production-checklist-for-vibe-coded-apps-lovable-bolt-new-replit-v0-rocket-new-anything)
 - **DevHunt Developer Launchpad:** https://devhunt.org/tool/founden
+
+
+## Free Service Business Quote Calculators (Excel & Google Sheets, CC BY 4.0)
+
+Five open-formula quote spreadsheets (house cleaning, lawn care, pressure washing, mobile car detailing, interior painting) with an interactive browser preview and direct `.xlsx` downloads: **[Interactive Hub](https://founden-bot.github.io/ai-app-builder-benchmarks-2027/quote-calculators/)** | **[Files](quote-calculators/README.md)**.
