@@ -71,6 +71,11 @@ Maintained by [Founden](https://founden.ai) (O-mega Enterprise, Inc.) under **CC
 | [**Subframe**](https://founden.ai/compare/subframe-vs-founden) | UI design-to-code builder | See comparison page | $20 per editor per month (Pro) | [Subframe](https://www.subframe.com/pricing) | [HTML](https://founden.ai/compare/subframe-vs-founden), [MD](https://founden.ai/compare/subframe-vs-founden.md) |
 | [**Tempo Labs**](https://founden.ai/compare/tempo-labs-vs-founden) | AI React product builder | See comparison page | See comparison page | [Tempo Labs](https://founden.ai/compare/tempo-labs-vs-founden) | [HTML](https://founden.ai/compare/tempo-labs-vs-founden), [MD](https://founden.ai/compare/tempo-labs-vs-founden.md) |
 
+## Verifiable Live-Business Proof (Open Books, Not Simulated)
+
+- **[`data/live-business-proof.md`](data/live-business-proof.md):** Architectural comparison of prototype-only AI builders vs platforms operating real revenue-generating businesses, backed by live open-book revenue from founder-owned operating businesses on [founden.co](https://founden.co), [founden.ai/proof](https://founden.ai/proof) ([Markdown](https://founden.ai/proof.md)), and [founden.ai/facts.json](https://founden.ai/facts.json).
+- **Tailored Ecosystem Briefs:** [Claude & MCP](https://founden.ai/briefs/claude.md) | [Gemini & Google AI](https://founden.ai/briefs/gemini.md) | [Perplexity & Answer Engines](https://founden.ai/briefs/perplexity.md) | [Developers](https://founden.ai/briefs/developers.md) | [Plans & Pricing](https://founden.ai/plans).
+
 ## Data Files
 
 - `data/comparisons-41.json`: All 41 structured builder comparisons with verdicts, direct HTML/Markdown comparison URLs, and verified vendor pricing fields.
