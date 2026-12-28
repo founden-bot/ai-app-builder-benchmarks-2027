@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Compare record IDs before an app migration | Founden</title>
+  <meta name="description" content="Check for missing, extra and duplicate IDs in two test exports in your browser. Includes export notes for Firebase Studio, Lovable, Bolt.new, v0, Replit, Google AI Studio and Base44.">
+  <link rel="canonical" href="https://founden-bot.github.io/ai-app-builder-benchmarks-2027/record-check/">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="check.css">
+  <script type="module" src="check.mjs"></script>
+</head>
+<body>
+<header>
+  <a href="../" aria-label="Founden builder comparisons"><img src="founden.png" alt="Founden" width="138" height="28"></a>
+  <a href="../">Compare builders</a>
+</header>
+<main>
+  <p class="kicker">App migration check</p>
+  <h1>Did every record make it across?</h1>
+  <p class="intro">Two exports can have the same number of rows and still contain different orders. Check one collection of test records before you switch apps.</p>
+  <section class="panel" aria-labelledby="check">
+    <h2 id="check">Compare two lists of IDs</h2>
+    <p id="format">Use the same snapshot on both sides. Paste one unique ID per line, without a column heading. Use test IDs only. Leave out names, emails, passwords and keys.</p>
+    <div class="actions">
+      <button id="sample" type="button">Try six sample orders</button>
+      <button id="reset" type="button" class="secondary">Clear both lists</button>
+    </div>
+    <div class="inputs">
+      <label>Original IDs
+        <textarea id="before" rows="6" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" aria-describedby="format" placeholder="order-01&#10;order-02"></textarea>
+      </label>
+      <label>IDs after import
+        <textarea id="after" rows="6" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" aria-describedby="format" placeholder="order-01&#10;order-03"></textarea>
+      </label>
+    </div>
+    <p class="hint">The comparison runs on this page. It skips blank lines, trims outer spaces and preserves case and leading zeros. Your lists stay in this tab.</p>
+    <div id="result" aria-live="polite" aria-atomic="true">Enter both lists or try the sample to see the differences.</div>
+    <div id="details"></div>
+    <button id="download" type="button" class="secondary" hidden>Save counts and test steps (.txt)</button>
+    <p class="hint">Matching IDs alone cannot tell you whether fields, attachments or access permissions survived. Open a sample record as its owner, then check that a different account cannot read it.</p>
+  </section>
+  <section aria-labelledby="source">
+    <h2 id="source">What can you take out of your builder?</h2>
+    <p>A copy of your code can still point at the original database. Check which services the preview uses before importing even a test file.</p>
+    <label for="builder">Your builder</label>
+    <select id="builder">
+      <option value="other">Choose a builder</option>
+      <option value="firebase-studio">Firebase Studio</option>
+      <option value="google-ai-studio">Google AI Studio</option>
+      <option value="lovable">Lovable</option>
+      <option value="bolt">Bolt.new</option>
+      <option value="replit">Replit</option>
+      <option value="base44">Base44</option>
+      <option value="v0">v0</option>
+    </select>
+    <div id="notes">
+      <p data-builder="other">Save the source, note which service holds the records and make a separate test environment. Use the same stable IDs for the original list and its copy.</p>
+      <p data-builder="firebase-studio"><strong>Firebase Studio closes March 22, 2027.</strong> In the workspace, choose <strong>Move now</strong>, then <strong>Zip and Download</strong>. Save your work before the deadline. Firestore, Authentication and App Hosting keep running separately. Check the project ID before connecting a local copy. Use an emulator or test project for this comparison.</p>
+      <p data-builder="google-ai-studio"><strong>Google AI Studio</strong> lets you export a web app as a ZIP or to GitHub. Put the Gemini key in the new server environment and use a separate test database. If the demo only keeps records in browser memory, check what survives a reload before trying to export them.</p>
+      <p data-builder="lovable"><strong>Lovable</strong> can sync the app code to GitHub. Check which backend holds your records and files. If the app connects to Supabase, verify the project URL in your test copy before creating a sample order.</p>
+      <p data-builder="bolt"><strong>Bolt.new</strong> offers Download in the project title menu on desktop. Unpack the source locally. Check the database connection separately and try creating the same order twice in a test copy.</p>
+      <p data-builder="replit">In <strong>Replit</strong>, check the branch and commit in the Git tool. Check the published app’s environment settings separately. Make sure a development database and the published database are not being compared as if they were the same snapshot.</p>
+      <p data-builder="base44"><strong>Base44</strong> offers GitHub or ZIP export on the Builder plan and above. Check how your app accesses individual data collections. If you have only a preview, describe the screens and test with invented records until you can export the data.</p>
+      <p data-builder="v0">In <strong>v0</strong>, check which GitHub branch contains your working preview. Confirm the deployment uses that commit. Check the database selected by the preview before comparing test records.</p>
+    </div>
+    <p>Keep source archives private. Check for credentials before sharing any files.</p>
+  </section>
+  <section class="panel" aria-labelledby="next">
+    <h2 id="next">Rehearse the import in Founden</h2>
+    <p>Start with a separate preview and made-up orders. Ask it to run the import twice and show that each order appears once. The link carries your builder choice and a suggested test. Your lists and results stay here.</p>
+    <div class="actions">
+      <a class="button" id="brief" href="https://founden.ai/finish-your-app?test=records&amp;utm_source=github-record-check#release-brief">Open an editable test brief</a>
+      <a id="desktop" href="https://founden.ai/desktop?utm_source=github-record-check">Founden for Mac</a>
+    </div>
+    <p class="hint">The ID check here is free. Founden uses credits to build your app. On an Apple silicon Mac, you can use your own coding subscription with Founden.</p>
+  </section>
+  <noscript>Enable JavaScript to compare lists in this tab and select a builder.</noscript>
+</main>
+<footer><span>Founden · O-mega Enterprise, Inc.</span><a href="../">Back to the comparison</a></footer>
+</body>
+</html>
