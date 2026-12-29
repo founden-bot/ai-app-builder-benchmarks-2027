@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many bookings do I need? Free Q1 2027 planner | Founden</title>
+<meta name="description" content="Set a monthly sales goal, pick your working days, and see how many appointments fit in January, February and March. Download your available slots and try a working booking page.">
+<link rel="canonical" href="https://founden-bot.github.io/ai-app-builder-benchmarks-2027/q1-bookings/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://founden-bot.github.io/ai-app-builder-benchmarks-2027/q1-bookings/">
+<meta property="og:title" content="How many bookings do I need?">
+<meta property="og:description" content="Test your hours and rates against a monthly sales goal. Download the slots for January, February and March 2027.">
+<meta property="og:image" content="https://founden-bot.github.io/ai-app-builder-benchmarks-2027/q1-bookings/booking-plan.jpg">
+<meta property="og:image:alt" content="A sample plan for 20 bookings at $75 each. Opening until noon instead of 11:30 adds eight January slots.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="planner.css">
+<script defer src="planner.js"></script>
+</head>
+<body>
+<main>
+<header><img src="founden.png" alt="Founden" width="138" height="28"><span>January to March 2027</span></header>
+<h1>How many bookings do I need?</h1>
+<p class="intro">Pick a service, your hours and a monthly sales goal. See which months fit and try your schedule on a booking page.</p>
+<noscript>Turn on JavaScript to calculate available times in this browser.</noscript>
+<section aria-label="Monthly goal" class="summary" aria-live="polite">
+<h2 id="answer">Your monthly plan</h2>
+<p id="explain">The calculator uses your local business hours.</p>
+</section>
+<form id="inputs">
+<div class="field"><label for="service">Service</label><select id="service"></select></div>
+<div class="pair">
+<div class="field"><label for="fee">Price per booking ($)</label><input id="fee" value="75" type="number" step=".01" min=".01" inputmode="decimal" required></div>
+<div class="field"><label for="target">Monthly sales goal ($)</label><input id="target" value="1500" type="number" step=".01" min=".01" inputmode="decimal" required></div>
+<div class="field"><label for="minutes">Length per booking</label><select id="minutes"></select></div>
+<div class="field"><label for="opensOn">Opening date</label><input id="opensOn" type="date" min="2027-01-01" max="2027-03-31" value="2027-01-04" required></div>
+</div>
+<fieldset><legend>Working days</legend><div class="days" id="days"></div></fieldset>
+<div class="pair">
+<div class="field"><label for="start">Open at</label><select id="start"></select></div>
+<div class="field"><label for="end">Close at</label><select id="end"></select></div>
+</div>
+<div class="links"><button type="reset">Reset example</button><a id="jump" href="#preview">See my booking page</a></div>
+</form>
+<section id="results" aria-labelledby="outcome">
+<h2 id="outcome">Your quarter</h2>
+<div id="months"></div>
+<p id="advice"></p>
+<button type="button" class="adjust" id="extend" hidden></button>
+<button type="button" class="adjust" id="adjust" hidden></button>
+<a class="primary" id="preview">Try my booking page</a>
+<p class="details">Try your service, price and hours on Founden for free. You can make a sample booking before signing up. Publishing requires a purchase.</p>
+<div class="links"><button id="export" type="button">Download available times (.csv)</button><button id="print" type="button">Print plan</button></div>
+<details><summary>How the numbers work</summary>
+<p>Bookings needed = monthly sales goal divided by price, rounded up to a whole booking. Each month has the same goal, even if you open partway through it.</p>
+<p>The schedule uses the earliest start time, then the next available start after each appointment ends. Clients can choose a start on the hour or half hour. Include cleanup in the length. The download lists the maximum set of appointments that fit without overlaps. Your booking page can offer clients more starting times while the calendar is empty.</p>
+<p>Sales at capacity = available appointments times the listed price. All figures are in US dollars before fees, taxes or expenses. The plan assumes all selected days are open, including holidays. Time off, cancellations and demand can reduce actual sales.</p>
+</details>
+</section>
+<footer>Made by Founden. The preview receives the service, price and schedule. Your sales goal stays in this browser.</footer>
+</main>
+</body></html>

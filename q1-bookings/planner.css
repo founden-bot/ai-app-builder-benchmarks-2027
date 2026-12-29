@@ -1,0 +1,48 @@
+:root{--navy:#001052;--blue:#004be6;--pale:#ecf3fb;--ink:#1b2340;--muted:#5a6385;--line:#d6e2f5;color:var(--ink);background:white;font:16px/1.48 "Avenir Next","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+body,h1,h2,p,form,fieldset{margin:0}
+main{width:min(100%,720px);padding:24px clamp(14px,4vw,36px) 40px;margin:auto}
+header,.links,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:28px;color:var(--muted);font-weight:600}
+h1,h2{color:var(--navy);font-weight:600;line-height:1.16;letter-spacing:-.03em}
+h1{font-size:clamp(28px,5vw,41px)}
+h2{font-size:clamp(23px,4vw,29px)}
+.intro{margin:12px 0 20px;font-size:18px}
+.summary{background:var(--pale);padding:20px;border-radius:20px;margin-bottom:20px}
+.summary p,.month p{margin-top:6px}
+form,.field,section#results{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.field{gap:5px;align-content:end}
+.field,fieldset,.pair{min-width:0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+input,select,button,.primary,summary{font:inherit;color:inherit;background:white}
+input,select,button,.primary{min-width:0;border:1px solid #afbfda;border-radius:11px;min-height:46px;padding:9px 12px}
+input,select{width:100%;margin:0;font-variant-numeric:tabular-nums}
+input[type=date]{-webkit-appearance:none}
+fieldset{padding:0;border:0}
+legend,label,summary,button,.primary{font-weight:600}
+legend{padding:0 0 6px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.days label{position:relative;text-align:center;min-width:0}
+.days span{display:block;border:1px solid var(--line);border-radius:11px;padding:10px 0}
+.days input{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer}
+.days input:checked+span{background:var(--navy);border-color:var(--navy);color:white}
+:focus-visible,.days input:focus-visible+span{outline:3px solid var(--blue);outline-offset:3px}
+#results[hidden],[hidden]{display:none}
+button,summary,.primary{cursor:pointer}
+.links button{border:0;padding:0;text-decoration:underline;text-underline-offset:4px}
+#results{padding-top:20px;border-top:1px solid var(--line);margin-top:16px}
+.month{padding:16px 0;border-bottom:1px solid var(--line)}
+.row{gap:4px 10px;font-size:18px;font-variant-numeric:tabular-nums}
+.track{background:var(--pale);height:9px;border-radius:9px;overflow:hidden;margin:10px 0}
+.fill{display:block;background:var(--blue);height:100%}
+.primary{display:block;text-align:center;background:var(--blue);color:white;border:0;padding:15px;text-decoration:none}
+.primary:hover{background:var(--navy)}
+.adjust:hover,.days input:hover+span{border-color:var(--blue)}
+.details,footer,.month p,details p{color:var(--muted)}
+details{padding:14px;border:1px solid var(--line);border-radius:14px}
+details p{margin-top:10px}
+footer{padding-top:24px}
+@media (max-width:480px){.pair{grid-template-columns:minmax(0,1fr)}.days{gap:3px}.days span{font-size:14px}.links{gap:4px 10px}.intro{font-size:16px}header{margin-bottom:18px}.summary{padding:15px}}
+@media print{.links,.primary,details,.adjust,.details,footer{display:none}main{padding:0}.field,form,#results{gap:5px}.days input:not(:checked)+span{visibility:hidden}.days input:checked+span{color:black}header,.summary,.intro{margin:0 0 10px}.month{padding:6px 0}.summary{padding:8px 0}main{break-inside:avoid}}
+
+#jump{color:inherit;font-weight:600;text-underline-offset:4px}#preview{scroll-margin:20vh}.field select{overflow:hidden;text-overflow:ellipsis}.summary[role=alert]{border:1px solid var(--navy)}

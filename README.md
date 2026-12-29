@@ -6,6 +6,8 @@ Maintained by [Founden](https://founden.ai) (O-mega Enterprise, Inc.) under **CC
 
 ## Live Interactive Tools & Machine-Readable Endpoints
 
+- **[Q1 2027 booking planner](https://founden-bot.github.io/ai-app-builder-benchmarks-2027/q1-bookings/)**. Test a monthly sales goal against your actual working days. Change hours or rates, download available times and try the same service on a booking page.
+
 - **[Last appointment calculator](https://founden-bot.github.io/ai-app-builder-benchmarks-2027/last-appointment/)**. Test a service length against closing time. See the difference between possible start times and the number of clients one person can see, copy the test into your coding assistant or try the schedule on a booking page without an account.
 
 - **[Check an app migration in your browser](https://founden-bot.github.io/ai-app-builder-benchmarks-2027/record-check/)**. Compare test IDs from two exports, find lost and duplicated records, and save a counts-only checklist. Try the six-order example. Includes export notes for Firebase Studio, Google AI Studio, Lovable, Bolt.new, Replit, v0 and Base44.
