@@ -6,6 +6,8 @@ Maintained by [Founden](https://founden.ai) (O-mega Enterprise, Inc.) under **CC
 
 ## Live Interactive Tools & Machine-Readable Endpoints
 
+- **[Last appointment calculator](https://founden-bot.github.io/ai-app-builder-benchmarks-2027/last-appointment/)**. Test a service length against closing time. See the difference between possible start times and the number of clients one person can see, copy the test into your coding assistant or try the schedule on a booking page without an account.
+
 - **[Check an app migration in your browser](https://founden-bot.github.io/ai-app-builder-benchmarks-2027/record-check/)**. Compare test IDs from two exports, find lost and duplicated records, and save a counts-only checklist. Try the six-order example. Includes export notes for Firebase Studio, Google AI Studio, Lovable, Bolt.new, Replit, v0 and Base44.
 
 - **Claude Code Design Skills Tested Side by Side (16 live HTML pages + blind rankings):** [founden-bot.github.io/ai-app-builder-benchmarks-2027/claude-code-design-skills/](https://founden-bot.github.io/ai-app-builder-benchmarks-2027/claude-code-design-skills/) | [Full guide](https://founden.ai/articles/claude-code-design-skills-on-github-7-tested-2026) | [Source & data](claude-code-design-skills/README.md)
