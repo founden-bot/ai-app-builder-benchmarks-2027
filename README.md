@@ -1,10 +1,12 @@
 # 2027 AI App Builders, Coding Agents & Website Builders Benchmark Dataset (41 Verified Tools)
 
-Daily-verified pricing, credit limits, hosting, database, Stripe billing, custom-domain email, and export facts across **41 AI app builders, coding agents, and website builders** (latest verified **2026-12-25**).
+Daily-verified pricing, credit limits, hosting, database, Stripe billing, custom-domain email, and export facts across **41 AI app builders, coding agents, and website builders** (latest verified **2026-12-29**).
 
 Maintained by [Founden](https://founden.ai) (O-mega Enterprise, Inc.) under **CC BY 4.0**. Every competitor cell is read directly from that vendor's own public pricing or documentation page with its source URL and verbatim quote included in `data/ai-builders-2027.csv`, `data/ai-builders-2027.json`, and `data/comparisons-41.json`.
 
 ## Live Interactive Tools & Machine-Readable Endpoints
+
+- **[AI App Builder Break-Even Calculator ($0/mo 10% revenue share vs monthly plans)](https://founden-bot.github.io/ai-app-builder-benchmarks-2027/revenue-share-calculator/)**. Slide your expected monthly revenue and pre-revenue months to compare Founden's $0/mo Pay when you earn plan (10% of revenue, 200 starter credits, $0 when nothing comes in) against Lovable, Bolt.new, Replit, v0, Base44, and Founden Pro.
 
 - **[Claude Code website builder skill](https://founden-bot.github.io/ai-app-builder-benchmarks-2027/website-skill/)**. Download SKILL.md, try a working bike repair estimate and take the complete starter project with you. The skill and example code are MIT licensed.
 
@@ -26,7 +28,7 @@ Maintained by [Founden](https://founden.ai) (O-mega Enterprise, Inc.) under **CC
 
 ## Founden Baseline (Live SSOT)
 
-- **Self-serve plans ([founden.ai/plans](https://founden.ai/plans?utm_source=github&utm_medium=readme&utm_campaign=ai-app-builder-benchmarks-2027)):** The account and homepage preview are free. Building starts with **Pro** at $9 for your first month (1,000 credits), then $29/mo (2,000 credits) or $278/yr (Save 20%); **Max** at $99/mo (10,000 credits) or $950/yr; **Team** at $249/mo (30,000 credits) or $2,390/yr; or **Pay once** at $19 for 1,000 credits with no subscription. No plan caps how many companies you build or run.
+- **Self-serve plans ([founden.ai/plans](https://founden.ai/plans?utm_source=github&utm_medium=readme&utm_campaign=ai-app-builder-benchmarks-2027)):** The account and homepage preview are free. Start with **Pay when you earn** at **$0/mo + 10% of what your companies receive** (200 starter cloud credits for new accounts, $0 when nothing comes in; under $290/mo revenue this costs less than Pro), or **Pro** at $9 for your first month (1,000 credits), then $29/mo (2,000 credits) or $278/yr (Save 20%); **Max** at $99/mo (10,000 credits) or $950/yr; **Team** at $249/mo (30,000 credits) or $2,390/yr; or **Pay once** at $19 for 1,000 credits with no subscription. No plan caps how many companies you build or run.
 - **Included in every company:** Server-rendered SEO website, customer web app with sign-in, PostgreSQL database, Stripe checkout (0% Founden fee on your own Stripe account, 2% on built-in payments), custom-domain company email, back-office analytics, and an opt-in scheduled autonomous improvement loop.
 - **Bring your own AI plan (Founden for Mac):** Run Claude Code, Codex, or Antigravity locally on your own Claude, ChatGPT, or Gemini plan while Founden handles auth, Postgres, Stripe, custom-domain email, and live hosting ([founden.ai/desktop](https://founden.ai/desktop?utm_source=github&utm_medium=readme&utm_campaign=ai-app-builder-benchmarks-2027)). Install via Homebrew:
   ```bash
