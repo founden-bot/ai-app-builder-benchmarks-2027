@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Download a free Claude Code website builder skill and working example project. Try the editable estimate, then use the skill in your own folder.">
+  <title>Claude Code website builder skill and free example project | Founden</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; color: #1b2340; background: white; font: 16px/1.5 "Avenir Next","Helvetica Neue",Arial,sans-serif; font-variant-numeric: tabular-nums }
+    main { max-width: 36rem; padding: 1.25rem clamp(1rem, 5vw, 2rem) 2rem; margin: auto }
+    header, label, .line, .actions { display: flex; justify-content: space-between; align-items: center; gap: .75rem }
+    header { padding-bottom: .75rem; border-bottom: 1px solid #d6e2f5; font-weight: 600 }
+    svg { width: 5.5rem; height: auto; flex: none }
+    h1 { font-size: clamp(1.7rem, 7vw, 2.45rem); letter-spacing: -.04em; line-height: 1.1; margin: 1.25rem 0 .4rem }
+    p { margin: 0; color: #49526c }
+    fieldset { border: 0; padding: 0; margin: 1.25rem 0; min-width: 0; display: grid; gap: .5rem }
+    legend { padding: 0; margin-bottom: .65rem; font-weight: 600 }
+    label { cursor: pointer; border: 1px solid #d6e2f5; border-radius: .8rem; padding: .8rem 1rem }
+    label:has(:checked) { background: #ecf3fb; border-color: #004be6 }
+    input { accent-color: #004be6; flex: none; width: 1.2rem; height: 1.2rem; margin: 0 }
+    label strong { margin-left: auto }
+    strong, b { font-weight: 600 }
+    .line { align-items: baseline; padding-block: .13rem }
+    .total { border-top: 1px dashed #9daccc; font-size: 1.4rem; font-weight: 600; margin-top: .6rem; padding-top: .6rem }
+    .actions { margin: 1.15rem 0 .8rem; flex-wrap: wrap }
+    button { font: inherit; font-weight: 600; min-height: 2.85rem; padding: .6rem 1rem; border: 0; border-radius: .75rem; color: inherit; background: #ecf3fb; cursor: pointer }
+    #save { background: #004be6; color: white; flex: 1 }
+    button:disabled, #save:disabled { background: #eef0f5; color: #626b81; cursor: default }
+    :focus-visible { outline: 3px solid #004be6; outline-offset: 3px }
+    @media print { fieldset, .actions, noscript { display: none } section { margin-top: 1.5rem } }
+
+    .intro, aside { overflow-wrap: anywhere }
+    .intro { padding-bottom: 1.75rem }
+    .intro img { display: block }
+    .intro h1 { font-size: clamp(2.1rem, 8vw, 2.85rem) }
+    h2 { font-size: 1.45rem; line-height: 1.25; margin: 1.6rem 0 .45rem; letter-spacing: -.025em }
+    .demo { margin: 0 -.5rem; border: 1px solid #d6e2f5; border-radius: 1.2rem; padding: 1rem }
+    .demo h2 { margin-top: 1rem }
+    a { color: #1b2340; font-weight: 600; text-underline-offset: .15rem }
+    .get { background: #004be6; color: white; text-decoration: none; border-radius: .75rem; padding: .75rem 1rem; text-align: center }
+    .intro .actions, aside .actions { justify-content: flex-start; gap: .9rem; margin-bottom: 1.05rem }
+    details { margin-top: .75rem }
+    pre { white-space: pre-wrap; font: 1rem/1.5 ui-monospace, monospace; background: #ecf3fb; padding: 1rem; border-radius: .8rem }
+    code { font-size: 1rem; color: #1b2340 }
+    summary { font-weight: 600; cursor: pointer }
+    @media print { .intro, aside { display: none } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="intro">
+      <a href="https://founden.ai/?utm_source=github-pages&amp;utm_medium=developer-tool&amp;utm_campaign=website-builder-skill&amp;utm_content=wordmark" aria-label="Founden"><img src="founden.png" alt="Founden" width="124" height="25"></a>
+      <h1>Claude Code website builder skill</h1>
+      <p>Give Claude Code a task your visitors need to finish. It builds the site locally and checks the result in a browser when one is available.</p>
+      <div class="actions">
+        <a class="get" download href="SKILL.md">Download SKILL.md</a>
+        <a download href="website-starter.zip">Get the example ZIP</a>
+      </div>
+      <p>Save the skill as <code>.claude/skills/build-website/SKILL.md</code> in your project. Open Claude Code there and type <code>/build-website</code>.</p>
+      <details>
+        <summary>Read the skill first</summary>
+        <pre>---
+name: build-website
+description: Build a responsive website around one working customer task, then verify the result locally on phone and desktop.
+disable-model-invocation: true
+---
+
+# Build a website people can use
+
+Use the project the user described. If you have no brief, ask one question about who will use the site and what they should be able to do. Wait for the answer.
+
+## Decide what the visitor takes away
+
+Read the project&#x27;s own instructions and inspect the existing work before editing. Identify the visitor, the decision they face and the result they need. Choose one concrete action to complete. Write down what you expect the visitor to see before and after that action, including a way to check the result independently. Then build it.
+
+For example, a bike repair visitor might want to budget for one visit. If a repair costs 20, a second costs 30 and travel costs 10 once, the estimate should go from 30 to 60 to 40 when the first repair is removed. With no repairs there is no visit fee. A saved estimate should agree with the screen. This is just an illustration. Derive the task and checks from this project&#x27;s actual brief.
+
+## Make the first version work locally
+
+- Work in the existing stack and design system. Preserve unrelated edits. In an empty folder, a self-contained index.html with semantic HTML, CSS and JavaScript is a good starting point when the task can run in a browser alone.
+- Lead with the decision or activity. Give the visitor useful content and a working control on the opening screen. Shape the layout, type and visual details around the subject. Use the owner&#x27;s assets with permission. Mark sample data clearly and leave out invented endorsements, addresses and claims.
+- Connect the main action all the way to its result. Derive a displayed result and any saved or printed version from the same state. Keep valid inputs on error, explain how to recover and let the visitor revise a choice. Use visible labels, keyboard focus, readable contrast and a result that assistive technology can announce.
+- Stay local with disposable data. Keep secrets and personal records out. Do not deploy, buy, send messages, contact live services or modify live data. When a real integration is missing, make the local part useful, name the boundary on screen and leave the external action unsubmitted.
+
+## Verify and hand over
+
+Open the result locally using the project&#x27;s supported tools. Try the main task at a narrow phone width and a wide desktop width, with keyboard as well as pointer input. Change a choice after seeing the result, then exercise the most revealing empty or error state. Compare what actually happens with your independent expectation. Inspect saved output or reload when relevant. Repair failures and rerun the affected checks.
+
+Leave a working project and give the shortest way to open it. Report what you tested, what you observed, and any unverified behavior or dependencies for a public launch. If browser access is unavailable, say so and give exact manual checks. A successful build alone does not establish that the visitor can finish the task.
+</pre>
+      </details>
+      <h2>Try a working example</h2>
+      <p>Pick two repairs and check that travel appears only once. Remove one repair, then save the estimate. Does the file match the new total?</p>
+    </div>
+    <div class="demo">
+    <header>
+      <svg viewBox="0 0 160 82" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+        <circle cx="33" cy="51" r="27"/><circle cx="127" cy="51" r="27"/>
+        <path d="M33 51 59 16H107L76 54Z M56 8 76 54M105 10l22 41" stroke-width="5"/>
+        <path d="M106 12 103 5H120Q129 6 122 13H119M47 7h17M67 42l17 22h7M66 42h-5"/>
+        <circle cx="76" cy="54" r="8" fill="white" stroke-width="3"/><circle cx="33" cy="51" r="2"/><circle cx="127" cy="51" r="2"/>
+      </svg>
+      Mobile bike repair
+    </header>
+    <h2>What will my repair cost?</h2>
+    <p id="terms">Choose the work you need for one bike.</p>
+    <noscript>Turn on JavaScript to calculate the estimate.</noscript>
+    <fieldset id="repairs">
+      <legend>Choose repairs</legend>
+    </fieldset>
+    <section aria-label="Estimate" aria-live="polite" aria-atomic="true" id="estimate"></section>
+    <div class="actions">
+      <button id="save" disabled>Save estimate</button>
+      <button id="clear" disabled>Clear</button>
+    </div>
+    <p>Sample prices in US dollars. Saving downloads a text file. No booking or payment takes place.</p>
+    </div>
+    <aside>
+      <h2>Want to take your idea online?</h2>
+      <p>Use this bike repair brief to see how Founden starts a company. Sign in for a free private homepage draft. A paid build can add hosting, bookings and payments.</p>
+      <div class="actions"><a class="get" href="https://founden.ai/founden/start?utm_source=github-pages&amp;utm_medium=developer-tool&amp;utm_campaign=website-builder-skill&amp;utm_content=example&amp;vibe=A+mobile+bike+repair+service.+Riders+select+repairs+and+see+an+itemized+estimate+with+one+visit+fee.+They+can+remove+a+repair+and+save+the+updated+estimate.">Preview the repair site in Founden</a></div>
+      <p>Have your own code? <a href="https://founden.ai/export-check?utm_source=github-pages&amp;utm_medium=developer-tool&amp;utm_campaign=website-builder-skill&amp;utm_content=export#check">Check your ZIP for free</a> in your browser.</p>
+    </aside>
+  </main>
+  <script>
+    // Change the rates here. Every amount is in cents, including the fee per visit.
+    const visit = 1000;
+    const services = [
+      { name: 'Flat tire repair', cents: 2000 },
+      { name: 'Brake adjustment', cents: 3000 },
+      { name: 'Gear tuning', cents: 2500 }
+    ];
+    const format = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'});
+    const price = cents => format.format(cents / 100);
+    const repairs = document.querySelector('#repairs');
+    const estimate = document.querySelector('#estimate');
+    const clearButton = document.querySelector('#clear');
+    const saveButton = document.querySelector('#save');
+    document.querySelector('#terms').append(' One ' + price(visit) + ' visit fee covers all the repairs you choose.');
+
+    const choices = services.map(service => {
+      const row = document.createElement('label');
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      const cost = document.createElement('strong');
+      cost.textContent = price(service.cents);
+      row.append(input, service.name, cost);
+      repairs.append(row);
+      return input;
+    });
+
+    function quote() {
+      const lines = services.filter((item, index) => choices[index].checked);
+      if (lines.length) lines.push({ name: 'Visit fee', cents: visit });
+      lines.push({ name: 'Total', cents: lines.reduce((sum, item) => sum + item.cents, 0) });
+      return lines.map(item => [item.name, price(item.cents)]);
+    }
+
+    function render() {
+      const lines = quote();
+      const empty = lines.length === 1;
+      clearButton.disabled = saveButton.disabled = empty;
+      estimate.replaceChildren(...lines.map(([name, amount], index) => {
+        const row = document.createElement('div');
+        row.className = index === lines.length - 1 ? 'line total' : 'line';
+        const value = document.createElement('b');
+        value.textContent = amount;
+        row.append(name, value);
+        return row;
+      }));
+    }
+
+    repairs.addEventListener('change', render);
+    clearButton.addEventListener('click', () => {
+      for (const input of choices) input.checked = false;
+      render();
+      choices[0].focus();
+    });
+    saveButton.addEventListener('click', () => {
+      const text = ['Mobile bike repair', 'Sample estimate (USD)', '', ...quote().map(line => line.join('  ')), '', 'No booking or payment has been made.'].join('\n');
+      const url = URL.createObjectURL(new Blob([text], {type: 'text/plain;charset=utf-8'}));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'bike-repair-estimate.txt';
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    window.addEventListener('pageshow', render);
+    render();
+  </script>
+</body>
+</html>

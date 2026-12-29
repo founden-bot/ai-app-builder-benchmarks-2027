@@ -6,6 +6,8 @@ Maintained by [Founden](https://founden.ai) (O-mega Enterprise, Inc.) under **CC
 
 ## Live Interactive Tools & Machine-Readable Endpoints
 
+- **[Claude Code website builder skill](https://founden-bot.github.io/ai-app-builder-benchmarks-2027/website-skill/)**. Download SKILL.md, try a working bike repair estimate and take the complete starter project with you. The skill and example code are MIT licensed.
+
 - **[Q1 2027 booking planner](https://founden-bot.github.io/ai-app-builder-benchmarks-2027/q1-bookings/)**. Test a monthly sales goal against your actual working days. Change hours or rates, download available times and try the same service on a booking page.
 
 - **[Last appointment calculator](https://founden-bot.github.io/ai-app-builder-benchmarks-2027/last-appointment/)**. Test a service length against closing time. See the difference between possible start times and the number of clients one person can see, copy the test into your coding assistant or try the schedule on a booking page without an account.
