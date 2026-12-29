@@ -84,9 +84,21 @@
   function message(title, text) {
     byId("answer").textContent = title, byId("explain").textContent = text;
   }
+  var copy = byId("copy"), manual = byId("manual"), feedback = byId("feedback");
+  copy.onclick = async () => {
+    if (!preview.hasAttribute("href")) return;
+    let from = preview.href, link = new URL(from);
+    link.searchParams.set("utm_medium", "planner_share");
+    try {
+      await navigator.clipboard.writeText(link.href), preview.href === from && (feedback.textContent = "Preview link copied.");
+    } catch {
+      if (preview.href !== from) return;
+      feedback.textContent = "Select and copy the preview link below.", manual.value = link.href, manual.hidden = false, manual.select();
+    }
+  };
   var csv;
   function render() {
-    results.hidden = true, jump.hidden = true, extend.hidden = true, preview.removeAttribute("href"), adjust.hidden = true, csv = "";
+    results.hidden = true, jump.hidden = true, jump.removeAttribute("href"), feedback.textContent = "", manual.hidden = true, manual.value = "", extend.hidden = true, preview.removeAttribute("href"), adjust.hidden = true, csv = "";
     let cents = priceCents(byId("fee").value), goal = Math.round(byId("target").valueAsNumber * 100);
     if (!cents || !byId("fee").validity.valid) return message("Enter your price", "Use a dollar amount from $0.01 to $999,999.99.");
     if (!byId("target").validity.valid || goal < 1 || !Number.isSafeInteger(goal + cents)) return message("Enter your monthly goal", "Use a positive dollar amount with up to two decimal places.");
@@ -121,7 +133,7 @@
         ends.value = close, render(), preview.focus();
       }, extend.hidden = false);
     }
-    results.hidden = false, jump.hidden = false;
+    results.hidden = false, jump.href = preview.href, jump.hidden = false;
   }
   service.addEventListener("input", () => {
     length.value = String(services.get(service.value).s.minutes);
