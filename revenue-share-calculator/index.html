@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI App Builder Cost &amp; Break-Even Calculator (2027): $0/mo (10% Revenue Share) vs Monthly Subscriptions</title>
-<meta name="description" content="Compare 12-month cash burn on Founden Pay when you earn ($0/mo, 10% of revenue) against Lovable ($25/mo), Bolt.new ($25/mo), Replit ($20/mo), v0 ($30/mo), and Base44 ($16/mo). Live 2027 verified pricing.">
+<meta name="description" content="Compare 12-month cash burn on Founden Pay when you earn ($0/mo, 10% of revenue) against Lovable ($25/mo), Bolt.new ($25/mo), Replit ($20/mo), v0 ($30/mo), and Base44 ($16/mo). Compare first-year fees and share your scenario.">
 <meta property="og:title" content="AI App Builder Break-Even Calculator (2027): $0/mo Revenue Share vs Monthly Plans">
 <meta property="og:description" content="Slide your expected monthly revenue and pre-revenue ramp to compare Founden ($0/mo, 10% when you earn) against Lovable, Bolt.new, Replit, v0, and Base44.">
 <meta property="og:type" content="website">
@@ -18,7 +18,7 @@
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Web",
   "isAccessibleForFree": true,
-  "description": "Interactive 12-month cost and break-even calculator comparing Founden's $0/month 10% revenue-share plan against monthly AI app builder subscriptions (Lovable, Bolt.new, Replit, v0, Base44) using daily-verified 2027 pricing.",
+  "description": "Interactive 12-month cost and break-even calculator comparing Founden's $0/month 10% revenue-share plan against monthly AI app builder subscriptions (Lovable, Bolt.new, Replit, v0, Base44) using the December 2026 pricing snapshot.",
   "creator": {
     "@type": "Organization",
     "name": "Founden (O-mega Enterprise, Inc.)",
@@ -33,18 +33,18 @@
     --blue-dark: #0039B3;
     --pale: #ECF3FB;
     --ink: #1b2340;
-    --muted: #51607f;
+    --muted: #5a6385;
     --border: #d6e2f5;
     --bg: #ffffff;
-    --green: #0d7a43;
-    --green-bg: #eaf8f0;
+    --green: #001052;
+    --green-bg: #ECF3FB;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     font-family: "Avenir Next", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     color: var(--ink);
-    background: #f7faff;
+    background: #fff;
     line-height: 1.55;
   }
   header {
@@ -88,7 +88,7 @@
   }
   .controls {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
     gap: 20px;
   }
   label {
@@ -99,7 +99,7 @@
     margin-bottom: 6px;
   }
   .val {
-    float: right;
+    display: block;
     color: var(--blue);
     font-weight: 700;
   }
@@ -161,7 +161,7 @@
   }
   .stat .k { font-size: 12px; color: var(--muted); font-weight: 600; }
   .stat .v { font-size: 22px; font-weight: 700; color: var(--navy); margin-top: 2px; }
-  .stat.best .v { color: var(--green); }
+  .stat.best { box-shadow: inset 0 0 0 2px var(--blue); }
   table {
     width: 100%;
     border-collapse: collapse;
@@ -203,7 +203,7 @@
     display: inline-block;
     vertical-align: middle;
   }
-  .bar { height: 100%; background: var(--blue); border-radius: 99px; }
+  .bar { display: block; height: 100%; background: var(--blue); border-radius: 99px; }
   tr.highlight .bar { background: var(--green); }
   .cta-row {
     display: flex;
@@ -225,7 +225,7 @@
   .btn-secondary:hover { background: var(--pale); }
   .facts {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
   .fact {
@@ -245,14 +245,29 @@
   }
   footer a { color: var(--blue); }
   .table-scroll { overflow-x: auto; }
+  button.btn { font-family: inherit; cursor: pointer; }
+  .scenario { margin-top: 16px; }
+  .scenario p { font-size: 14px; margin: 6px 0 0; color: var(--muted); }
+  #manual { width: 100%; margin-top: 8px; }
+  @media (max-width: 520px) {
+    main { padding: 18px 12px; }
+    .card, .verdict { padding: 16px; }
+    .controls { gap: 12px; }
+    .stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .stat { padding: 10px; }
+    .stat .v { font-size: 18px; }
+    .val { float: none; display: block; }
+    .btn { flex: 1 1 100%; text-align: center; }
+    .preset { max-width: 100%; overflow-wrap: anywhere; }
+  }
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <p class="eyebrow">2027 Open Benchmark Tool (CC BY 4.0) · Verified 29 Dec 2026</p>
-    <h1>AI App Builder Break-Even Calculator: $0/mo (10% Revenue Share) vs Monthly Subscriptions</h1>
-    <p>Most AI app builders charge $16 to $30 a month before your product earns its first dollar. Model your 12-month cost across Founden's $0/mo Pay when you earn plan, Founden Pro, and 5 popular monthly builders.</p>
+    <p class="eyebrow">2027 Open Benchmark Tool (CC BY 4.0) · December 2026</p>
+    <h1>What will your app builder cost in year one?</h1>
+    <p>Pick a scenario or enter your sales. Compare 10% of receipts with a flat subscription, then send a teammate the same calculation.</p>
   </div>
 </header>
 
@@ -260,11 +275,11 @@
   <section class="card" aria-label="Revenue inputs">
     <div class="controls">
       <div>
-        <label for="rev">Monthly product revenue once live <span class="val" id="revVal">$0/mo</span></label>
-        <input id="rev" type="range" min="0" max="2000" step="10" value="0">
+        <label for="rev">Monthly receipts after refunds, all products <span class="val" id="revVal">$120/mo</span></label>
+        <input id="rev" type="range" min="0" max="2000" step="10" value="120">
       </div>
       <div>
-        <label for="ramp">Pre-revenue months in Year 1 <span class="val" id="rampVal">6 months</span></label>
+        <label for="ramp">Months before the first payment <span class="val" id="rampVal">6 months</span></label>
         <input id="ramp" type="range" min="0" max="12" step="1" value="6">
       </div>
       <div>
@@ -273,31 +288,37 @@
       </div>
     </div>
     <div class="presets" role="group" aria-label="Scenario presets">
-      <button type="button" class="preset active" data-rev="0" data-ramp="12" data-apps="1">Pre-revenue ($0/mo)</button>
-      <button type="button" class="preset" data-rev="120" data-ramp="6" data-apps="1">Early side project ($120/mo after 6m)</button>
-      <button type="button" class="preset" data-rev="290" data-ramp="0" data-apps="1">Monthly break-even ($290/mo)</button>
+      <button type="button" class="preset" data-rev="0" data-ramp="12" data-apps="1">Pre-revenue ($0/mo)</button>
+      <button type="button" class="preset active" data-rev="120" data-ramp="6" data-apps="1">Early side project ($120/mo after 6m)</button>
+      <button type="button" class="preset" data-rev="500" data-ramp="6" data-apps="1">Seasonal business ($500/mo for 6 months)</button>
+      <button type="button" class="preset" data-rev="290" data-ramp="0" data-apps="1">Regular monthly price ties ($290/mo)</button>
       <button type="button" class="preset" data-rev="600" data-ramp="3" data-apps="2">2 indie apps ($600/mo total)</button>
       <button type="button" class="preset" data-rev="1500" data-ramp="2" data-apps="3">Growing studio ($1,500/mo)</button>
     </div>
   </section>
 
   <section class="verdict" aria-live="polite">
-    <h2 id="verdictTitle">At $0/mo revenue, Founden Pay when you earn costs $0 in Year 1.</h2>
-    <p id="verdictBody">Monthly prototype builders charge $192 to $360 in Year 1 even if you earn nothing. While your companies receive under $290/mo, 10% revenue share costs less than Founden Pro ($29/mo).</p>
+    <h2 id="verdictTitle">First-year fees</h2>
+    <p id="verdictBody"></p>
     <div class="stats">
-      <div class="stat best"><div class="k">Founden $0/mo (10% share)</div><div class="v" id="statShare">$0</div></div>
-      <div class="stat"><div class="k">Founden Pro ($9 m1, then $29)</div><div class="v" id="statPro">$328</div></div>
-      <div class="stat"><div class="k">Lovable / Bolt Pro ($25/mo)</div><div class="v" id="statSub">$300</div></div>
-      <div class="stat"><div class="k">Your Year 1 Revenue</div><div class="v" id="statRev">$0</div></div>
+      <div class="stat"><div class="k">Founden $0/mo (10% share)</div><div class="v" id="statShare">$0</div></div>
+      <div class="stat"><div class="k">Pro monthly ($9, then $29)</div><div class="v" id="statPro">$328</div></div>
+      <div class="stat"><div class="k">Pro annual</div><div class="v" id="statAnnual">$278</div></div>
+      <div class="stat"><div class="k">Year one receipts</div><div class="v" id="statRev">$0</div></div>
     </div>
     <div class="cta-row">
-      <a class="btn btn-primary" href="https://founden.ai/plans?utm_source=github-pages&amp;utm_medium=revenue-share-calculator&amp;utm_campaign=revenue_share_launch">Start at $0/mo (Pay when you earn)</a>
-      <a class="btn btn-secondary" href="https://founden.ai/export-check?utm_source=github-pages&amp;utm_medium=revenue-share-calculator&amp;utm_campaign=revenue_share_launch">Inspect a Rocket.new / Anything / Lovable .zip free</a>
+      <a class="btn btn-primary" href="https://founden.ai/founden/start?utm_source=github-pages&amp;utm_medium=calculator-start&amp;utm_campaign=firstcustomer30">Start with your app idea</a>
+      <a class="btn btn-secondary" href="https://founden.ai/plans?interval=share&amp;utm_source=github-pages&amp;utm_medium=calculator-plans&amp;utm_campaign=firstcustomer30">Compare Founden plans</a>
+    </div>
+    <div class="scenario">
+      <button type="button" class="btn btn-secondary" id="copy">Copy link to this scenario</button>
+      <p id="copied" role="status">The link includes your three slider values. Only share figures you want others to see.</p>
+      <input id="manual" hidden readonly aria-label="Scenario link">
     </div>
   </section>
 
   <section class="card">
-    <h2 style="margin:0 0 12px;color:var(--navy);font-size:19px;">Year 1 Platform Cost Comparison (Verified 29 Dec 2026)</h2>
+    <h2 style="margin:0 0 12px;color:var(--navy);font-size:19px;">Year 1 Platform Cost Comparison (December 2026)</h2>
     <div class="table-scroll">
       <table>
         <thead>
@@ -313,20 +334,24 @@
       </table>
     </div>
     <p style="margin:12px 0 0;font-size:13px;color:var(--muted);">
-      Notes: Competitor entry plans come from our primary-sourced 41-builder dataset (<a href="../data/ai-builders-2027.csv">CSV</a>, verified Dec 2026). External hosting, PostgreSQL database, Stripe webhook wiring, and custom-domain email are extra on prototype-only tools and not added to competitor totals above. Founden plans never cap how many companies you run in one account.
+      Prices cover platform fees for a full year on each plan, using the listed billing cycle. We assume your own payment processor. Extra credits, processing fees, taxes and outside services are excluded. Compare features separately. Other providers’ prices come from our <a href="../data/ai-builders-2027.csv">December 2026 dataset</a>.
     </p>
   </section>
 
   <section class="card">
-    <h2 style="margin:0 0 12px;color:var(--navy);font-size:19px;">Exact Terms of Founden's $0/mo (10% Revenue Share) Plan</h2>
+    <h2 style="margin:0 0 12px;color:var(--navy);font-size:19px;">How Pay when you earn works</h2>
     <div class="facts">
       <div class="fact">
         <strong>$0 when nothing comes in</strong>
         No monthly subscription fee. You pay 10% of the money your companies actually receive, once a month (balances under $5 roll forward). Refunds settle automatically.
       </div>
       <div class="fact">
-        <strong>200 starter credits + build locally on Mac</strong>
-        New accounts start with 200 cloud credits. After that, build on your Mac with your own Claude, ChatGPT, or Google AI plan (Founden desktop app) or buy credits as needed. Every share payment returns cloud credits at Pro's rate.
+        <strong>Building on the Mac or in the cloud</strong>
+        A card is required. Eligible new accounts get 500 cloud credits once. You can use your own AI plan on a Mac, buy 1,000 cloud credits for $19 or use the credits you get when you pay a share. Starter credits do not renew monthly.
+      </div>
+      <div class="fact">
+        <strong>When you can switch</strong>
+        You can cancel anytime. For 12 months after your first revenue you can move to a subscription only if its monthly price covers your last 30 days’ share. An annual plan counts at its price divided by 12.
       </div>
       <div class="fact">
         <strong>No double-charging on built-in payments</strong>
@@ -352,27 +377,28 @@ const rampInput = document.getElementById('ramp');
 const appsInput = document.getElementById('apps');
 const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
 
+const terms = {"monthly": 29, "first": 9, "annual": 278, "rate": 10, "starter": 500, "months": 12};
 const PLANS = [
   {
     id: 'founden-share',
     name: 'Founden Pay when you earn',
-    model: '$0/mo + 10% of revenue (200 starter credits)',
+    model: '$0/mo + 10% of revenue (500 starter credits if eligible)',
     includes: 'Site, customer app, Postgres, Stripe, custom domain, email, back office (unlimited companies)',
-    cost: (yrRev) => yrRev * 0.10
+    cost: (yrRev) => yrRev * terms.rate / 100
   },
   {
     id: 'founden-pro',
     name: 'Founden Pro (monthly)',
     model: '$9 first month (1,000 cr), then $29/mo (2,000 cr)',
     includes: 'Everything above + no Founden badge, 0% fee on your own Stripe, unlimited companies',
-    cost: () => 9 + 11 * 29
+    cost: () => terms.first + 11 * terms.monthly
   },
   {
     id: 'founden-annual',
     name: 'Founden Pro (annual)',
     model: '$278/yr (save 20%)',
     includes: 'Same full Pro stack for 12 months, unlimited companies',
-    cost: () => 278
+    cost: () => terms.annual
   },
   {
     id: 'base44',
@@ -425,32 +451,42 @@ function render() {
   const computed = PLANS.map((p) => ({ ...p, total: p.cost(yrRev, apps) }));
   const shareCost = computed.find((p) => p.id === 'founden-share').total;
   const proCost = computed.find((p) => p.id === 'founden-pro').total;
-  const subCost = computed.find((p) => p.id === 'lovable').total;
+  const annual = computed.find((p) => p.id === 'founden-annual').total;
   const maxCost = Math.max(360, ...computed.map((p) => p.total));
   const cheapest = computed.reduce((a, b) => (b.total < a.total ? b : a));
 
   document.getElementById('statShare').textContent = fmt(shareCost);
   document.getElementById('statPro').textContent = fmt(proCost);
-  document.getElementById('statSub').textContent = fmt(subCost);
+  document.getElementById('statAnnual').textContent = fmt(annual);
   document.getElementById('statRev').textContent = fmt(yrRev);
 
   const vt = document.getElementById('verdictTitle');
   const vb = document.getElementById('verdictBody');
-  if (yrRev === 0) {
-    vt.textContent = 'At $0 revenue in Year 1, Founden Pay when you earn costs $0.';
-    vb.textContent = 'Upfront monthly builders charge $192 to $360 in Year 1 even with zero sales. Founden charges $0 while you validate, ship, and find your first customers.';
-  } else if (shareCost < proCost) {
-    const savedVsSub = subCost - shareCost;
-    vt.textContent = 'Founden $0/mo (10% share) costs ' + fmt(shareCost) + ' in Year 1 (cheaper than monthly plans).';
-    vb.textContent = 'On ' + fmt(yrRev) + ' of Year 1 revenue (' + earningMonths + ' earning months across ' + apps + (apps === 1 ? ' product' : ' products') + '), 10% share saves ' + fmt(proCost - shareCost) + ' vs Founden Pro' + (savedVsSub > 0 ? ' and ' + fmt(savedVsSub) + ' vs Lovable/Bolt Pro ($25/mo).' : '.');
-  } else {
-    vt.textContent = 'At ' + fmt(yrRev) + ' Year 1 revenue, Founden Pro (' + fmt(proCost) + ' or $278/yr) beats 10% share (' + fmt(shareCost) + ').';
-    vb.textContent = 'Above $290/mo in steady revenue, a flat monthly or annual plan costs less than 10% revenue share. Founden lets you keep unlimited products in one account with 0% fee on your own Stripe.';
+  const lowest = Math.min(annual, shareCost, proCost);
+  const fees = [['statShare',shareCost],['statPro',proCost],['statAnnual',annual]];
+  for (const [id,fee] of fees) {
+    document.getElementById(id).closest('.stat').classList.toggle('best', fee === lowest);
   }
+  const compare = (price, label) => shareCost === price
+    ? 'the same as ' + label
+    : fmt(Math.abs(price - shareCost)) + (shareCost < price ? ' less than ' : ' more than ') + label;
+  vt.textContent = 'Your first-year share would be ' + fmt(shareCost) + '.';
+  const sales = yrRev === 0 ? 'You have no receipts in year one.'
+    : fmt(rev) + ' a month for ' + earningMonths + (earningMonths === 1 ? ' month' : ' months')
+      + (apps === 1 ? '' : ' across ' + apps + ' products') + ' gives you ' + fmt(yrRev) + ' in receipts.';
+  vb.textContent = sales + ' The ' + terms.rate + '% fee is ' + compare(proCost, 'Pro paid monthly')
+    + ' and ' + compare(annual, 'Pro paid annually') + '. This compares starting plans. Extra cloud credits cost more.';
+  document.querySelectorAll('.preset').forEach((b) => {
+    const chosen = b.dataset.rev === revInput.value && b.dataset.ramp === rampInput.value && b.dataset.apps === appsInput.value;
+    b.classList.toggle('active', chosen);
+    b.setAttribute('aria-pressed', String(chosen));
+  });
+  document.getElementById('manual').hidden = true;
+  document.getElementById('copied').textContent = 'The link includes your three slider values. Only share figures you want others to see.';
 
   const tbody = document.getElementById('rows');
   tbody.innerHTML = computed.map((p) => {
-    const isBest = p.id === cheapest.id;
+    const isBest = p.total === cheapest.total;
     const pct = maxCost > 0 ? Math.min(100, Math.round((p.total / maxCost) * 100)) : 0;
     return '<tr class="' + (isBest ? 'highlight' : '') + '">'
       + '<td>' + p.name + (isBest ? '<span class="badge">Lowest cost</span>' : '') + '</td>'
@@ -462,21 +498,45 @@ function render() {
   }).join('');
 }
 
-[revInput, rampInput, appsInput].forEach((el) => el.addEventListener('input', () => {
-  document.querySelectorAll('.preset').forEach((b) => b.classList.remove('active'));
+const inputs = [revInput, rampInput, appsInput];
+function setScenario(values) {
+  for (const el of inputs) {
+    const raw = values.get(el.id);
+    const n = Number(raw);
+    const valid = raw !== null && String(n) === raw && Number.isSafeInteger(n)
+      && n >= Number(el.min) && n <= Number(el.max) && (n - Number(el.min)) % Number(el.step) === 0;
+    el.value = valid ? raw : el.defaultValue;
+  }
   render();
-}));
+}
+function readScenario() { setScenario(new URLSearchParams(location.hash.slice(1))); }
+function shareUrl() {
+  const values = new URLSearchParams(inputs.map((el) => [el.id, el.value]));
+  return location.origin + location.pathname + '#' + values.toString();
+}
+inputs.forEach((el) => el.addEventListener('input', render));
 document.querySelectorAll('.preset').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    revInput.value = btn.dataset.rev;
-    rampInput.value = btn.dataset.ramp;
-    appsInput.value = btn.dataset.apps;
-    document.querySelectorAll('.preset').forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-    render();
-  });
+  btn.addEventListener('click', () => setScenario(new URLSearchParams(btn.dataset)));
 });
-render();
+document.getElementById('copy').addEventListener('click', async () => {
+  const url = shareUrl();
+  const status = document.getElementById('copied');
+  const manual = document.getElementById('manual');
+  try {
+    await navigator.clipboard.writeText(url);
+    if (url !== shareUrl()) return;
+    manual.hidden = true;
+    status.textContent = 'Link copied with the amounts shown above.';
+  } catch {
+    if (url !== shareUrl()) return;
+    status.textContent = 'Select and copy this link to share your scenario.';
+    manual.value = url;
+    manual.hidden = false;
+    manual.select();
+  }
+});
+window.addEventListener('hashchange', readScenario);
+readScenario();
 </script>
 </body>
 </html>
