@@ -1,6 +1,6 @@
-# 2027 AI App Builders, Coding Agents & Website Builders Benchmark Dataset (41 Verified Tools)
+# 2027 AI App Builders, Coding Agents & Website Builders Benchmark Dataset (43 Verified Tools)
 
-Daily-verified pricing, credit limits, hosting, database, Stripe billing, custom-domain email, and export facts across **41 AI app builders, coding agents, and website builders** (latest verified **2026-12-29**).
+Daily-verified pricing, credit limits, hosting, database, Stripe billing, custom-domain email, and export facts across **43 AI app builders, coding agents, and website builders** (latest verified **2026-12-30**, including **Cline** ahead of its Jan 15, 2027 ClinePass sunset and **Google Antigravity**).
 
 Maintained by [Founden](https://founden.ai) (O-mega Enterprise, Inc.) under **CC BY 4.0**. Every competitor cell is read directly from that vendor's own public pricing or documentation page with its source URL and verbatim quote included in `data/ai-builders-2027.csv`, `data/ai-builders-2027.json`, and `data/comparisons-41.json`.
 
@@ -18,9 +18,9 @@ Maintained by [Founden](https://founden.ai) (O-mega Enterprise, Inc.) under **CC
 
 - **Claude Code Design Skills Tested Side by Side (16 live HTML pages + blind rankings):** [founden-bot.github.io/ai-app-builder-benchmarks-2027/claude-code-design-skills/](https://founden-bot.github.io/ai-app-builder-benchmarks-2027/claude-code-design-skills/) | [Full guide](https://founden.ai/articles/claude-code-design-skills-on-github-7-tested-2026) | [Source & data](claude-code-design-skills/README.md)
 
-- **Interactive 41-builder explorer (GitHub Pages):** [https://founden-bot.github.io/ai-app-builder-benchmarks-2027/](https://founden-bot.github.io/ai-app-builder-benchmarks-2027/)
+- **Interactive 43-builder explorer (GitHub Pages):** [https://founden-bot.github.io/ai-app-builder-benchmarks-2027/](https://founden-bot.github.io/ai-app-builder-benchmarks-2027/)
 - **Autonomous Company Blueprint & Cost-to-Run Estimator (zero login):** [founden.ai/blueprint](https://founden.ai/blueprint) ([Markdown](https://founden.ai/blueprint.md))
-- **All 41 side-by-side comparisons:** [founden.ai/compare](https://founden.ai/compare) ([Markdown](https://founden.ai/compare.md))
+- **All 43 side-by-side comparisons:** [founden.ai/compare](https://founden.ai/compare) ([Markdown](https://founden.ai/compare.md))
 - **Start a company free preview (zero login):** [founden.ai/founden/start](https://founden.ai/founden/start)
 - **Live daily-updated table & CSV:** [founden.ai/data/ai-builders](https://founden.ai/data/ai-builders) | [CSV download](https://founden.ai/data/download/ai-builders)
 - **Structured JSON product & comparison feed:** [founden.ai/facts.json](https://founden.ai/facts.json)
@@ -28,14 +28,14 @@ Maintained by [Founden](https://founden.ai) (O-mega Enterprise, Inc.) under **CC
 
 ## Founden Baseline (Live SSOT)
 
-- **[Try your own app idea](https://founden.ai/founden/start?utm_source=github&utm_medium=benchmarks&utm_campaign=firstcustomer30)**. Pay when you earn has a $0 monthly fee plus 10% of what your companies receive after refunds. It requires a card and keeps the Founden badge. Eligible new accounts get 500 cloud credits once. You can use your own AI plan on Mac or buy 1,000 cloud credits for $19. For new subscribers, Pro is $9 for the first month and then $29 monthly, or $278 for a year. Max costs $99 per month or $950 per year. Team costs $249 per month or $2,390 per year. [Compare billing options and switching terms](https://founden.ai/plans?interval=share&utm_source=github&utm_medium=benchmarks&utm_campaign=firstcustomer30).
+- **[Try your own app idea](https://founden.ai/founden/start?utm_source=github&utm_medium=benchmarks&utm_campaign=firstcustomer30)** or **[Start with $19 once (1,000 cloud credits, no subscription)](https://founden.ai/plans?interval=once&utm_source=github&utm_medium=benchmarks&utm_campaign=firstcustomer30)**. On Apple Silicon Mac, **Founden Desktop** offers **Pay only when you earn ($0/mo + 10% of revenue after refunds)** using your own Claude, ChatGPT/Codex, or Google AI plan with **unlimited desktop credits** while your Mac is on (card required, $0 due today, Founden badge removes automatically on first revenue, 3-month no-revenue cutoff). For browser cloud builds with no subscription, buy **1,000 cloud credits for $19 once** (valid 12 months, live hosting included). Monthly plans start at Pro ($9 first month, then $29/mo or $278/yr), Max ($99/mo or $950/yr), and Team ($249/mo or $2,390/yr). [Compare all plans](https://founden.ai/plans?utm_source=github&utm_medium=benchmarks&utm_campaign=firstcustomer30) | [Founden Desktop](https://founden.ai/desktop).
 - **Included in every company:** Server-rendered SEO website, customer web app with sign-in, PostgreSQL database, Stripe checkout (0% Founden fee on your own Stripe account, 2% on built-in payments), custom-domain company email, back-office analytics, and an opt-in scheduled autonomous improvement loop.
 - **Bring your own AI plan (Founden for Mac):** Run Claude Code, Codex, or Antigravity locally on your own Claude, ChatGPT, or Gemini plan while Founden handles auth, Postgres, Stripe, custom-domain email, and live hosting ([founden.ai/desktop](https://founden.ai/desktop?utm_source=github&utm_medium=readme&utm_campaign=ai-app-builder-benchmarks-2027)). Install via Homebrew:
   ```bash
   brew tap founden-bot/tap && brew install --cask founden
   ```
 
-## All 41 Verified Builders (Verified 2026-12-25)
+## All 43 Verified Builders (Verified 2026-12-30)
 
 | Builder / Tool | Category | Free Tier | First Paid Plan | Primary Source | Comparison |
 | --- | --- | --- | --- | --- | --- |
@@ -72,6 +72,8 @@ Maintained by [Founden](https://founden.ai) (O-mega Enterprise, Inc.) under **CC
 | [**Dubsado**](https://founden.ai/compare/dubsado-vs-founden) | Client booking & practice platform | No permanent free plan; 21-day free trial of Premier | $335/yr (~$28/mo billed yearly; Starter, 1 lead capture form, no scheduling) | [Dubsado](https://www.dubsado.com/pricing) | [HTML](https://founden.ai/compare/dubsado-vs-founden), [MD](https://founden.ai/compare/dubsado-vs-founden.md) |
 | [**Acuity Scheduling**](https://founden.ai/compare/acuity-scheduling-vs-founden) | Scheduling & client booking tool | No free plan; 7-day free trial | $16/mo billed annually ($20/mo monthly; Starter, 1 calendar) | [Acuity Scheduling](https://www.acuityscheduling.com/pricing) | [HTML](https://founden.ai/compare/acuity-scheduling-vs-founden), [MD](https://founden.ai/compare/acuity-scheduling-vs-founden.md) |
 | [**GitHub Copilot**](https://founden.ai/compare/github-copilot-vs-founden) | AI coding assistant | 2,000 inline suggestions a month | $10 per month (Pro) | [GitHub](https://github.com/features/copilot/plans) | [HTML](https://founden.ai/compare/github-copilot-vs-founden), [MD](https://founden.ai/compare/github-copilot-vs-founden.md) |
+| [**Cline**](https://founden.ai/compare/cline-vs-founden) | AI coding agent (joined Replit; ClinePass ends Jan 15, 2027) | Open-source IDE extension (BYOK API keys) | ClinePass credits end Jan 15, 2027 | [Cline](https://cline.bot) | [HTML](https://founden.ai/compare/cline-vs-founden), [MD](https://founden.ai/compare/cline-vs-founden.md) |
+| [**Google Antigravity**](https://founden.ai/compare/antigravity-vs-founden) | Agentic IDE / coding agent (Google AI) | Included in Google AI plans (also runs inside Founden Desktop on Mac) | Google AI Pro/Ultra subscription | [Google](https://antigravity.google) | [HTML](https://founden.ai/compare/antigravity-vs-founden), [MD](https://founden.ai/compare/antigravity-vs-founden.md) |
 | [**Hostinger**](https://founden.ai/compare/hostinger-vs-founden) | AI website builder | See comparison page | See comparison page | [Hostinger](https://www.hostinger.com/support/11136677-hostinger-ai-builder-agentic-mode-ai-credits/) | [HTML](https://founden.ai/compare/hostinger-vs-founden), [MD](https://founden.ai/compare/hostinger-vs-founden.md) |
 | [**FlutterFlow**](https://founden.ai/compare/flutterflow-vs-founden) | Visual app builder | See comparison page | See comparison page | [FlutterFlow](https://founden.ai/compare/flutterflow-vs-founden) | [HTML](https://founden.ai/compare/flutterflow-vs-founden), [MD](https://founden.ai/compare/flutterflow-vs-founden.md) |
 | [**Builder.io**](https://founden.ai/compare/builder-io-vs-founden) | Visual CMS and AI builder | See comparison page | $24 per user per month (Pro) | [Builder.io](https://www.builder.io/m/pricing) | [HTML](https://founden.ai/compare/builder-io-vs-founden), [MD](https://founden.ai/compare/builder-io-vs-founden.md) |
@@ -117,7 +119,7 @@ Free to reuse, quote, and build on under [CC BY 4.0](LICENSE) with attribution t
 - **LobeHub MCP Marketplace:** https://lobehub.com/mcp/founden (`https://founden.ai/v1/founden/mcp`, keyless)
 - **ClawHub Skills:** https://clawhub.ai/founden-bot/founden-company-blueprint | https://clawhub.ai/founden-bot/founden-prototype-to-production | https://clawhub.ai/founden-bot/founden-ai-builder-comparison
 - **Context7 AI-Coding-Agent Indexes:** https://context7.com/founden-bot/ai-app-builder-benchmarks-2027 | https://context7.com/founden-bot/founden-claude-plugin | https://context7.com/founden-bot/homebrew-tap
-- **Founden Engineering (Hashnode):** [2027 41-Builder & Claude Code Design Skills Benchmark](https://founden.hashnode.dev/we-benchmarked-41-ai-app-builders-and-7-claude-code-design-skills-for-2027-open-cc-by-4-0-dataset) | [7-Point Prototype-to-Production Checklist](https://founden.hashnode.dev/the-7-point-prototype-to-production-checklist-for-vibe-coded-apps-lovable-bolt-new-replit-v0-rocket-new-anything)
+- **Founden Engineering (Hashnode):** [2027 41-Builder & Claude Code Design Skills Benchmark](https://founden.hashnode.dev/we-benchmarked-41-ai-app-builders-and-7-claude-code-design-skills-for-2027-open-cc-by-4-0-dataset) | [7-Point Prototype-to-Production Checklist](https://founden.hashnode.dev/the-7-point-prototype-to-production-checklist-for-vibe-coded-apps-lovable-bolt-new-replit-v0-rocket-new-anything) | [Cline Joining Replit: Jan 15, 2027 Alternatives](https://founden.hashnode.dev/cline-joining-replit-best-alternatives-before-clinepass-ends-january-15-2027)
 - **DevHunt Developer Launchpad:** https://devhunt.org/tool/founden
 
 
