@@ -347,7 +347,7 @@
       </div>
       <div class="fact">
         <strong>Building on the Mac or in the cloud</strong>
-        A card is required. Eligible new accounts get 500 cloud credits once. You can use your own AI plan on a Mac, buy 1,000 cloud credits for $19 or use the credits you get when you pay a share. Starter credits do not renew monthly.
+        Desktop-only inside Founden for Mac with your own Claude, Codex / ChatGPT, or Google AI subscription and unlimited desktop credits. A card is required ($0 due today). No free cloud starter credits; buy 1,000 cloud credits for $19 once anytime or earn cloud credits when you pay a share. If no shared revenue arrives within 3 months, a paid plan is required to keep building.
       </div>
       <div class="fact">
         <strong>When you can switch</strong>
@@ -355,7 +355,7 @@
       </div>
       <div class="fact">
         <strong>No double-charging on built-in payments</strong>
-        The 2% fee Founden's built-in payments already keep is subtracted from the 10% share. You get every Pro feature (hosting, Postgres, Stripe, custom domain, email, back office) with the Built with Founden badge kept on the site.
+        The 2% fee Founden's built-in payments already keep is subtracted from the 10% share. You get every Pro feature (hosting, Postgres, Stripe, custom domain, email, back office, and autonomous revenue operations). The Founden badge stays on your site only until your first revenue, then removes automatically.
       </div>
       <div class="fact">
         <strong>Moving off Rocket.new (Dec 31) or Anything (Jan 4)?</strong>
@@ -377,12 +377,12 @@ const rampInput = document.getElementById('ramp');
 const appsInput = document.getElementById('apps');
 const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
 
-const terms = {"monthly": 29, "first": 9, "annual": 278, "rate": 10, "starter": 500, "months": 12};
+const terms = {"monthly": 29, "first": 9, "annual": 278, "rate": 10, "starter": 0, "graceMonths": 3, "months": 12};
 const PLANS = [
   {
     id: 'founden-share',
     name: 'Founden Pay when you earn',
-    model: '$0/mo + 10% of revenue (500 starter credits if eligible)',
+    model: '$0/mo + 10% of revenue (Founden Desktop, unlimited desktop credits on your own AI plan)',
     includes: 'Site, customer app, Postgres, Stripe, custom domain, email, back office (unlimited companies)',
     cost: (yrRev) => yrRev * terms.rate / 100
   },
