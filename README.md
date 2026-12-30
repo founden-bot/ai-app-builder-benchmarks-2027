@@ -6,7 +6,7 @@ Maintained by [Founden](https://founden.ai) (O-mega Enterprise, Inc.) under **CC
 
 ## Live Interactive Tools & Machine-Readable Endpoints
 
-- **[AI App Builder Break-Even Calculator ($0/mo 10% revenue share vs monthly plans)](https://founden-bot.github.io/ai-app-builder-benchmarks-2027/revenue-share-calculator/)**. Slide your expected monthly revenue and pre-revenue months to compare Founden's $0/mo Pay when you earn plan (10% of revenue, 200 starter credits, $0 when nothing comes in) against Lovable, Bolt.new, Replit, v0, Base44, and Founden Pro.
+- **[AI App Builder Break-Even Calculator](https://founden-bot.github.io/ai-app-builder-benchmarks-2027/revenue-share-calculator/#rev=500&ramp=6&apps=1)**. What happens when you earn $500 a month for six months? Compare a share of receipts with annual and monthly fees, adjust the figures and share the scenario.
 
 - **[Claude Code website builder skill](https://founden-bot.github.io/ai-app-builder-benchmarks-2027/website-skill/)**. Download SKILL.md, try a working bike repair estimate and take the complete starter project with you. The skill and example code are MIT licensed.
 
@@ -28,7 +28,7 @@ Maintained by [Founden](https://founden.ai) (O-mega Enterprise, Inc.) under **CC
 
 ## Founden Baseline (Live SSOT)
 
-- **Self-serve plans ([founden.ai/plans](https://founden.ai/plans?utm_source=github&utm_medium=readme&utm_campaign=ai-app-builder-benchmarks-2027)):** The account and homepage preview are free. Start with **Pay when you earn** at **$0/mo + 10% of what your companies receive** (200 starter cloud credits for new accounts, $0 when nothing comes in; under $290/mo revenue this costs less than Pro), or **Pro** at $9 for your first month (1,000 credits), then $29/mo (2,000 credits) or $278/yr (Save 20%); **Max** at $99/mo (10,000 credits) or $950/yr; **Team** at $249/mo (30,000 credits) or $2,390/yr; or **Pay once** at $19 for 1,000 credits with no subscription. No plan caps how many companies you build or run.
+- **[Try your own app idea](https://founden.ai/founden/start?utm_source=github&utm_medium=benchmarks&utm_campaign=firstcustomer30)**. Pay when you earn has a $0 monthly fee plus 10% of what your companies receive after refunds. It requires a card and keeps the Founden badge. Eligible new accounts get 500 cloud credits once. You can use your own AI plan on Mac or buy 1,000 cloud credits for $19. For new subscribers, Pro is $9 for the first month and then $29 monthly, or $278 for a year. Max costs $99 per month or $950 per year. Team costs $249 per month or $2,390 per year. [Compare billing options and switching terms](https://founden.ai/plans?interval=share&utm_source=github&utm_medium=benchmarks&utm_campaign=firstcustomer30).
 - **Included in every company:** Server-rendered SEO website, customer web app with sign-in, PostgreSQL database, Stripe checkout (0% Founden fee on your own Stripe account, 2% on built-in payments), custom-domain company email, back-office analytics, and an opt-in scheduled autonomous improvement loop.
 - **Bring your own AI plan (Founden for Mac):** Run Claude Code, Codex, or Antigravity locally on your own Claude, ChatGPT, or Gemini plan while Founden handles auth, Postgres, Stripe, custom-domain email, and live hosting ([founden.ai/desktop](https://founden.ai/desktop?utm_source=github&utm_medium=readme&utm_campaign=ai-app-builder-benchmarks-2027)). Install via Homebrew:
   ```bash
