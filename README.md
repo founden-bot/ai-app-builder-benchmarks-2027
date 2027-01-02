@@ -4,6 +4,8 @@ Daily-verified pricing, credit limits, hosting, database, Stripe billing, custom
 
 Maintained by [Founden](https://founden.ai) (O-mega Enterprise, Inc.) under **CC BY 4.0**. Every competitor cell is read directly from that vendor's own public pricing or documentation page with its source URL and verbatim quote included in `data/ai-builders-2027.csv`, `data/ai-builders-2027.json`, and `data/comparisons-51.json`.
 
+**Interactive Worked Production Builds & January 2027 Comparison:** [founden-bot.github.io/ai-app-builder-benchmarks-2027/worked-builds/](https://founden-bot.github.io/ai-app-builder-benchmarks-2027/worked-builds/) ([Markdown](data/worked-builds-jan-2027.md))
+
 ## January 2027 Switching & Sunset Deadlines
 
 - **Anything (Create.xyz) hosting ends January 4, 2027:** Editor shut down Dec 11, 2026; hosted apps go offline Jan 4, 2027; data deleted after March 4, 2027. [Migration comparison & export check](https://founden.ai/compare/anything-vs-founden) | [Step-by-step guide](https://founden.ai/articles/anything-is-shutting-down-move-your-app-by-jan-4-2027)
