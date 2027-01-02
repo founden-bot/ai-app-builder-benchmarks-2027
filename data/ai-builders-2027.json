@@ -1,12 +1,53 @@
 {
   "dataset": "2027 AI App Builders, Coding Agents & Autonomous Company Builders Pricing and Stack Benchmarks",
   "license": "CC-BY-4.0",
-  "verified_on": "2026-12-25",
+  "verified_on": "2027-01-02",
   "canonical_source": "https://founden.ai/data/ai-builders",
   "live_csv": "https://founden.ai/data/download/ai-builders",
   "live_facts_json": "https://founden.ai/facts.json",
-  "total_builders": 39,
-  "total_facts": 238,
+  "total_comparisons": 51,
+  "total_builders_with_facts": 48,
+  "total_facts": 285,
+  "live_autonomous_revenue_proof": {
+    "not_simulated": true,
+    "ownership_disclosure": "These are real operating companies built and run by Founden's founder on Founden. Customer companies' revenue is never published without consent.",
+    "verification_method": "Read live from each company's own accounting books (Stripe, partner payouts, and affiliate networks) via GET /founden-showcase; zero hardcoded or estimated demo counters.",
+    "open_revenue_board_url": "https://founden.co",
+    "proof_page_url": "https://founden.ai/proof",
+    "proof_markdown_url": "https://founden.ai/proof.md",
+    "measured_at": "2027-01-02T07:56:42.894259+00:00",
+    "books_counted_at": "2027-01-02T07:45:25.390000+00:00",
+    "summary_sentence": "The companies Founden's founder runs on Founden have made $54,216 in autonomous revenue, with $3,785,881 projected.",
+    "autonomous_revenue_usd": 54216,
+    "projected_usd": 3785881,
+    "last_7_days_usd": 12336,
+    "featured_live_companies": [
+      {
+        "name": "AITraining.jobs",
+        "domain": "aitraining.jobs",
+        "url": "https://aitraining.jobs",
+        "kind": "AI training job board",
+        "autonomous_revenue_usd": 16215,
+        "projected_usd": 127170
+      },
+      {
+        "name": "GenMagic",
+        "domain": "genmagic.co",
+        "url": "https://genmagic.co",
+        "kind": "Every AI model, one studio",
+        "autonomous_revenue_usd": 9103,
+        "projected_usd": 2292652
+      },
+      {
+        "name": "Amsterdam Boats",
+        "domain": "amsterdamboats.co",
+        "url": "https://amsterdamboats.co",
+        "kind": "Boat rental comparison",
+        "autonomous_revenue_usd": 3478,
+        "projected_usd": 276359
+      }
+    ]
+  },
   "builders": {
     "Acuity Scheduling": {
       "free_tier": {
@@ -16,7 +57,7 @@
         "publisher": "Acuity Scheduling",
         "quote": "7-day trial, no credit card needed",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T17:38:12.886Z"
+        "re_read": "2027-01-01T15:03:39.583Z"
       },
       "next_price": {
         "value": "$27/mo billed annually ($34/mo monthly; Standard, up to 6 calendars; Premium $55-$69/mo to hide Acuity logo)",
@@ -25,7 +66,7 @@
         "publisher": "Acuity Scheduling",
         "quote": "Standard $27 / month $34 / month",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T17:38:13.214Z"
+        "re_read": "2027-01-01T15:03:39.961Z"
       },
       "payments": {
         "value": "Stripe, Square, PayPal, or Venmo payments and deposits (scheduling only; separate website needed)",
@@ -34,7 +75,7 @@
         "publisher": "Acuity Scheduling",
         "quote": "Payments via Stripe, Square, PayPal, Venmo",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T17:38:13.403Z"
+        "re_read": "2027-01-01T15:03:40.145Z"
       },
       "starting_price": {
         "value": "$16/mo billed annually ($20/mo monthly; Starter, 1 calendar)",
@@ -43,27 +84,7 @@
         "publisher": "Acuity Scheduling",
         "quote": "Starter $16 / month $20 / month",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T17:38:13.052Z"
-      }
-    },
-    "Amazon Kiro": {
-      "free_tier": {
-        "value": "50 credits",
-        "statement": "Amazon Kiro has a perpetual Free tier that includes 50 credits.",
-        "source_url": "https://kiro.dev/pricing/",
-        "publisher": "Amazon Web Services",
-        "quote": "New users can start with the perpetual Kiro Free tier, which includes 50 credits.",
-        "verified": "2026-10-29",
-        "re_read": "2026-12-25T15:03:13.313Z"
-      },
-      "starting_price": {
-        "value": "$20 per month (Pro)",
-        "statement": "Amazon Kiro's cheapest paid plan is Pro at $20 per month.",
-        "source_url": "https://kiro.dev/pricing/",
-        "publisher": "Amazon Web Services",
-        "quote": "You can upgrade to paid tiers ranging from Pro ($20/month)",
-        "verified": "2026-10-29",
-        "re_read": "2026-12-25T15:03:13.473Z"
+        "re_read": "2027-01-01T15:03:39.775Z"
       }
     },
     "Anything": {
@@ -74,7 +95,7 @@
         "publisher": "Anything",
         "quote": "go to anything.com/migrate while logged in, and export your projects",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:50:57.603Z"
+        "re_read": "2027-01-01T15:03:32.593Z"
       },
       "free_tier": {
         "value": "New signups closed; editor shut down Dec 11, 2026",
@@ -83,7 +104,7 @@
         "publisher": "Anything",
         "quote": "New signups are closed, the editor turns off Dec 11, and hosting ends Jan 4.",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:50:57.276Z"
+        "re_read": "2027-01-01T15:03:31.105Z"
       },
       "hosting": {
         "value": "Hosting ends January 4, 2027 (projects deleted after March 4)",
@@ -92,7 +113,7 @@
         "publisher": "Anything",
         "quote": "Export your projects by March 4 , or they're permanently deleted.",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:50:57.436Z"
+        "re_read": "2027-01-01T15:03:31.325Z"
       }
     },
     "Base44": {
@@ -103,7 +124,7 @@
         "publisher": "Base44",
         "quote": "Github integration",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:46.918Z"
+        "re_read": "2027-01-01T15:00:57.525Z"
       },
       "custom_domain": {
         "value": "From the Starter plan",
@@ -112,7 +133,7 @@
         "publisher": "Base44",
         "quote": "Connect a domain",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:47.093Z"
+        "re_read": "2027-01-01T15:00:57.719Z"
       },
       "database": {
         "value": "Built in on every plan",
@@ -121,7 +142,7 @@
         "publisher": "Base44",
         "quote": "Integrated backend and database system",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:47.342Z"
+        "re_read": "2027-01-01T15:00:57.907Z"
       },
       "email": {
         "value": "Built in, no setup or keys",
@@ -130,7 +151,7 @@
         "publisher": "Base44",
         "quote": "Base44\u2019s built-in SendEmail integration comes preinstalled in every app and needs no extra setup or API keys.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:47.510Z"
+        "re_read": "2027-01-01T15:00:56.532Z"
       },
       "free_tier": {
         "value": "25 message credits a month, up to 5 apps",
@@ -139,7 +160,7 @@
         "publisher": "Base44",
         "quote": "See what you can build. $ 0 25 message credits /mo",
         "verified": "2026-10-29",
-        "re_read": "2026-12-25T15:02:47.873Z"
+        "re_read": "2027-01-01T15:00:58.479Z"
       },
       "hosting": {
         "value": "Included",
@@ -148,7 +169,7 @@
         "publisher": "Base44",
         "quote": "publish to the web",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:47.512Z"
+        "re_read": "2027-01-01T15:00:58.103Z"
       },
       "next_price": {
         "value": "$40 per month (Builder, billed annually)",
@@ -157,7 +178,7 @@
         "publisher": "Base44",
         "quote": "$ 40 /mo Billed annually",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:47.676Z"
+        "re_read": "2027-01-01T15:00:58.293Z"
       },
       "over_limit": {
         "value": "Features pause until your credits renew",
@@ -166,7 +187,7 @@
         "publisher": "Base44",
         "quote": "When you run out of one kind of credit, anything that uses it pauses until your credits reset or you get more.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:47.923Z"
+        "re_read": "2027-01-01T15:00:56.955Z"
       },
       "pay_once": {
         "value": "No, top-ups are no longer sold",
@@ -175,7 +196,7 @@
         "publisher": "Base44",
         "quote": "You can no longer buy credit top-ups. If you bought top-up credits before, they stay in your workspace and you can keep using them until they run out or expire.",
         "verified": "2026-12-23",
-        "re_read": "2026-12-25T15:02:49.010Z"
+        "re_read": "2027-01-01T15:00:58.078Z"
       },
       "payments": {
         "value": "Stripe, PayPal or Base44 Payments",
@@ -184,7 +205,7 @@
         "publisher": "Base44",
         "quote": "Sell in your app with Stripe, PayPal or Base44 Payments powered by Wix.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:48.190Z"
+        "re_read": "2027-01-01T15:00:57.388Z"
       },
       "starting_price": {
         "value": "$16 per month (Starter, billed annually)",
@@ -193,7 +214,7 @@
         "publisher": "Base44",
         "quote": "$ 16 /mo Billed annually",
         "verified": "2026-10-29",
-        "re_read": "2026-12-25T15:02:48.040Z"
+        "re_read": "2027-01-01T15:00:58.670Z"
       }
     },
     "Bolt.new": {
@@ -204,7 +225,7 @@
         "publisher": "Bolt",
         "quote": "you can download your project as a zip file to work on it outside of Bolt",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:47.237Z"
+        "re_read": "2027-01-01T15:00:53.761Z"
       },
       "credit_life": {
         "value": "Never expire",
@@ -213,7 +234,7 @@
         "publisher": "Bolt.new",
         "quote": "Any tokens purchased as a reload do not expire.",
         "verified": "2026-12-23",
-        "re_read": "2026-12-25T15:02:51.537Z"
+        "re_read": "2027-01-01T15:00:57.611Z"
       },
       "custom_domain": {
         "value": "On paid plans",
@@ -222,7 +243,7 @@
         "publisher": "Bolt",
         "quote": "Custom domains are only available on paid plans",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:47.535Z"
+        "re_read": "2027-01-01T15:00:54.095Z"
       },
       "database": {
         "value": "Built in on every plan",
@@ -231,7 +252,7 @@
         "publisher": "Bolt",
         "quote": "Bolt Database is the built-in database available on every Bolt plan.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:47.913Z"
+        "re_read": "2027-01-01T15:00:54.359Z"
       },
       "email": {
         "value": "Through your own Resend account",
@@ -240,7 +261,7 @@
         "publisher": "Bolt",
         "quote": "you still need to add your own Resend API key so Resend can send emails on your behalf",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:48.209Z"
+        "re_read": "2027-01-01T15:00:54.658Z"
       },
       "free_tier": {
         "value": "1M tokens a month, up to 300K a day",
@@ -249,7 +270,7 @@
         "publisher": "Bolt",
         "quote": "you can use up to 300K tokens a day and up to 1 million tokens a month",
         "verified": "2026-12-19",
-        "re_read": "2026-12-25T15:02:49.748Z"
+        "re_read": "2027-01-01T15:00:55.855Z"
       },
       "hosting": {
         "value": "Included, 10 GB bandwidth on the free plan",
@@ -258,7 +279,7 @@
         "publisher": "Bolt",
         "quote": "Up to 10 GB bandwidth + 333,333 requests per month",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:49.023Z"
+        "re_read": "2027-01-01T15:00:54.943Z"
       },
       "over_limit": {
         "value": "Buy a token reload, on some Pro plans",
@@ -267,7 +288,7 @@
         "publisher": "Bolt",
         "quote": "you can buy additional tokens as a reload",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:49.314Z"
+        "re_read": "2027-01-01T15:00:55.337Z"
       },
       "pay_once": {
         "value": "No, token reloads need a Pro plan",
@@ -276,7 +297,7 @@
         "publisher": "Bolt.new",
         "quote": "If you\u2019re subscribed to the highest individual monthly Pro plan or to any annual Pro plan, you can buy additional tokens as a reload.",
         "verified": "2026-12-23",
-        "re_read": "2026-12-25T15:02:51.333Z"
+        "re_read": "2027-01-01T15:00:57.424Z"
       },
       "payments": {
         "value": "Stripe, built in",
@@ -285,7 +306,7 @@
         "publisher": "Bolt",
         "quote": "Built-in support for one-time payments and subscriptions",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:49.581Z"
+        "re_read": "2027-01-01T15:00:55.666Z"
       },
       "starting_price": {
         "value": "$25 per month (Pro, billed monthly)",
@@ -294,7 +315,7 @@
         "publisher": "Bolt",
         "quote": "the $25 Pro 10M monthly plan",
         "verified": "2026-12-19",
-        "re_read": "2026-12-25T15:02:50.074Z"
+        "re_read": "2027-01-01T15:00:56.205Z"
       }
     },
     "Bubble": {
@@ -305,7 +326,7 @@
         "publisher": "Bubble",
         "quote": "you can export your app with the Bubble MCP, which lets an AI agent like Claude Code or Codex rebuild it in code you own and host",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:47.267Z"
+        "re_read": "2027-01-01T15:00:54.293Z"
       },
       "credit_life": {
         "value": "Expire after six months",
@@ -314,7 +335,7 @@
         "publisher": "Bubble",
         "quote": "Expire six months after the date of purchase",
         "verified": "2026-12-23",
-        "re_read": "2026-12-25T15:03:37.860Z"
+        "re_read": "2027-01-01T15:02:33.232Z"
       },
       "custom_domain": {
         "value": "On paid web plans",
@@ -323,7 +344,7 @@
         "publisher": "Bubble",
         "quote": "A Web plan gets you a live site on a custom domain",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:47.511Z"
+        "re_read": "2027-01-01T15:00:54.477Z"
       },
       "database": {
         "value": "Built in on every plan",
@@ -332,7 +353,7 @@
         "publisher": "Bubble",
         "quote": "Bubble includes a built-in database on every plan",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:47.674Z"
+        "re_read": "2027-01-01T15:00:54.667Z"
       },
       "email": {
         "value": "An outside provider, paid separately",
@@ -341,16 +362,7 @@
         "publisher": "Bubble",
         "quote": "pay separately for outside services your app talks to, like a payment processor or an email provider",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:47.873Z"
-      },
-      "free_tier": {
-        "value": "$0 per month, 500 AI credits per month, development version only (no live site)",
-        "statement": "Bubble's Free plan costs $0 per month and includes 500 AI credits per month and a development version of the app, while the live website and custom domain start on the Starter plan.",
-        "source_url": "https://bubble.io/pricing",
-        "publisher": "Bubble",
-        "quote": "Free Best for projects under construction $ 0 / month Get started 500 AI credits/mo",
-        "verified": "2026-10-29",
-        "re_read": "2026-12-25T15:02:50.082Z"
+        "re_read": "2027-01-01T15:00:54.872Z"
       },
       "hosting": {
         "value": "On paid plans",
@@ -359,7 +371,7 @@
         "publisher": "Bubble",
         "quote": "Paid plans add a live version of your app",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:48.038Z"
+        "re_read": "2027-01-01T15:00:55.094Z"
       },
       "next_price": {
         "value": "$134 per month, or $119 billed annually (Growth)",
@@ -368,7 +380,7 @@
         "publisher": "Bubble",
         "quote": "$119 annual / $134 monthly",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:48.197Z"
+        "re_read": "2027-01-01T15:00:55.304Z"
       },
       "over_limit": {
         "value": "Charged per 1,000 extra workload units",
@@ -377,7 +389,7 @@
         "publisher": "Bubble",
         "quote": "we charge flexible overages per 1,000 extra units",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:48.736Z"
+        "re_read": "2027-01-01T15:00:55.495Z"
       },
       "pay_once": {
         "value": "No, extra credits need a paid plan",
@@ -386,7 +398,7 @@
         "publisher": "Bubble",
         "quote": "on any paid plan you can buy additional credits if you need more",
         "verified": "2026-12-23",
-        "re_read": "2026-12-25T15:03:37.597Z"
+        "re_read": "2027-01-01T15:02:33.039Z"
       },
       "payments": {
         "value": "An outside processor, paid separately",
@@ -395,16 +407,7 @@
         "publisher": "Bubble",
         "quote": "pay separately for outside services your app talks to, like a payment processor or an email provider",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:48.918Z"
-      },
-      "starting_price": {
-        "value": "$32 per month (Starter, web plan, billed annually)",
-        "statement": "Bubble's cheapest paid plan is Starter, for projects ready to launch, at $32 per month billed annually.",
-        "source_url": "https://bubble.io/pricing",
-        "publisher": "Bubble",
-        "quote": "Starter Best for projects ready to launch $ 32 / month Billed annually",
-        "verified": "2026-10-29",
-        "re_read": "2026-12-25T15:02:50.256Z"
+        "re_read": "2027-01-01T15:00:55.688Z"
       }
     },
     "Builder.io": {
@@ -415,7 +418,7 @@
         "publisher": "Builder.io",
         "quote": "Pro For individuals and small teams shipping projects $ 24 per user/mo",
         "verified": "2026-11-29",
-        "re_read": "2026-12-25T15:02:59.613Z"
+        "re_read": "2027-01-01T15:01:21.525Z"
       }
     },
     "Calendly": {
@@ -426,7 +429,7 @@
         "publisher": "Calendly",
         "quote": "Free Always free Get started Includes: Scheduling One event type One calendar connection",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T17:38:09.424Z"
+        "re_read": "2027-01-01T15:03:38.019Z"
       },
       "next_price": {
         "value": "$16 per seat/month billed yearly ($20/seat/mo monthly; Teams)",
@@ -435,7 +438,7 @@
         "publisher": "Calendly",
         "quote": "Teams Add Notetaker $16 /seat/mo",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T17:38:09.752Z"
+        "re_read": "2027-01-01T15:03:38.396Z"
       },
       "payments": {
         "value": "Stripe and PayPal payments on Standard and above (scheduling only; separate website needed)",
@@ -444,7 +447,7 @@
         "publisher": "Calendly",
         "quote": "Payments Connect Stripe, PayPal",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T17:38:09.915Z"
+        "re_read": "2027-01-01T15:03:38.578Z"
       },
       "starting_price": {
         "value": "$10 per seat/month billed yearly ($12/seat/mo monthly; Standard)",
@@ -453,7 +456,7 @@
         "publisher": "Calendly",
         "quote": "Standard Add Notetaker $10 /seat/mo",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T17:38:09.589Z"
+        "re_read": "2027-01-01T15:03:38.207Z"
       }
     },
     "Carrd": {
@@ -464,7 +467,7 @@
         "publisher": "Carrd",
         "quote": "Publish sites to any custom domains you own with full SSL support",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:46:14.994Z"
+        "re_read": "2027-01-01T15:03:26.176Z"
       },
       "free_tier": {
         "value": "Free plan (up to 3 one-page sites on carrd.co with Carrd branding)",
@@ -473,7 +476,7 @@
         "publisher": "Carrd",
         "quote": "Build up to three sites per account and use all of Carrd's core features - for free!",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:46:14.408Z"
+        "re_read": "2027-01-01T15:03:25.411Z"
       },
       "hosting": {
         "value": "Static one-page hosting included (no database or multi-page backend)",
@@ -482,7 +485,7 @@
         "publisher": "Carrd",
         "quote": "Simple, free, fully responsive one-page sites for pretty much anything",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:46:15.698Z"
+        "re_read": "2027-01-01T15:03:27.029Z"
       },
       "next_price": {
         "value": "$19 per year (Pro Standard, 10 sites + custom domains; Pro Plus $49/yr)",
@@ -491,7 +494,7 @@
         "publisher": "Carrd",
         "quote": "Pro Standard $ 19 / year 10 Sites Custom Domain URLs No Branding",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:46:14.833Z"
+        "re_read": "2027-01-01T15:03:25.964Z"
       },
       "payments": {
         "value": "Third-party embeds (Stripe, PayPal, Gumroad) from Pro Standard",
@@ -500,7 +503,7 @@
         "publisher": "Carrd",
         "quote": "Embed your own custom code and widgets from third-party services like Stripe , PayPal , Gumroad",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:46:15.531Z"
+        "re_read": "2027-01-01T15:03:26.845Z"
       },
       "starting_price": {
         "value": "$9 per year (Pro Lite; Pro Standard $19/yr for custom domains)",
@@ -509,7 +512,7 @@
         "publisher": "Carrd",
         "quote": "Pro Lite $ 9 / year 3 Sites Premium URLs No Branding",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:46:14.674Z"
+        "re_read": "2027-01-01T15:03:25.779Z"
       }
     },
     "Claude Code": {
@@ -520,7 +523,7 @@
         "publisher": "Anthropic",
         "quote": "Scheduled tasks execute on Anthropic-managed cloud infrastructure",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:47.776Z"
+        "re_read": "2027-01-01T15:00:58.531Z"
       },
       "code_access": {
         "value": "Works in your own codebase",
@@ -529,7 +532,7 @@
         "publisher": "Anthropic",
         "quote": "reads your codebase, edits files, runs commands, and integrates with your development tools",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:48.100Z"
+        "re_read": "2027-01-01T15:00:59.008Z"
       },
       "free_tier": {
         "value": "None (Claude Code is not on the Free plan)",
@@ -538,7 +541,7 @@
         "publisher": "Anthropic",
         "quote": "Claude Code No Yes Yes Yes",
         "verified": "2026-12-14",
-        "re_read": "2026-12-25T15:02:49.440Z"
+        "re_read": "2027-01-01T15:01:06.189Z"
       },
       "max_api_credits": {
         "value": "$100 a month in API credits (Max)",
@@ -547,7 +550,7 @@
         "publisher": "Anthropic",
         "quote": "$100 a month in API credits to build on the Claude Platform",
         "verified": "2026-11-20",
-        "re_read": "2026-12-25T15:02:49.609Z"
+        "re_read": "2027-01-01T15:01:06.381Z"
       },
       "max_price": {
         "value": "$100 per month (Max, 5x Pro usage)",
@@ -556,7 +559,7 @@
         "publisher": "Anthropic",
         "quote": "Max For all-day work $100 Per month",
         "verified": "2026-11-17",
-        "re_read": "2026-12-25T15:02:49.775Z"
+        "re_read": "2027-01-01T15:01:06.627Z"
       },
       "next_price": {
         "value": "$100 per month (Max)",
@@ -565,7 +568,7 @@
         "publisher": "Anthropic",
         "quote": "Max For all-day work $100 Per month",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:49.068Z"
+        "re_read": "2027-01-01T15:01:05.762Z"
       },
       "over_limit": {
         "value": "Wait, or pay for usage at API rates",
@@ -574,7 +577,7 @@
         "publisher": "Anthropic",
         "quote": "turn on usage credits to keep working at standard API rates",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:49.228Z"
+        "re_read": "2027-01-01T15:01:05.968Z"
       },
       "runs_on": {
         "value": "Terminal, IDE, desktop app and web",
@@ -583,7 +586,7 @@
         "publisher": "Anthropic",
         "quote": "Claude Code runs on several surfaces: the terminal, IDE extensions, a desktop app, and the web.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:48.261Z"
+        "re_read": "2027-01-01T15:00:59.212Z"
       },
       "starting_price": {
         "value": "$20 per month (Pro)",
@@ -592,7 +595,7 @@
         "publisher": "Anthropic",
         "quote": "$20 if billed monthly.",
         "verified": "2026-10-29",
-        "re_read": "2026-12-25T15:02:50.312Z"
+        "re_read": "2027-01-01T15:01:06.820Z"
       },
       "ultra_api_credits": {
         "value": "$200 a month in API credits (Ultra)",
@@ -601,7 +604,7 @@
         "publisher": "Anthropic",
         "quote": "$200 a month in API credits, up from $100 on Max",
         "verified": "2026-11-20",
-        "re_read": "2026-12-25T15:02:50.496Z"
+        "re_read": "2027-01-01T15:01:07.009Z"
       },
       "ultra_price": {
         "value": "$200 per month (Ultra, 10x Pro weekly usage)",
@@ -610,7 +613,231 @@
         "publisher": "Anthropic",
         "quote": "Ultra For your longest tasks $200 Per month",
         "verified": "2026-11-17",
-        "re_read": "2026-12-25T15:02:50.659Z"
+        "re_read": "2027-01-01T15:01:07.203Z"
+      }
+    },
+    "Claude Code Desktop": {
+      "background": {
+        "value": "Scheduled tasks in Anthropic's cloud",
+        "statement": "Claude Code scheduled tasks run without you on Anthropic-managed cloud infrastructure, so they keep working when your laptop is closed.",
+        "source_url": "https://code.claude.com/docs/en/routines",
+        "publisher": "Anthropic",
+        "quote": "Scheduled tasks execute on Anthropic-managed cloud infrastructure",
+        "verified": "2026-12-22",
+        "re_read": "2027-01-01T15:00:58.531Z"
+      },
+      "code_access": {
+        "value": "Works in your own codebase",
+        "statement": "Claude Code reads and edits the code in your own codebase and runs commands there.",
+        "source_url": "https://code.claude.com/docs/en/overview",
+        "publisher": "Anthropic",
+        "quote": "reads your codebase, edits files, runs commands, and integrates with your development tools",
+        "verified": "2026-12-22",
+        "re_read": "2027-01-01T15:00:59.008Z"
+      },
+      "free_tier": {
+        "value": "None (Claude Code is not on the Free plan)",
+        "statement": "Claude Code is not included on Claude's Free plan; it starts with Pro.",
+        "source_url": "https://claude.com/pricing",
+        "publisher": "Anthropic",
+        "quote": "Claude Code No Yes Yes Yes",
+        "verified": "2026-12-14",
+        "re_read": "2027-01-01T15:01:06.189Z"
+      },
+      "max_api_credits": {
+        "value": "$100 a month in API credits (Max)",
+        "statement": "Anthropic's Claude Max plan includes $100 a month in API credits to build on the Claude Platform.",
+        "source_url": "https://claude.com/pricing",
+        "publisher": "Anthropic",
+        "quote": "$100 a month in API credits to build on the Claude Platform",
+        "verified": "2026-11-20",
+        "re_read": "2027-01-01T15:01:06.381Z"
+      },
+      "max_price": {
+        "value": "$100 per month (Max, 5x Pro usage)",
+        "statement": "Anthropic's Claude Max plan costs $100 per month and gives 5x the usage of Pro every 5 hours and every week, with Claude Code included.",
+        "source_url": "https://claude.com/pricing",
+        "publisher": "Anthropic",
+        "quote": "Max For all-day work $100 Per month",
+        "verified": "2026-11-17",
+        "re_read": "2027-01-01T15:01:06.627Z"
+      },
+      "next_price": {
+        "value": "$100 per month (Max)",
+        "statement": "Anthropic's Claude Max plan, the next one up from Pro, costs $100 per month and includes Claude Code.",
+        "source_url": "https://claude.com/pricing",
+        "publisher": "Anthropic",
+        "quote": "Max For all-day work $100 Per month",
+        "verified": "2026-12-22",
+        "re_read": "2027-01-01T15:01:05.762Z"
+      },
+      "over_limit": {
+        "value": "Wait, or pay for usage at API rates",
+        "statement": "When a paid plan reaches its usage limit, Claude Code can keep working if you turn on usage credits, billed at standard API rates.",
+        "source_url": "https://claude.com/pricing",
+        "publisher": "Anthropic",
+        "quote": "turn on usage credits to keep working at standard API rates",
+        "verified": "2026-12-22",
+        "re_read": "2027-01-01T15:01:05.968Z"
+      },
+      "runs_on": {
+        "value": "Terminal, IDE, desktop app and web",
+        "statement": "Claude Code runs in the terminal, in IDE extensions, in a desktop app and on the web.",
+        "source_url": "https://code.claude.com/docs/en/overview",
+        "publisher": "Anthropic",
+        "quote": "Claude Code runs on several surfaces: the terminal, IDE extensions, a desktop app, and the web.",
+        "verified": "2026-12-22",
+        "re_read": "2027-01-01T15:00:59.212Z"
+      },
+      "starting_price": {
+        "value": "$20 per month (Pro)",
+        "statement": "Claude Code comes with Anthropic's Claude plans, and the cheapest plan that includes it is Pro at $20 per month billed monthly ($17 per month with an annual subscription).",
+        "source_url": "https://claude.com/pricing",
+        "publisher": "Anthropic",
+        "quote": "$20 if billed monthly.",
+        "verified": "2026-10-29",
+        "re_read": "2027-01-01T15:01:06.820Z"
+      },
+      "ultra_api_credits": {
+        "value": "$200 a month in API credits (Ultra)",
+        "statement": "Anthropic's Claude Ultra plan includes $200 a month in API credits, up from $100 on Max.",
+        "source_url": "https://claude.com/pricing",
+        "publisher": "Anthropic",
+        "quote": "$200 a month in API credits, up from $100 on Max",
+        "verified": "2026-11-20",
+        "re_read": "2027-01-01T15:01:07.009Z"
+      },
+      "ultra_price": {
+        "value": "$200 per month (Ultra, 10x Pro weekly usage)",
+        "statement": "Anthropic's Claude Ultra plan costs $200 per month and gives 10x the weekly usage of Pro, with no 5-hour limit for verified accounts, with Claude Code included.",
+        "source_url": "https://claude.com/pricing",
+        "publisher": "Anthropic",
+        "quote": "Ultra For your longest tasks $200 Per month",
+        "verified": "2026-11-17",
+        "re_read": "2027-01-01T15:01:07.203Z"
+      }
+    },
+    "Cline": {
+      "code_access": {
+        "value": "Local IDE repo (hosted user data deleted over 60 days)",
+        "statement": "Cline works on your local repository, while hosted Cline user data is deleted over the 60-day period following the Replit announcement.",
+        "source_url": "https://cline.bot/",
+        "publisher": "Cline",
+        "quote": "All user data will be deleted in accordance with the privacy notice over the 60 day period following the announcement",
+        "verified": "2026-12-30",
+        "re_read": "2027-01-01T15:01:44.897Z"
+      },
+      "free_tier": {
+        "value": "Open-source Apache 2.0 harness (local models or BYO API key)",
+        "statement": "Cline remains open source under Apache 2.0 for local models or your own API key, while hosted accounts closed Dec 16, 2026.",
+        "source_url": "https://cline.bot/",
+        "publisher": "Cline",
+        "quote": "Yes. Cline is Apache 2.0 licensed. The source code and documentation remain available on GitHub.",
+        "verified": "2026-12-30",
+        "re_read": "2027-01-01T15:01:44.652Z"
+      },
+      "over_limit": {
+        "value": "Transition to Replit (1 mo Replit Core coupon) or BYO API key",
+        "statement": "ClinePass users receive a 1-month Replit Core coupon; all hosted user data is deleted over the 60-day transition window.",
+        "source_url": "https://cline.bot/",
+        "publisher": "Cline",
+        "quote": "We will also provide 1 month free Replit Core coupon for ClinePass users to continue your agentic coding journey on Replit!",
+        "verified": "2026-12-30",
+        "re_read": "2027-01-01T15:01:44.250Z"
+      },
+      "starting_price": {
+        "value": "Closed Dec 16, 2026 (joining Replit; credits/ClinePass end Jan 15, 2027)",
+        "statement": "Cline closed new account signups on Dec 16, 2026 after joining Replit; existing Cline Credits and ClinePass end Jan 15, 2027.",
+        "source_url": "https://cline.bot/",
+        "publisher": "Cline",
+        "quote": "As of Dec 16, 2026, new account sign ups are closed. For users of Cline provider and ClinePass, your subscription will not auto-renew next month. Your existing Cline Credits and ClinePass subscriptions are still available to use in the next 30 days, until Jan 15, 2027.",
+        "verified": "2026-12-30",
+        "re_read": "2027-01-01T15:01:44.445Z"
+      }
+    },
+    "co.new": {
+      "email": {
+        "value": "Agent email inboxes & custom domain from Pro ($20/mo)",
+        "statement": "co.new includes agent email inboxes and custom email domains on Pro ($20/mo).",
+        "source_url": "https://co.new/pricing",
+        "publisher": "co.new",
+        "quote": "Agent email inboxes",
+        "verified": "2027-01-02",
+        "re_read": "2027-01-02T00:29:28Z"
+      },
+      "free_tier": {
+        "value": "$0 forever (1 published site, supported by ads)",
+        "statement": "co.new Free is $0 forever with 1 published site on a custom subdomain, supported by ads.",
+        "source_url": "https://co.new/pricing",
+        "publisher": "co.new",
+        "quote": "1 published site",
+        "verified": "2027-01-02",
+        "re_read": "2027-01-02T00:29:28Z"
+      },
+      "next_price": {
+        "value": "$60 per month (Plus, 3 published sites, no ads)",
+        "statement": "co.new Plus costs $60 per month with 15x weekly limits, 3 published sites, and no ads.",
+        "source_url": "https://co.new/pricing",
+        "publisher": "co.new",
+        "quote": "Plus $60 per month",
+        "verified": "2027-01-02",
+        "re_read": "2027-01-02T00:29:28Z"
+      },
+      "payments": {
+        "value": "Stripe payments and invoicing from Pro ($20/mo)",
+        "statement": "co.new includes Stripe payments and invoicing starting on its $20/month Pro plan.",
+        "source_url": "https://co.new/pricing",
+        "publisher": "co.new",
+        "quote": "Payments and invoicing",
+        "verified": "2027-01-02",
+        "re_read": "2027-01-02T00:29:28Z"
+      },
+      "starting_price": {
+        "value": "$20 per month (Pro, custom domain, Stripe, inbox)",
+        "statement": "co.new Pro costs $20 per month and includes custom site domains, Stripe payments and invoicing, agent email inboxes, and scheduled tasks.",
+        "source_url": "https://co.new/pricing",
+        "publisher": "co.new",
+        "quote": "Pro $20 per month",
+        "verified": "2027-01-02",
+        "re_read": "2027-01-02T00:29:28Z"
+      }
+    },
+    "Conductor": {
+      "code_access": {
+        "value": "Full local repository access in isolated Git worktrees",
+        "statement": "Each Conductor task gets its own isolated workspace, branch, files, terminal, diff, and pull-request review path.",
+        "source_url": "https://docs.conductor.build/",
+        "publisher": "Conductor Docs",
+        "quote": "Each task gets its own workspace, branch, files, terminal, diff, and review path",
+        "verified": "2027-01-02",
+        "re_read": "2027-01-02T05:52:55Z"
+      },
+      "free_tier": {
+        "value": "$0 app fee (bring your own AI coder subscriptions or API keys)",
+        "statement": "Conductor is currently free to use while you bring your own Claude Code, Codex, Cursor, OpenCode, Muse Code, or Antigravity subscriptions and keys.",
+        "source_url": "https://docs.conductor.build/faq",
+        "publisher": "Conductor Docs",
+        "quote": "making Conductor an amazing free tool",
+        "verified": "2027-01-02",
+        "re_read": "2027-01-02T05:52:55Z"
+      },
+      "runs_on": {
+        "value": "macOS desktop app and Conductor Cloud microVMs",
+        "statement": "Conductor runs Claude Code, Codex, Cursor, OpenCode, Muse Code, and Antigravity locally on macOS or in isolated Conductor Cloud microVMs.",
+        "source_url": "https://conductor.build/",
+        "publisher": "Conductor",
+        "quote": "Conductor Cloud runs on isolated microVMs",
+        "verified": "2027-01-02",
+        "re_read": "2027-01-02T05:52:55Z"
+      },
+      "starting_price": {
+        "value": "$0 app fee today; usage-based cloud compute pricing planned",
+        "statement": "Conductor charges no extra app or cloud workspace fee right now, with usage-based cloud compute pricing planned in the future.",
+        "source_url": "https://docs.conductor.build/cloud/faq",
+        "publisher": "Conductor Docs",
+        "quote": "we plan to introduce usage-based pricing for cloud compute in the future",
+        "verified": "2027-01-02",
+        "re_read": "2027-01-02T05:52:55Z"
       }
     },
     "Cursor": {
@@ -621,7 +848,7 @@
         "publisher": "xAI (Grok)",
         "quote": "they do not require your local machine to be connected to the internet",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:48.011Z"
+        "re_read": "2027-01-01T15:01:00.063Z"
       },
       "code_access": {
         "value": "Your own repository, cloned to the cloud",
@@ -630,7 +857,7 @@
         "publisher": "xAI (Grok)",
         "quote": "cloned repos, installed dependencies, secrets, startup commands, and network access",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:48.171Z"
+        "re_read": "2027-01-01T15:01:00.250Z"
       },
       "free_tier": {
         "value": "Limited agent requests and limited Chat requests",
@@ -639,7 +866,7 @@
         "publisher": "Grok (SpaceX)",
         "quote": "Free $ 0 /month Get started Limited AI usage AI features Limited Chat requests Limited Grok Build agent requests",
         "verified": "2026-12-01",
-        "re_read": "2026-12-25T15:02:32.945Z"
+        "re_read": "2027-01-01T15:00:29.729Z"
       },
       "hosting": {
         "value": "Code and app hosting, from Premium",
@@ -648,7 +875,7 @@
         "publisher": "xAI (Grok)",
         "quote": "Code & app hosting",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:32.177Z"
+        "re_read": "2027-01-01T15:00:28.786Z"
       },
       "next_price": {
         "value": "$30 per month (Premium)",
@@ -657,7 +884,7 @@
         "publisher": "xAI (Grok)",
         "quote": "Premium $ 30 /month Get Premium Everything in Plus, and: 4x more usage compared to Plus",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:32.343Z"
+        "re_read": "2027-01-01T15:00:28.989Z"
       },
       "over_limit": {
         "value": "Wait, upgrade, or use prepaid credit",
@@ -666,7 +893,7 @@
         "publisher": "xAI (Grok)",
         "quote": "keep working from your prepaid credit, wait for your weekly pool to reset, or upgrade to a higher plan",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:32.786Z"
+        "re_read": "2027-01-01T15:00:29.500Z"
       },
       "premium_price": {
         "value": "$30 per month (Premium)",
@@ -675,7 +902,7 @@
         "publisher": "Grok (SpaceX)",
         "quote": "Premium $ 30 /month Get Premium Everything in Plus, and: 4x more usage compared to Plus",
         "verified": "2026-12-01",
-        "re_read": "2026-12-25T15:02:33.108Z"
+        "re_read": "2027-01-01T15:00:29.927Z"
       },
       "runs_on": {
         "value": "Desktop app, terminal, Slack and GitHub",
@@ -684,7 +911,7 @@
         "publisher": "Cursor",
         "quote": "Cursor runs in your terminal, collaborates in Slack, and reviews PRs in GitHub.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:48.194Z"
+        "re_read": "2027-01-01T15:00:59.214Z"
       },
       "starting_price": {
         "value": "$8 per month (Plus)",
@@ -693,7 +920,7 @@
         "publisher": "Grok (SpaceX)",
         "quote": "Plus $ 8 /month Get Plus Everything in Free, and: Shared AI usage pool AI features Grok Chat Grok Build",
         "verified": "2026-12-01",
-        "re_read": "2026-12-25T15:02:33.267Z"
+        "re_read": "2027-01-01T15:00:30.128Z"
       },
       "teams_price": {
         "value": "$30 per user per month (Teams, Premium seat)",
@@ -702,7 +929,7 @@
         "publisher": "Grok Build (SpaceXSI)",
         "quote": "each seat is Premium ($30/user/mo), Super ($100/user/mo), or Ultra ($200/user/mo)",
         "verified": "2026-12-19",
-        "re_read": "2026-12-25T15:02:48.663Z"
+        "re_read": "2027-01-01T15:01:00.678Z"
       },
       "ultra_price": {
         "value": "$200 per month (Ultra, 50x Plus usage)",
@@ -711,7 +938,7 @@
         "publisher": "Grok (SpaceXSI)",
         "quote": "Ultra $ 200 /month Get Ultra Everything in Super, and: 50x more usage compared to Plus",
         "verified": "2026-12-14",
-        "re_read": "2026-12-25T15:02:32.012Z"
+        "re_read": "2027-01-01T15:00:28.586Z"
       }
     },
     "Devin": {
@@ -722,7 +949,7 @@
         "publisher": "Devin",
         "quote": "Schedule triggers fire on a time-based schedule",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:48.706Z"
+        "re_read": "2027-01-01T15:00:59.531Z"
       },
       "free_tier": {
         "value": "Light quota to code with agents, unlimited Tab completions and inline edits",
@@ -731,7 +958,7 @@
         "publisher": "Cognition",
         "quote": "The Free plan includes a light quota to code with agents, limited model availability, unlimited inline edits, and unlimited Tab completions.",
         "verified": "2026-10-29",
-        "re_read": "2026-12-25T15:02:49.612Z"
+        "re_read": "2027-01-01T15:01:04.536Z"
       },
       "hosting": {
         "value": "Private previews only",
@@ -740,7 +967,7 @@
         "publisher": "Devin",
         "quote": "Previews are private. Nothing is exposed to the public internet.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:49.100Z"
+        "re_read": "2027-01-01T15:00:59.864Z"
       },
       "max_price": {
         "value": "$200 per month (Max)",
@@ -749,7 +976,7 @@
         "publisher": "Cognition",
         "quote": "Max $200/month",
         "verified": "2026-12-01",
-        "re_read": "2026-12-25T15:02:49.776Z"
+        "re_read": "2027-01-01T15:01:04.725Z"
       },
       "next_price": {
         "value": "$80 per month, flat (Teams)",
@@ -758,7 +985,7 @@
         "publisher": "Devin",
         "quote": "Teams is self-serve at a flat $80/month.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:49.093Z"
+        "re_read": "2027-01-01T15:01:03.760Z"
       },
       "over_limit": {
         "value": "Extra usage at API pricing",
@@ -767,7 +994,7 @@
         "publisher": "Devin",
         "quote": "Purchase extra usage at API pricing",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:49.261Z"
+        "re_read": "2027-01-01T15:01:04.003Z"
       },
       "runs_on": {
         "value": "Desktop app and cloud",
@@ -776,7 +1003,7 @@
         "publisher": "Devin",
         "quote": "Send the skills, rules, MCPs, secrets, memory, and environment setup of your local coding agents from Devin Desktop to Devin Cloud.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:49.448Z"
+        "re_read": "2027-01-01T15:01:00.200Z"
       },
       "starting_price": {
         "value": "$20 per month (Pro)",
@@ -785,7 +1012,7 @@
         "publisher": "Cognition",
         "quote": "Pro $20/month",
         "verified": "2026-12-01",
-        "re_read": "2026-12-25T15:02:50.311Z"
+        "re_read": "2027-01-01T15:01:05.053Z"
       },
       "team_price": {
         "value": "$80 per month, flat (Teams, up to 100 members)",
@@ -794,7 +1021,7 @@
         "publisher": "Cognition",
         "quote": "Teams is a flat $80/month for up to 100 members, with no per-seat price.",
         "verified": "2026-12-01",
-        "re_read": "2026-12-25T15:02:50.866Z"
+        "re_read": "2027-01-01T15:01:05.239Z"
       }
     },
     "Dubsado": {
@@ -805,7 +1032,7 @@
         "publisher": "Dubsado",
         "quote": "Your free trial lasts 21 days and gives you full, unlimited access to our Premier plan",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T17:38:11.437Z"
+        "re_read": "2027-01-01T15:03:37.495Z"
       },
       "next_price": {
         "value": "$525/yr (~$44/mo billed yearly; Premier unlocks scheduling and workflows; +$10/mo per extra brand)",
@@ -814,7 +1041,7 @@
         "publisher": "Dubsado",
         "quote": "Premier Plan $525/yr",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T17:38:11.829Z"
+        "re_read": "2027-01-01T15:03:37.859Z"
       },
       "payments": {
         "value": "Invoicing and payment plans included; scheduling requires Premier ($525/yr)",
@@ -823,7 +1050,7 @@
         "publisher": "Dubsado",
         "quote": "Invoicing & payment plans Create and manage invoices and payment schedules.",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T17:38:11.997Z"
+        "re_read": "2027-01-01T15:03:38.041Z"
       },
       "starting_price": {
         "value": "$335/yr (~$28/mo billed yearly; Starter, 1 lead capture form, no scheduling)",
@@ -832,7 +1059,7 @@
         "publisher": "Dubsado",
         "quote": "Starter Plan $335/yr",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T17:38:11.598Z"
+        "re_read": "2027-01-01T15:03:37.676Z"
       }
     },
     "Emergent": {
@@ -843,7 +1070,7 @@
         "publisher": "Emergent",
         "quote": "GitHub integration",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:49.471Z"
+        "re_read": "2027-01-01T15:00:58.617Z"
       },
       "custom_domain": {
         "value": "Yes, link your own",
@@ -852,7 +1079,7 @@
         "publisher": "Emergent",
         "quote": "a custom domain replaces that with your own name",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:50.167Z"
+        "re_read": "2027-01-01T15:01:04.564Z"
       },
       "database": {
         "value": "Built in, set up for you",
@@ -861,7 +1088,7 @@
         "publisher": "Emergent",
         "quote": "Secure databases and APIs are already set up.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:49.799Z"
+        "re_read": "2027-01-01T15:00:59.082Z"
       },
       "email": {
         "value": "SendGrid, set up by prompt",
@@ -870,7 +1097,7 @@
         "publisher": "Emergent",
         "quote": "SenGrid lets you build Email Delivery and Marketing Automation Apps by Prompt",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:50.501Z"
+        "re_read": "2027-01-01T15:00:59.492Z"
       },
       "free_tier": {
         "value": "10 free credits",
@@ -879,7 +1106,7 @@
         "publisher": "Emergent",
         "quote": "10 free credits",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:50.675Z"
+        "re_read": "2027-01-01T15:00:59.694Z"
       },
       "hosting": {
         "value": "Publishing tiers with a fixed monthly fee",
@@ -888,7 +1115,7 @@
         "publisher": "Emergent",
         "quote": "publishing tiers carry fixed monthly fees",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:51.162Z"
+        "re_read": "2027-01-01T15:01:05.621Z"
       },
       "next_price": {
         "value": "$200 per month, or $167 billed annually (Pro)",
@@ -897,7 +1124,7 @@
         "publisher": "Emergent",
         "quote": "$200 / month $167 / month",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:50.849Z"
+        "re_read": "2027-01-01T15:00:59.887Z"
       },
       "over_limit": {
         "value": "Builds pause until you add credits",
@@ -906,7 +1133,7 @@
         "publisher": "Emergent",
         "quote": "If your balance reaches zero during a build or making your app live, the operation will pause.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:52.210Z"
+        "re_read": "2027-01-01T15:01:06.198Z"
       },
       "payments": {
         "value": "Stripe, set up by prompt",
@@ -915,7 +1142,7 @@
         "publisher": "Emergent",
         "quote": "Stripe lets you build payment processing and subscription management apps by prompt using emergent",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:51.025Z"
+        "re_read": "2027-01-01T15:01:00.077Z"
       },
       "starting_price": {
         "value": "$20 per month (Standard)",
@@ -924,27 +1151,65 @@
         "publisher": "Emergent",
         "quote": "Then renews at $20 / month",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:51.200Z"
+        "re_read": "2027-01-01T15:01:00.334Z"
+      }
+    },
+    "Floot": {
+      "free_tier": {
+        "value": "$0/mo (100 building actions a day)",
+        "statement": "Floot's Free plan costs $0/mo and includes 100 building actions a day.",
+        "source_url": "https://floot.com/pricing",
+        "publisher": "Floot",
+        "quote": "100 building actions a day",
+        "verified": "2027-01-02",
+        "re_read": "2027-01-02T00:29:28Z"
+      },
+      "hosting": {
+        "value": "Allowance ($10/mo Pro, $25/mo Power)",
+        "statement": "Floot includes a $10/month hosting credit on Pro and $25/month on Power.",
+        "source_url": "https://floot.com/pricing",
+        "publisher": "Floot",
+        "quote": "10 hosting a month",
+        "verified": "2027-01-02",
+        "re_read": "2027-01-02T00:29:28Z"
+      },
+      "next_price": {
+        "value": "$100 per month + tax (Power, 5,000 daily actions)",
+        "statement": "Floot Power costs $100/mo + tax with 5,000 building actions a day, 15,000 AI credits a month, and $25 hosting a month.",
+        "source_url": "https://floot.com/pricing",
+        "publisher": "Floot",
+        "quote": "High-volume building and unlimited app builds",
+        "verified": "2027-01-02",
+        "re_read": "2027-01-02T00:29:28Z"
+      },
+      "starting_price": {
+        "value": "$25 per month + tax (Pro, 1,000 daily actions)",
+        "statement": "Floot Pro costs $25/mo + tax with 1,000 building actions a day, 5,000 AI credits a month, and $10 hosting a month.",
+        "source_url": "https://floot.com/pricing",
+        "publisher": "Floot",
+        "quote": "1,000 building actions a day",
+        "verified": "2027-01-02",
+        "re_read": "2027-01-02T00:29:28Z"
       }
     },
     "FlutterFlow": {
       "free_tier": {
-        "value": "$0, up to 2 projects with web publishing",
-        "statement": "FlutterFlow's Free plan costs $0 and includes the visual development environment, web publishing and up to 2 projects.",
+        "value": "$0 a month (Free in Studio, 2 projects, free AI allowance)",
+        "statement": "FlutterFlow's Free tier is $0 a month with a free AI allowance and 2 projects in Studio.",
         "source_url": "https://www.flutterflow.io/pricing",
         "publisher": "FlutterFlow",
-        "quote": "Build Mobile, Web, & Desktop Apps API & Data Integration Web Publishing Up To 2 Projects",
-        "verified": "2026-10-29",
-        "re_read": "2026-12-25T15:03:20.254Z"
+        "quote": "Free Free in Studio $0 a month Try it, with a free AI allowance.",
+        "verified": "2026-12-30",
+        "re_read": "2027-01-01T15:04:50.552Z"
       },
       "starting_price": {
-        "value": "$39 per month (Basic, billed monthly; annual billing saves about 25%)",
-        "statement": "FlutterFlow's cheapest paid plan is Basic at $39 per month on monthly billing, and the page says annual billing saves about 25%.",
+        "value": "$39 a month ($29 a month / $351 billed yearly, Basic in Studio)",
+        "statement": "FlutterFlow Basic costs $39 a month monthly or $29 a month ($351 billed yearly).",
         "source_url": "https://www.flutterflow.io/pricing",
         "publisher": "FlutterFlow",
-        "quote": "Basic $39 /month",
-        "verified": "2026-10-29",
-        "re_read": "2026-12-25T15:03:20.415Z"
+        "quote": "Basic in Studio $39 a month $29 a month $351 billed yearly",
+        "verified": "2026-12-30",
+        "re_read": "2027-01-01T15:04:49.928Z"
       }
     },
     "Framer": {
@@ -955,16 +1220,7 @@
         "publisher": "Framer",
         "quote": "Unlike the recurring add-on, top-up credits are a one-time purchase and expire at the end of the calendar month in which they\u2019re bought",
         "verified": "2026-12-23",
-        "re_read": "2026-12-25T15:03:16.531Z"
-      },
-      "custom_domain": {
-        "value": "From the Basic plan",
-        "statement": "Framer lets you use your own domain from the Basic plan upward, and the Free plan requires an upgrade to connect a custom domain.",
-        "source_url": "https://www.framer.com/pricing",
-        "publisher": "Framer",
-        "quote": "Use your own domain",
-        "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:03:14.869Z"
+        "re_read": "2027-01-01T15:03:33.127Z"
       },
       "database": {
         "value": "CMS for content, 2 collections on Basic",
@@ -973,16 +1229,16 @@
         "publisher": "Framer",
         "quote": "2 CMS collections",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:03:15.039Z"
+        "re_read": "2027-01-01T15:03:31.591Z"
       },
       "free_tier": {
-        "value": "Framer domain, 5 GB bandwidth, 500 AI credits a month",
-        "statement": "Framer's Free plan costs $0 and includes 500 AI credits a month, a free Framer domain and 5 GB of bandwidth.",
+        "value": "$0, Free Framer domain, 500 AI credits / month, 5 GB bandwidth",
+        "statement": "Framer's Free tier includes a free Framer domain, 500 AI credits per month, and 5 GB bandwidth.",
         "source_url": "https://www.framer.com/pricing",
         "publisher": "Framer",
-        "quote": "$0 500 AI credits / month Free Framer domain Design pages MCP server 5 GB bandwidth",
-        "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:03:15.828Z"
+        "quote": "Free Framer domain 500 AI credits / month Design pages MCP server 5 GB bandwidth",
+        "verified": "2026-12-30",
+        "re_read": "2027-01-01T15:03:33.506Z"
       },
       "hosting": {
         "value": "Included",
@@ -991,16 +1247,7 @@
         "publisher": "Framer",
         "quote": "Global content delivery network for speed",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:03:15.211Z"
-      },
-      "next_price": {
-        "value": "$30 per month (Pro, billed yearly)",
-        "statement": "Framer's Pro plan costs $30 per month with the pricing page set to yearly billing.",
-        "source_url": "https://www.framer.com/pricing",
-        "publisher": "Framer",
-        "quote": "Growing professional sites $30 per month",
-        "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:03:15.430Z"
+        "re_read": "2027-01-01T15:03:31.775Z"
       },
       "over_limit": {
         "value": "$6 per 10 GB of extra bandwidth",
@@ -1009,7 +1256,7 @@
         "publisher": "Framer",
         "quote": "then $6 per 10 GB",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:03:15.653Z"
+        "re_read": "2027-01-01T15:03:32.254Z"
       },
       "pay_once": {
         "value": "No, top-ups need a recurring add-on",
@@ -1018,19 +1265,19 @@
         "publisher": "Framer",
         "quote": "A top-up requires an active AI Credits add-on, so you\u2019ll need the add-on in place before you can purchase top-up credits.",
         "verified": "2026-12-23",
-        "re_read": "2026-12-25T15:03:16.365Z"
+        "re_read": "2027-01-01T15:03:32.943Z"
       },
       "starting_price": {
         "value": "$10 per month (Basic, billed yearly)",
-        "statement": "Framer's cheapest paid plan is Basic, for creative personal sites, at $10 per month with the pricing page set to yearly billing.",
+        "statement": "Framer Basic starts at $10 per month on yearly billing with a free custom domain and 1,000 AI credits per month.",
         "source_url": "https://www.framer.com/pricing",
         "publisher": "Framer",
-        "quote": "Basic Creative personal sites $10 per month",
-        "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:03:16.003Z"
+        "quote": "Basic Creative personal sites $10",
+        "verified": "2026-12-30",
+        "re_read": "2027-01-01T15:03:33.318Z"
       }
     },
-    "Ghost(Pro)": {
+    "Ghost": {
       "custom_domain": {
         "value": "Custom domain via CNAME on all plans (1-year free .link domain)",
         "statement": "All Ghost(Pro) sites support any custom domain name via a CNAME DNS record.",
@@ -1038,7 +1285,7 @@
         "publisher": "Ghost",
         "quote": "All Ghost(Pro) sites come with a free ghost.io subdomain by default, and also support the use of any custom domain name via a CNAME DNS record.",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:57:59.744Z"
+        "re_read": "2027-01-01T15:03:36.628Z"
       },
       "hosting": {
         "value": "Managed Ghost(Pro) hosting scaled by member count",
@@ -1047,7 +1294,7 @@
         "publisher": "Ghost",
         "quote": "Ghost(Pro) - Official managed hosting for Ghost",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:58:00.062Z"
+        "re_read": "2027-01-01T15:03:36.997Z"
       },
       "next_price": {
         "value": "$29 per month (Publisher, billed yearly; Business $199/mo)",
@@ -1056,7 +1303,7 @@
         "publisher": "Ghost",
         "quote": "Publisher For custom publications $ 29 USD / mo Billed yearly",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:57:59.585Z"
+        "re_read": "2027-01-01T15:03:36.442Z"
       },
       "payments": {
         "value": "0% Ghost payment fees (Stripe paid subscriptions from Publisher)",
@@ -1065,7 +1312,7 @@
         "publisher": "Ghost",
         "quote": "No payment fees - upgrade, downgrade, or cancel anytime.",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:57:59.903Z"
+        "re_read": "2027-01-01T15:03:36.813Z"
       },
       "starting_price": {
         "value": "$18 per month (Starter, billed yearly; up to 1,000 members)",
@@ -1074,7 +1321,7 @@
         "publisher": "Ghost",
         "quote": "Starter For solo blogs & newsletters $ 18 USD / mo Billed yearly",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:57:59.426Z"
+        "re_read": "2027-01-01T15:03:36.247Z"
       }
     },
     "GitHub Copilot": {
@@ -1085,7 +1332,7 @@
         "publisher": "GitHub",
         "quote": "Inline suggestions Free plan 2,000 per month",
         "verified": "2026-10-29",
-        "re_read": "2026-12-25T15:02:34.103Z"
+        "re_read": "2027-01-01T15:00:35.722Z"
       },
       "max_price": {
         "value": "$100 per month (Max)",
@@ -1094,7 +1341,7 @@
         "publisher": "GitHub",
         "quote": "Pro+ $39 per month Get started Max $100 per month Get started",
         "verified": "2026-12-14",
-        "re_read": "2026-12-25T15:02:33.369Z"
+        "re_read": "2027-01-01T15:00:34.996Z"
       },
       "starting_price": {
         "value": "$10 per month (Pro)",
@@ -1103,7 +1350,92 @@
         "publisher": "GitHub",
         "quote": "Free $0 Get started Pro $10 per month Get started Pro+ $39 per month",
         "verified": "2026-10-29",
-        "re_read": "2026-12-25T15:02:34.290Z"
+        "re_read": "2027-01-01T15:00:35.908Z"
+      }
+    },
+    "Google AI Studio": {
+      "free_tier": {
+        "value": "$0/mo (rate-limited models; content used to improve Google products)",
+        "statement": "Google AI Studio offers a free tier with rate-limited model access where prompts and outputs may be used to improve Google products.",
+        "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "publisher": "Google AI for Developers",
+        "quote": "Content used to improve our products",
+        "verified": "2027-01-02",
+        "re_read": "2027-01-02T05:52:55Z"
+      },
+      "runs_on": {
+        "value": "Google AI Studio browser workspace and Google Cloud Run",
+        "statement": "Google AI Studio runs in the browser and deploys web apps via Google Cloud Run or GitHub export.",
+        "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "publisher": "Google AI for Developers",
+        "quote": "Google AI Studio access",
+        "verified": "2027-01-02",
+        "re_read": "2027-01-02T05:52:55Z"
+      },
+      "starting_price": {
+        "value": "Pay-as-you-go or prepaid Google Cloud billing (flagship models)",
+        "statement": "Google AI Studio moves to prepaid or pay-as-you-go Gemini Developer API billing for production apps and flagship models.",
+        "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "publisher": "Google AI for Developers",
+        "quote": "Start building free of charge with generous limits, then scale up with prepaid and pay-as-you-go pricing",
+        "verified": "2027-01-02",
+        "re_read": "2027-01-02T05:52:55Z"
+      }
+    },
+    "Google Antigravity": {
+      "background": {
+        "value": "Parallel background agents and cloud scheduled automations",
+        "statement": "Google AI Pro unlocks parallel background agents and cloud scheduled automations inside Antigravity.",
+        "source_url": "https://antigravity.google/pricing",
+        "publisher": "Google Antigravity",
+        "quote": "Parallel background agents, subagents , browser use , Remote Control , Remote Agents , and scheduled tasks",
+        "verified": "2026-12-30",
+        "re_read": "2027-01-01T15:01:45.713Z"
+      },
+      "free_tier": {
+        "value": "$0/month (baseline weekly agent quota)",
+        "statement": "Google Antigravity offers an Individual $0/month tier with a baseline agent quota refreshed weekly.",
+        "source_url": "https://antigravity.google/pricing",
+        "publisher": "Google Antigravity",
+        "quote": "For individuals $0/month Experience Antigravity without a subscription plan",
+        "verified": "2026-12-30",
+        "re_read": "2027-01-01T15:01:44.900Z"
+      },
+      "next_price": {
+        "value": "From $99.99 per month (Google AI Ultra)",
+        "statement": "Higher Antigravity quotas require Google AI Ultra starting at $99.99/month.",
+        "source_url": "https://antigravity.google/pricing",
+        "publisher": "Google Antigravity",
+        "quote": "Google AI Ultra From $99.99 /month",
+        "verified": "2026-12-30",
+        "re_read": "2027-01-01T15:01:46.156Z"
+      },
+      "over_limit": {
+        "value": "Wait for 5-hour/weekly reset, or AI credit overages / BYO API key",
+        "statement": "Above baseline quota, Antigravity supports optional AI credit overages or bring-your-own API key billing.",
+        "source_url": "https://antigravity.google/pricing",
+        "publisher": "Google Antigravity",
+        "quote": "Optional AI credit overages above baseline quota",
+        "verified": "2026-12-30",
+        "re_read": "2027-01-01T15:01:44.695Z"
+      },
+      "runs_on": {
+        "value": "Desktop app, mobile, CLI, IDE extensions, and Python SDK",
+        "statement": "Antigravity runs across desktop app, mobile, CLI, IDE extensions, and Python SDK.",
+        "source_url": "https://antigravity.google/pricing",
+        "publisher": "Google Antigravity",
+        "quote": "Access across the Antigravity app , Antigravity Mobile , CLI, IDE extensions , and Python SDK",
+        "verified": "2026-12-30",
+        "re_read": "2027-01-01T15:01:45.947Z"
+      },
+      "starting_price": {
+        "value": "$19.99 per month (Google AI Pro)",
+        "statement": "Google Antigravity scales on Google AI Pro at $19.99/month with quotas refreshed every 5 hours.",
+        "source_url": "https://antigravity.google/pricing",
+        "publisher": "Google Antigravity",
+        "quote": "Google AI Pro $19.99 /month",
+        "verified": "2026-12-30",
+        "re_read": "2027-01-01T15:01:45.109Z"
       }
     },
     "Google Jules": {
@@ -1114,7 +1446,108 @@
         "publisher": "Google",
         "quote": "Jules Get started with real coding tasks. 15 tasks per day 3 concurrent tasks",
         "verified": "2026-10-29",
-        "re_read": "2026-12-25T15:02:59.058Z"
+        "re_read": "2027-01-01T15:01:16.956Z"
+      }
+    },
+    "Grok Build": {
+      "background": {
+        "value": "Cloud agents, your laptop can be off",
+        "statement": "Cloud agents run in isolated virtual machines in the cloud, and they do not require your local machine to be connected to the internet.",
+        "source_url": "https://docs.grok.com/build/agents-window/cloud-agent",
+        "publisher": "xAI (Grok)",
+        "quote": "they do not require your local machine to be connected to the internet",
+        "verified": "2026-12-22",
+        "re_read": "2027-01-01T15:01:00.063Z"
+      },
+      "code_access": {
+        "value": "Your own repository, cloned to the cloud",
+        "statement": "Cloud agents work on cloned repos inside an isolated cloud VM, with dependencies, secrets and startup commands set up there.",
+        "source_url": "https://docs.grok.com/build/agents-window/cloud-agent",
+        "publisher": "xAI (Grok)",
+        "quote": "cloned repos, installed dependencies, secrets, startup commands, and network access",
+        "verified": "2026-12-22",
+        "re_read": "2027-01-01T15:01:00.250Z"
+      },
+      "free_tier": {
+        "value": "Limited agent requests and limited Chat requests",
+        "statement": "Grok's Free plan costs $0 per month and includes limited Chat requests and limited Grok Build (formerly Cursor) agent requests.",
+        "source_url": "https://grok.com/pricing",
+        "publisher": "Grok (SpaceX)",
+        "quote": "Free $ 0 /month Get started Limited AI usage AI features Limited Chat requests Limited Grok Build agent requests",
+        "verified": "2026-12-01",
+        "re_read": "2027-01-01T15:00:29.729Z"
+      },
+      "hosting": {
+        "value": "Code and app hosting, from Premium",
+        "statement": "Grok's pricing page lists code and app hosting as included from its Premium plan at $30 a month.",
+        "source_url": "https://grok.com/pricing",
+        "publisher": "xAI (Grok)",
+        "quote": "Code & app hosting",
+        "verified": "2026-12-22",
+        "re_read": "2027-01-01T15:00:28.786Z"
+      },
+      "next_price": {
+        "value": "$30 per month (Premium)",
+        "statement": "Grok's Premium plan, which covers Grok Build (formerly Cursor), costs $30 per month and adds cloud agents.",
+        "source_url": "https://grok.com/pricing",
+        "publisher": "xAI (Grok)",
+        "quote": "Premium $ 30 /month Get Premium Everything in Plus, and: 4x more usage compared to Plus",
+        "verified": "2026-12-22",
+        "re_read": "2027-01-01T15:00:28.989Z"
+      },
+      "over_limit": {
+        "value": "Wait, upgrade, or use prepaid credit",
+        "statement": "When the weekly usage pool runs out, Cursor (now on Grok) lets you keep working from prepaid credit, wait for the pool to reset, or upgrade to a higher plan.",
+        "source_url": "https://grok.com/help/models-and-usage/usage-limits",
+        "publisher": "xAI (Grok)",
+        "quote": "keep working from your prepaid credit, wait for your weekly pool to reset, or upgrade to a higher plan",
+        "verified": "2026-12-22",
+        "re_read": "2027-01-01T15:00:29.500Z"
+      },
+      "premium_price": {
+        "value": "$30 per month (Premium)",
+        "statement": "Grok's Premium plan, which includes Grok Build (formerly Cursor), costs $30 per month and adds 4x the usage of Plus, cloud agents and automations, and code and app hosting.",
+        "source_url": "https://grok.com/pricing",
+        "publisher": "Grok (SpaceX)",
+        "quote": "Premium $ 30 /month Get Premium Everything in Plus, and: 4x more usage compared to Plus",
+        "verified": "2026-12-01",
+        "re_read": "2027-01-01T15:00:29.927Z"
+      },
+      "runs_on": {
+        "value": "Desktop app, terminal, Slack and GitHub",
+        "statement": "Cursor runs in the terminal, works in Slack, reviews pull requests in GitHub and has a desktop app.",
+        "source_url": "https://cursor.com/",
+        "publisher": "Cursor",
+        "quote": "Cursor runs in your terminal, collaborates in Slack, and reviews PRs in GitHub.",
+        "verified": "2026-12-22",
+        "re_read": "2027-01-01T15:00:59.214Z"
+      },
+      "starting_price": {
+        "value": "$8 per month (Plus)",
+        "statement": "Cursor became Grok Build on November 30, 2026, and comes with Grok's plans; the cheapest paid plan that includes Grok Build is Plus at $8 per month.",
+        "source_url": "https://grok.com/pricing",
+        "publisher": "Grok (SpaceX)",
+        "quote": "Plus $ 8 /month Get Plus Everything in Free, and: Shared AI usage pool AI features Grok Chat Grok Build",
+        "verified": "2026-12-01",
+        "re_read": "2027-01-01T15:00:30.128Z"
+      },
+      "teams_price": {
+        "value": "$30 per user per month (Teams, Premium seat)",
+        "statement": "Cursor, now sold as Grok Build on The X Subscription, prices Teams per seat: each seat is Premium at $30, Super at $100 or Ultra at $200 per user per month, the same prices as the matching individual plans.",
+        "source_url": "https://docs.grok.com/build/agents-window/account/teams/pricing",
+        "publisher": "Grok Build (SpaceXSI)",
+        "quote": "each seat is Premium ($30/user/mo), Super ($100/user/mo), or Ultra ($200/user/mo)",
+        "verified": "2026-12-19",
+        "re_read": "2027-01-01T15:01:00.678Z"
+      },
+      "ultra_price": {
+        "value": "$200 per month (Ultra, 50x Plus usage)",
+        "statement": "Cursor, now sold under SpaceXSI's Grok Build plans, tops out with the Ultra plan at $200 per month, with 50x the usage of Plus.",
+        "source_url": "https://grok.com/pricing",
+        "publisher": "Grok (SpaceXSI)",
+        "quote": "Ultra $ 200 /month Get Ultra Everything in Super, and: 50x more usage compared to Plus",
+        "verified": "2026-12-14",
+        "re_read": "2027-01-01T15:00:28.586Z"
       }
     },
     "Gumroad": {
@@ -1125,7 +1558,7 @@
         "publisher": "Gumroad",
         "quote": "No hidden fees, no monthly charges. 10% + $0.50 Per transaction for all sales through your profile or direct links to your customers.",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:57:58.847Z"
+        "re_read": "2027-01-01T15:03:32.764Z"
       },
       "hosting": {
         "value": "Hosted Gumroad storefront and digital delivery included",
@@ -1134,7 +1567,7 @@
         "publisher": "Gumroad",
         "quote": "Digital products, e-books, courses, tutorials, and memberships",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:57:59.174Z"
+        "re_read": "2027-01-01T15:03:33.140Z"
       },
       "payments": {
         "value": "10% + $0.50 direct; 30% on Discover marketplace; Merchant of Record",
@@ -1143,7 +1576,7 @@
         "publisher": "Gumroad",
         "quote": "30% Per transaction when new customers find and buy from you through our discover marketplace.",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:57:59.014Z"
+        "re_read": "2027-01-01T15:03:32.950Z"
       }
     },
     "HoneyBook": {
@@ -1154,7 +1587,7 @@
         "publisher": "HoneyBook",
         "quote": "All plans start with a free trial. Change or cancel anytime.",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T17:38:10.649Z"
+        "re_read": "2027-01-01T15:03:37.191Z"
       },
       "next_price": {
         "value": "$49/mo billed yearly ($59/mo monthly; Essentials unlocks Scheduler and removes HoneyBook branding; Premium $109-$129/mo)",
@@ -1163,7 +1596,7 @@
         "publisher": "HoneyBook",
         "quote": "$ 49 /month (billed yearly) Most Popular Essentials",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T17:38:10.974Z"
+        "re_read": "2027-01-01T15:03:37.619Z"
       },
       "payments": {
         "value": "Card and ACH payments, invoicing, and schedule-and-pay (US, Canada, UK, Australia only)",
@@ -1172,7 +1605,7 @@
         "publisher": "HoneyBook",
         "quote": "Accept all major credit and debit cards. ACH payments Accept bank transfer payments.",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T17:38:11.136Z"
+        "re_read": "2027-01-01T15:03:37.816Z"
       },
       "starting_price": {
         "value": "$29/mo billed yearly ($36/mo monthly; Starter, up to 2 lead forms, no Scheduler)",
@@ -1181,7 +1614,7 @@
         "publisher": "HoneyBook",
         "quote": "$ 29 /month (billed yearly) Starter",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T17:38:10.812Z"
+        "re_read": "2027-01-01T15:03:37.375Z"
       }
     },
     "Hostinger": {
@@ -1192,7 +1625,7 @@
         "publisher": "Hostinger",
         "quote": "Top-ups expire 3 months after purchase if unused.",
         "verified": "2026-12-23",
-        "re_read": "2026-12-25T15:03:40.076Z"
+        "re_read": "2027-01-01T15:04:03.573Z"
       },
       "pay_once": {
         "value": "No, building needs a hosting plan",
@@ -1201,16 +1634,16 @@
         "publisher": "Hostinger",
         "quote": "You need an active hosting plan to create and publish projects, plus Hostinger Credits in your balance.",
         "verified": "2026-12-23",
-        "re_read": "2026-12-25T15:03:40.297Z"
+        "re_read": "2027-01-01T15:04:03.837Z"
       },
       "starting_price": {
-        "value": "$2.49 per month (Premium, 48-month term paid upfront, promotional price; renews at $10.99 per month)",
-        "statement": "Hostinger's AI website builder starts with the Premium plan from $2.49 per month, a promotional price for a 48-month term paid upfront that renews at $10.99 per month.",
+        "value": "$1.99 per month (Premium, 48-month term paid upfront at $95.52; renews at $10.99/mo)",
+        "statement": "Hostinger AI Website Builder Premium starts at $1.99 per month on a 48-month term ($95.52 upfront) and renews at $10.99/mo.",
         "source_url": "https://www.hostinger.com/ai-website-builder",
         "publisher": "Hostinger",
-        "quote": "Premium (from $2.49/mo): Perfect for personal websites and small businesses looking to establish their online presence with professional features.",
-        "verified": "2026-10-29",
-        "re_read": "2026-12-25T15:03:39.695Z"
+        "quote": "Today you pay $95.52 for 48 months. Renews at $10.99/mo for 12 months.",
+        "verified": "2026-12-30",
+        "re_read": "2027-01-01T15:04:04.576Z"
       }
     },
     "Kajabi": {
@@ -1221,7 +1654,7 @@
         "publisher": "Kajabi",
         "quote": "Your own website and custom domain",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:46:13.765Z"
+        "re_read": "2027-01-01T15:03:28.389Z"
       },
       "free_tier": {
         "value": "No free plan; 14-day free trial with 30-day money-back guarantee",
@@ -1230,7 +1663,7 @@
         "publisher": "Kajabi",
         "quote": "14 days free. 30 day money-back guarantee.",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:46:13.249Z"
+        "re_read": "2027-01-01T15:03:27.744Z"
       },
       "hosting": {
         "value": "Hosted website, courses, community, and unlimited email sends included",
@@ -1239,7 +1672,7 @@
         "publisher": "Kajabi",
         "quote": "Unlimited emails, landing pages, and funnels Checkout and payments built in",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:46:13.927Z"
+        "re_read": "2027-01-01T15:03:28.590Z"
       },
       "next_price": {
         "value": "$249 per month (Growth; Pro $499/mo)",
@@ -1248,7 +1681,7 @@
         "publisher": "Kajabi",
         "quote": "Growth Perfect for getting to $50k a year and beyond. $249 /mo",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:46:13.603Z"
+        "re_read": "2027-01-01T15:03:28.186Z"
       },
       "payments": {
         "value": "Built-in Kajabi Payments checkout with 0% Kajabi revenue share",
@@ -1257,7 +1690,7 @@
         "publisher": "Kajabi",
         "quote": "One subscription runs your whole business, and Kajabi takes no revenue share.",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:46:14.124Z"
+        "re_read": "2027-01-01T15:03:28.792Z"
       },
       "starting_price": {
         "value": "$179 per month (Basic; 20% off billed annually)",
@@ -1266,7 +1699,56 @@
         "publisher": "Kajabi",
         "quote": "Basic Best for experts making their first $10k a year. $179 /mo",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:46:13.419Z"
+        "re_read": "2027-01-01T15:03:27.934Z"
+      }
+    },
+    "Kiro": {
+      "free_tier": {
+        "value": "50 credits",
+        "statement": "Amazon Kiro offers a Free tier at $0 per month with 50 credits.",
+        "source_url": "https://kiro.dev/pricing/",
+        "publisher": "Amazon Web Services",
+        "quote": "KIRO FREE $0 per month 50 credits",
+        "verified": "2026-12-30",
+        "re_read": "2027-01-01T15:02:49.251Z"
+      },
+      "starting_price": {
+        "value": "$20 per month (Pro)",
+        "statement": "Amazon Kiro's cheapest paid plan is Pro at $20 per month.",
+        "source_url": "https://kiro.dev/pricing/",
+        "publisher": "Amazon Web Services",
+        "quote": "You can upgrade to paid tiers ranging from Pro ($20/month)",
+        "verified": "2026-10-29",
+        "re_read": "2027-01-01T15:02:48.694Z"
+      }
+    },
+    "Lemon Squeezy": {
+      "hosting": {
+        "value": "Hosted store, closing March 31, 2027",
+        "statement": "Every Lemon Squeezy store has to move off the platform by March 31, 2027, with no extensions.",
+        "source_url": "https://docs.lemonsqueezy.com/migration",
+        "publisher": "Lemon Squeezy",
+        "quote": "All Lemon Squeezy stores need to move off the platform by then, and extensions will not be offered.",
+        "verified": "2027-01-01",
+        "re_read": "2027-01-01T15:05:57.360Z"
+      },
+      "payments": {
+        "value": "Stops on March 31, 2027",
+        "statement": "Lemon Squeezy stops processing transactions on March 31, 2027.",
+        "source_url": "https://docs.lemonsqueezy.com/migration",
+        "publisher": "Lemon Squeezy",
+        "quote": "will stop processing transactions on March 31, 2027",
+        "verified": "2027-01-01",
+        "re_read": "2027-01-01T15:05:57.176Z"
+      },
+      "starting_price": {
+        "value": "5% + $0.50 per sale, no monthly charge",
+        "statement": "Lemon Squeezy takes 5% + 50 cents of each transaction and has no monthly charge for ecommerce.",
+        "source_url": "https://www.lemonsqueezy.com/pricing",
+        "publisher": "Lemon Squeezy",
+        "quote": "5% + 50\u00a2 * There are no monthly charges for ecommerce features, and we only take a small cut of each sale",
+        "verified": "2027-01-01",
+        "re_read": "2027-01-01T15:00:42.795Z"
       }
     },
     "Lovable": {
@@ -1277,7 +1759,7 @@
         "publisher": "Lovable",
         "quote": "github.com is the standard hosted GitHub service used by most teams. Available on all plans.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:50.883Z"
+        "re_read": "2027-01-01T15:01:06.857Z"
       },
       "credit_life": {
         "value": "Expire after 12 months",
@@ -1286,7 +1768,7 @@
         "publisher": "Lovable",
         "quote": "Top-up credits are valid for 12 months from the purchase.",
         "verified": "2026-12-23",
-        "re_read": "2026-12-25T15:02:53.949Z"
+        "re_read": "2027-01-01T15:01:11.085Z"
       },
       "custom_domain": {
         "value": "On paid plans",
@@ -1295,7 +1777,7 @@
         "publisher": "Lovable",
         "quote": "Custom domains are available on paid plans.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:51.211Z"
+        "re_read": "2027-01-01T15:01:07.682Z"
       },
       "database": {
         "value": "Built in (Lovable Cloud)",
@@ -1304,7 +1786,7 @@
         "publisher": "Lovable",
         "quote": "The built-in backend utilizes Supabase's open-source foundation",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:51.568Z"
+        "re_read": "2027-01-01T15:01:08.129Z"
       },
       "email": {
         "value": "Built in, sent from your own domain",
@@ -1313,7 +1795,7 @@
         "publisher": "Lovable",
         "quote": "Lovable handles domain verification, DNS configuration, email authentication",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:51.881Z"
+        "re_read": "2027-01-01T15:01:08.634Z"
       },
       "free_tier": {
         "value": "5 daily build credits (up to 30 a month), 20 Cloud credits a month",
@@ -1322,7 +1804,7 @@
         "publisher": "Lovable",
         "quote": "The free plan includes a daily grant of 5 build credits (up to 30 a month), plus a monthly grant of 20 Cloud credits.",
         "verified": "2026-12-01",
-        "re_read": "2026-12-25T15:03:12.264Z"
+        "re_read": "2027-01-01T15:02:53.252Z"
       },
       "hosting": {
         "value": "Included",
@@ -1331,7 +1813,7 @@
         "publisher": "Lovable",
         "quote": "Lovable hosts the published app for you: no servers to set up, and HTTPS included.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:52.615Z"
+        "re_read": "2027-01-01T15:01:09.084Z"
       },
       "next_price": {
         "value": "$50 per month (Business)",
@@ -1340,7 +1822,7 @@
         "publisher": "Lovable",
         "quote": "$50/ month 100 monthly credits",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:03:12.096Z"
+        "re_read": "2027-01-01T15:02:52.978Z"
       },
       "over_limit": {
         "value": "Building stops and apps on Lovable Cloud pause",
@@ -1349,7 +1831,7 @@
         "publisher": "Lovable",
         "quote": "building stops, AI features in deployed apps stop working, and apps that use the built-in backend (Cloud) pause",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:52.903Z"
+        "re_read": "2027-01-01T15:01:09.511Z"
       },
       "pay_once": {
         "value": "No, top-ups need Pro or Business",
@@ -1358,7 +1840,7 @@
         "publisher": "Lovable",
         "quote": "Top-ups are available on Pro and Business plans.",
         "verified": "2026-12-23",
-        "re_read": "2026-12-25T15:02:53.780Z"
+        "re_read": "2027-01-01T15:01:10.901Z"
       },
       "payments": {
         "value": "Built in, on paid plans",
@@ -1367,7 +1849,7 @@
         "publisher": "Lovable",
         "quote": "built-in payments require a paid Lovable plan",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:53.226Z"
+        "re_read": "2027-01-01T15:01:09.976Z"
       },
       "starting_price": {
         "value": "$25 per month (Pro, 100 credits)",
@@ -1376,7 +1858,7 @@
         "publisher": "Lovable",
         "quote": "Monthly credits Monthly billing Annual billing 100 $25",
         "verified": "2026-11-07",
-        "re_read": "2026-12-25T15:02:53.515Z"
+        "re_read": "2027-01-01T15:01:10.390Z"
       }
     },
     "Manus": {
@@ -1387,7 +1869,7 @@
         "publisher": "Manus",
         "quote": "Scheduled Tasks 2.0 upgrades recurring work across tasks, Projects, and web apps",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:50.503Z"
+        "re_read": "2027-01-01T15:01:09.452Z"
       },
       "credit_life": {
         "value": "Expire after one year",
@@ -1396,16 +1878,7 @@
         "publisher": "Manus",
         "quote": "New add-on credit packs have a one-year validity period",
         "verified": "2026-12-23",
-        "re_read": "2026-12-25T15:02:55.389Z"
-      },
-      "custom_domain": {
-        "value": "On paid plans",
-        "statement": "Manus supports custom domain connections for paid users, per its help centre.",
-        "source_url": "https://help.manus.im/en/articles/11711203-how-can-i-connect-manage-the-website-created-by-manus-to-my-custom-domain",
-        "publisher": "Manus",
-        "quote": "Manus is able to provide comprehensive support for custom domain connections if you are a paid user.",
-        "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:52.629Z"
+        "re_read": "2027-01-01T15:04:02.368Z"
       },
       "database": {
         "value": "Built in, $10 of cloud use a month free",
@@ -1414,7 +1887,7 @@
         "publisher": "Manus",
         "quote": "Each account includes a complimentary monthly $10 budget of credits shared between hosting and database cloud usage.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:51.425Z"
+        "re_read": "2027-01-01T15:01:10.507Z"
       },
       "free_tier": {
         "value": "300 credits per day",
@@ -1423,7 +1896,7 @@
         "publisher": "Manus",
         "quote": "300 credits provided daily for quickly answering simple questions.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:53.435Z"
+        "re_read": "2027-01-01T15:03:59.955Z"
       },
       "hosting": {
         "value": "Included for every user",
@@ -1432,7 +1905,7 @@
         "publisher": "Manus",
         "quote": "Hosting Modes are available now for all users.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:51.586Z"
+        "re_read": "2027-01-01T15:01:10.699Z"
       },
       "next_price": {
         "value": "$40 per month (Pro, 8,000 credits)",
@@ -1441,7 +1914,7 @@
         "publisher": "Manus",
         "quote": "Pro Plan Price 2: Starting from $40/month",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:53.638Z"
+        "re_read": "2027-01-01T15:04:00.165Z"
       },
       "over_limit": {
         "value": "Buy more credits or upgrade",
@@ -1450,7 +1923,7 @@
         "publisher": "Manus",
         "quote": "You can purchase additional credits or upgrade your plan to continue using Manus AI.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:51.885Z"
+        "re_read": "2027-01-01T15:01:11.082Z"
       },
       "pay_once": {
         "value": "No, extra credits need a paid plan",
@@ -1459,7 +1932,7 @@
         "publisher": "Manus",
         "quote": "Add-on credits require an active paid subscription to be used.",
         "verified": "2026-12-23",
-        "re_read": "2026-12-25T15:02:55.228Z"
+        "re_read": "2027-01-01T15:04:02.167Z"
       },
       "payments": {
         "value": "Stripe, set up by Manus",
@@ -1468,7 +1941,7 @@
         "publisher": "Manus",
         "quote": "Manus takes your business logic and automatically creates the corresponding products and subscription models in Stripe.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:53.143Z"
+        "re_read": "2027-01-01T15:01:12.073Z"
       },
       "runs_on": {
         "value": "Desktop and mobile apps",
@@ -1477,7 +1950,7 @@
         "publisher": "Manus",
         "quote": "Download desktop & mobile app Access Manus anytime, anywhere. macOS Windows iOS Android",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:54.020Z"
+        "re_read": "2027-01-01T15:01:12.771Z"
       },
       "starting_price": {
         "value": "$20 per month (Pro)",
@@ -1486,7 +1959,7 @@
         "publisher": "Manus",
         "quote": "Pro Plan Price 1: Starting from $20/month",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:53.800Z"
+        "re_read": "2027-01-01T15:04:00.361Z"
       }
     },
     "OpenAI Codex": {
@@ -1497,7 +1970,7 @@
         "publisher": "OpenAI",
         "quote": "Schedule recurring tasks to run in the background",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:03:21.531Z"
+        "re_read": "2027-01-01T15:03:27.238Z"
       },
       "code_access": {
         "value": "Works on the files on your machine",
@@ -1506,7 +1979,7 @@
         "publisher": "OpenAI",
         "quote": "Let Codex inspect files, make edits, and run the tools already installed on your machine.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:03:21.855Z"
+        "re_read": "2027-01-01T15:03:27.747Z"
       },
       "free_tier": {
         "value": "Codex with GPT-6 Luna at standard speed in the desktop app",
@@ -1515,7 +1988,7 @@
         "publisher": "OpenAI",
         "quote": "Explore Codex capabilities on quick coding tasks. $0 /month Get Free GPT-6 Luna at Standard speed in the desktop app, subject to rollout",
         "verified": "2026-10-29",
-        "re_read": "2026-12-25T15:02:30.926Z"
+        "re_read": "2027-01-01T15:00:24.597Z"
       },
       "next_price": {
         "value": "$20 per month (ChatGPT Plus)",
@@ -1524,7 +1997,7 @@
         "publisher": "OpenAI",
         "quote": "Power a few focused coding sessions each week. $20 /month Get Plus",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:03:22.146Z"
+        "re_read": "2027-01-01T15:03:28.246Z"
       },
       "over_limit": {
         "value": "Credits or usage billing, on eligible plans",
@@ -1533,7 +2006,7 @@
         "publisher": "OpenAI",
         "quote": "Eligible plans can extend usage with credits or USD usage-based billing.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:03:22.315Z"
+        "re_read": "2027-01-01T15:03:28.434Z"
       },
       "pro_price": {
         "value": "$100, $200 or $500 per month (ChatGPT Pro)",
@@ -1542,7 +2015,7 @@
         "publisher": "OpenAI",
         "quote": "Plans at $100, $200, or $500 USD per month",
         "verified": "2026-11-17",
-        "re_read": "2026-12-25T15:02:31.475Z"
+        "re_read": "2027-01-01T15:00:24.792Z"
       },
       "runs_on": {
         "value": "Terminal, IDE extension and cloud",
@@ -1551,7 +2024,7 @@
         "publisher": "OpenAI",
         "quote": "Codex CLI Codex IDE extension Codex Cloud",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:03:22.857Z"
+        "re_read": "2027-01-01T15:03:28.834Z"
       },
       "starting_price": {
         "value": "$8 per month (ChatGPT Go)",
@@ -1560,7 +2033,7 @@
         "publisher": "OpenAI",
         "quote": "Go Use Codex for lightweight coding tasks. $8 /month Get Go",
         "verified": "2026-10-29",
-        "re_read": "2026-12-25T15:02:31.649Z"
+        "re_read": "2027-01-01T15:00:24.987Z"
       }
     },
     "Replit": {
@@ -1571,7 +2044,7 @@
         "publisher": "Replit",
         "quote": "There\u2019s no Neon dashboard signup and no keys to paste.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:51.397Z"
+        "re_read": "2027-01-01T15:01:06.526Z"
       },
       "free_tier": {
         "value": "None for new builders",
@@ -1580,7 +2053,7 @@
         "publisher": "Replit",
         "quote": "The Starter plan is no longer available to new builders.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:51.690Z"
+        "re_read": "2027-01-01T15:01:06.961Z"
       },
       "hosting": {
         "value": "Included, paid from your monthly credits",
@@ -1589,7 +2062,7 @@
         "publisher": "Replit",
         "quote": "All publishing costs are deducted from your monthly credits.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:52.066Z"
+        "re_read": "2027-01-01T15:01:07.503Z"
       },
       "next_price": {
         "value": "$100 per month, or $90 a month billed annually (Pro)",
@@ -1598,7 +2071,7 @@
         "publisher": "Replit",
         "quote": "$100 $90 / month, billed annually",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:52.904Z"
+        "re_read": "2027-01-01T15:01:07.351Z"
       },
       "over_limit": {
         "value": "Buy more credits",
@@ -1607,7 +2080,7 @@
         "publisher": "Replit",
         "quote": "Purchase additional credits beyond your paid plan\u2019s allowance.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:52.323Z"
+        "re_read": "2027-01-01T15:01:07.812Z"
       },
       "payments": {
         "value": "Stripe, built in",
@@ -1616,7 +2089,7 @@
         "publisher": "Replit",
         "quote": "Stripe integration requires an App with backend functionality.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:52.747Z"
+        "re_read": "2027-01-01T15:01:08.237Z"
       },
       "starting_price": {
         "value": "$20 per month, or $18 a month billed annually (Core)",
@@ -1625,27 +2098,27 @@
         "publisher": "Replit",
         "quote": "Core $20 $18 / month, billed annually",
         "verified": "2026-10-29",
-        "re_read": "2026-12-25T15:02:53.114Z"
+        "re_read": "2027-01-01T15:01:07.539Z"
       }
     },
     "Rocket.new": {
       "code_access": {
-        "value": "ZIP code download or GitHub Sync for manual self-hosting",
-        "statement": "Rocket.new migration requires downloading a project ZIP or syncing to GitHub and deploying it yourself.",
-        "source_url": "https://docs.rocket.new/help/migrate-to-vercel/code-download/",
+        "value": "No download since it closed; only a copy you already have",
+        "statement": "Since Rocket.new closed on December 31, 2026 every page of its site shows a closing notice, so there is no sign-in and no code download.",
+        "source_url": "https://www.rocket.new/",
         "publisher": "Rocket.new",
-        "quote": "Move your Rocket.new app to your own GitHub repository and Vercel account by downloading the project ZIP and deploying it yourself.",
-        "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:50:57.911Z"
+        "quote": "We regret to inform you that Rocket.new is closing its business operations, effective 31 December 2026.",
+        "verified": "2027-01-01",
+        "re_read": "2027-01-01T15:06:36.686Z"
       },
       "hosting": {
-        "value": "Hosting shuts down Dec 31, 2026; move to another host",
-        "statement": "Rocket.new instructs users to migrate their application to another hosting provider and create their own .env file.",
-        "source_url": "https://docs.rocket.new/help/migrate-to-vercel/code-download/",
+        "value": "Closed Dec 31, 2026; old sites can go offline any day",
+        "statement": "Rocket.new closed its business on December 31, 2026; sites it still serves can go offline on any day.",
+        "source_url": "https://www.rocket.new/",
         "publisher": "Rocket.new",
-        "quote": "To migrate your application from Rocket to another hosting provider or account, please follow the steps below.",
-        "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:50:58.078Z"
+        "quote": "We regret to inform you that Rocket.new is closing its business operations, effective 31 December 2026.",
+        "verified": "2027-01-01",
+        "re_read": "2027-01-01T15:06:36.503Z"
       }
     },
     "Shopify": {
@@ -1656,7 +2129,7 @@
         "publisher": "Shopify",
         "quote": "Unlimited web hosting Custom domain name Free SSL certificate",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:46:16.613Z"
+        "re_read": "2027-01-01T15:01:11.040Z"
       },
       "free_tier": {
         "value": "No free plan; 3-day free trial",
@@ -1665,7 +2138,7 @@
         "publisher": "Shopify",
         "quote": "Try 3 days free",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:46:15.958Z"
+        "re_read": "2027-01-01T15:00:48.184Z"
       },
       "hosting": {
         "value": "Unlimited web hosting and free SSL included",
@@ -1674,16 +2147,7 @@
         "publisher": "Shopify",
         "quote": "Unlimited web hosting Custom domain name Free SSL certificate",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:46:16.442Z"
-      },
-      "next_price": {
-        "value": "Grow plan ($79/mo yearly, $105/mo monthly US; up to 5 staff)",
-        "statement": "Shopify Grow is the next tier up for small teams, adding up to 5 staff accounts.",
-        "source_url": "https://www.shopify.com/pricing",
-        "publisher": "Shopify",
-        "quote": "For small teams Start for free Everything in Basic Up to 5 staff accounts",
-        "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:46:16.278Z"
+        "re_read": "2027-01-01T15:01:10.855Z"
       },
       "payments": {
         "value": "Shopify Payments built in; third-party gateways carry extra fees",
@@ -1692,16 +2156,7 @@
         "publisher": "Shopify",
         "quote": "Earn 1% back on all sales as subscription credits (0.5% on non-Shopify Payments).",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:46:16.773Z"
-      },
-      "starting_price": {
-        "value": "Basic plan ($29/mo yearly, $39/mo monthly US; EUR 21/28 EU)",
-        "statement": "Shopify Basic is Shopify's entry store plan for solo entrepreneurs (localized by region on shopify.com/pricing).",
-        "source_url": "https://www.shopify.com/pricing",
-        "publisher": "Shopify",
-        "quote": "For solo entrepreneurs Start for free Fraud protection and 3D Secure checkout",
-        "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:46:16.116Z"
+        "re_read": "2027-01-01T15:01:11.224Z"
       }
     },
     "Softgen": {
@@ -1712,7 +2167,7 @@
         "publisher": "Softgen Labs",
         "quote": "Starter $25/mo",
         "verified": "2026-10-29",
-        "re_read": "2026-12-25T15:03:10.264Z"
+        "re_read": "2027-01-01T15:02:48.120Z"
       }
     },
     "Squarespace": {
@@ -1723,7 +2178,7 @@
         "publisher": "Squarespace",
         "quote": "Code injection Add code that affects your entire site or a single page, like Meta Pixel or live chat services. Not included Included",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:33:31.460Z"
+        "re_read": "2027-01-01T15:01:32.885Z"
       },
       "credit_life": {
         "value": "Expire after one year",
@@ -1732,7 +2187,7 @@
         "publisher": "Squarespace",
         "quote": "Purchased AI credit packs expire one year after purchase.",
         "verified": "2026-12-23",
-        "re_read": "2026-12-25T15:03:44.225Z"
+        "re_read": "2027-01-01T15:03:06.245Z"
       },
       "custom_domain": {
         "value": "Custom domain on any paid plan (1-year free domain on annual plans)",
@@ -1741,7 +2196,7 @@
         "publisher": "Squarespace",
         "quote": "Squarespace website plans purchased for an annual term include one (1) year of free domain registration on available domains on our cheapest pricing tier.",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:33:30.908Z"
+        "re_read": "2027-01-01T15:01:32.314Z"
       },
       "free_tier": {
         "value": "no free plan; every site starts with a 14-day free trial",
@@ -1750,7 +2205,7 @@
         "publisher": "Squarespace",
         "quote": "Squarespace doesn't offer a free plan, but every site starts with a free trial",
         "verified": "2026-10-29",
-        "re_read": "2026-12-25T15:03:00.633Z"
+        "re_read": "2027-01-01T15:01:30.481Z"
       },
       "hosting": {
         "value": "Secure hosting and unlimited bandwidth included on all paid plans",
@@ -1759,7 +2214,7 @@
         "publisher": "Squarespace",
         "quote": "All plans include: Built-in AI tools Secure hosting Unlimited bandwidth Selling functionality",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:33:31.076Z"
+        "re_read": "2027-01-01T15:01:32.511Z"
       },
       "pay_once": {
         "value": "No, subscriptions renew until you cancel",
@@ -1768,7 +2223,7 @@
         "publisher": "Squarespace",
         "quote": "we\u2019ll automatically bill you in regular intervals (such as monthly or annually) unless you disable auto-renewal or cancel your subscription.",
         "verified": "2026-12-23",
-        "re_read": "2026-12-25T15:03:02.135Z"
+        "re_read": "2027-01-01T15:01:32.047Z"
       },
       "payments": {
         "value": "Squarespace Payments, Stripe, or PayPal (2% store fee on Basic)",
@@ -1777,7 +2232,7 @@
         "publisher": "Squarespace",
         "quote": "Squarespace Payments, Stripe, or PayPal.",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:33:31.287Z"
+        "re_read": "2027-01-01T15:01:32.697Z"
       },
       "starting_price": {
         "value": "$19 per month (subscriptions start at this price after the free trial; the sentence does not state the billing cycle)",
@@ -1786,7 +2241,7 @@
         "publisher": "Squarespace",
         "quote": "After a free 14-day trial, Squarespace subscriptions start at $19/mo and give you access to your own custom website and selling tools.",
         "verified": "2026-10-29",
-        "re_read": "2026-12-25T15:03:00.899Z"
+        "re_read": "2027-01-01T15:01:30.963Z"
       }
     },
     "Subframe": {
@@ -1797,30 +2252,57 @@
         "publisher": "Subframe",
         "quote": "Pro $20 / editor / month Unlimited projects",
         "verified": "2026-11-29",
-        "re_read": "2026-12-25T15:03:00.111Z"
+        "re_read": "2027-01-01T15:01:24.595Z"
       }
     },
-    "Tempo Labs": {
+    "Totalum": {
+      "code_access": {
+        "value": "Code download & GitHub sync on paid plans",
+        "statement": "Totalum paid plans include custom domains, code download, GitHub sync, Android and iOS apps, and nightly database backups.",
+        "source_url": "https://totalum.app/",
+        "publisher": "Totalum",
+        "quote": "Paid plans include your own domain, code download, GitHub",
+        "verified": "2027-01-02",
+        "re_read": "2027-01-02T00:29:28Z"
+      },
       "free_tier": {
-        "value": "250 issues, 100 docs, 500 local tests a month, 7-day history",
-        "statement": "Tempo's free plan costs $0 and includes 250 issues, 100 docs, 500 local tests a month and 7-day history.",
-        "source_url": "https://www.tempo.new/pricing",
-        "publisher": "Tempo Labs",
-        "quote": "250 issues",
-        "verified": "2026-10-29",
-        "re_read": "2026-12-25T15:03:18.651Z"
+        "value": "$0 (50 credits once, 2 projects, API and MCP)",
+        "statement": "Totalum Free includes 50 one-time credits, 2 projects, and API and MCP access.",
+        "source_url": "https://totalum.app/",
+        "publisher": "Totalum",
+        "quote": "50 credits, once 2 projects",
+        "verified": "2027-01-02",
+        "re_read": "2027-01-02T00:29:28Z"
+      },
+      "hosting": {
+        "value": "5 credits a month per published site",
+        "statement": "Each published site on Totalum costs 5 credits a month from the plan's credit balance.",
+        "source_url": "https://totalum.app/",
+        "publisher": "Totalum",
+        "quote": "Each published site costs 5 credits a month",
+        "verified": "2027-01-02",
+        "re_read": "2027-01-02T00:29:28Z"
+      },
+      "next_price": {
+        "value": "$59 per month (Builder, 750 credits, 50 projects)",
+        "statement": "Totalum Builder costs $59 a month with 750 credits a month, 50 projects, and 5 team members.",
+        "source_url": "https://totalum.app/",
+        "publisher": "Totalum",
+        "quote": "750 credits a month 50 projects",
+        "verified": "2027-01-02",
+        "re_read": "2027-01-02T00:29:28Z"
       },
       "starting_price": {
-        "value": "$50 per month (Pro, 1 user)",
-        "statement": "Tempo's cheapest paid plan is Pro at $50 per month for 1 user.",
-        "source_url": "https://www.tempo.new/pricing",
-        "publisher": "Tempo Labs",
-        "quote": "Pro plan: 1 user, $50 per month",
-        "verified": "2026-10-29",
-        "re_read": "2026-12-25T15:03:18.821Z"
+        "value": "$29 per month (Starter, 250 credits, 10 projects)",
+        "statement": "Totalum Starter costs $29 a month with 250 credits a month, 10 projects, and 3 team members.",
+        "source_url": "https://totalum.app/",
+        "publisher": "Totalum",
+        "quote": "250 credits a month 10 projects",
+        "verified": "2027-01-02",
+        "re_read": "2027-01-02T00:29:28Z"
       }
     },
-    "v0 by Vercel": {
+    "v0": {
       "code_access": {
         "value": "GitHub sync, from the free plan",
         "statement": "v0 can sync projects with GitHub, and the free plan lists that feature.",
@@ -1828,7 +2310,7 @@
         "publisher": "v0 by Vercel",
         "quote": "Sync with GitHub",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:51.393Z"
+        "re_read": "2027-01-01T15:01:00.901Z"
       },
       "credit_life": {
         "value": "Expire after one year",
@@ -1837,7 +2319,7 @@
         "publisher": "v0 by Vercel",
         "quote": "Purchased credits are separate. They remain in your balance when your subscription expires, expire one year after purchase, and require an active paid plan to use.",
         "verified": "2026-12-23",
-        "re_read": "2026-12-25T15:02:53.492Z"
+        "re_read": "2027-01-01T15:01:05.571Z"
       },
       "custom_domain": {
         "value": "Yes, on v0 deployments",
@@ -1846,7 +2328,7 @@
         "publisher": "v0 by Vercel",
         "quote": "you can add custom domains to give your applications a professional, branded web address",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:51.695Z"
+        "re_read": "2027-01-01T15:01:02.168Z"
       },
       "database": {
         "value": "Neon, Supabase or Upstash, connected",
@@ -1855,7 +2337,7 @@
         "publisher": "v0 by Vercel",
         "quote": "including databases (Neon, Supabase, Upstash), payment providers (Stripe), and AI model platforms",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:52.064Z"
+        "re_read": "2027-01-01T15:01:03.247Z"
       },
       "free_tier": {
         "value": "7 messages per day, deploy to Vercel, GitHub sync, Design Mode",
@@ -1864,7 +2346,7 @@
         "publisher": "Vercel",
         "quote": "Includes Free access to v0 Deploy apps to Vercel Edit visually with Design Mode Sync with GitHub 7 message/day limit",
         "verified": "2026-10-29",
-        "re_read": "2026-12-25T15:02:52.979Z"
+        "re_read": "2027-01-01T15:01:04.724Z"
       },
       "hosting": {
         "value": "Deploys to Vercel, from the free plan",
@@ -1873,7 +2355,7 @@
         "publisher": "v0 by Vercel",
         "quote": "Deploy apps to Vercel",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:52.235Z"
+        "re_read": "2027-01-01T15:01:03.491Z"
       },
       "next_price": {
         "value": "$100 per user per month (Business)",
@@ -1882,7 +2364,7 @@
         "publisher": "v0 by Vercel",
         "quote": "$100/user/month. For privacy conscious teams.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:52.463Z"
+        "re_read": "2027-01-01T15:01:04.005Z"
       },
       "over_limit": {
         "value": "Generation pauses until you buy credits",
@@ -1891,7 +2373,7 @@
         "publisher": "v0 by Vercel",
         "quote": "When credits are used up, generation pauses.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:52.633Z"
+        "re_read": "2027-01-01T15:01:04.202Z"
       },
       "pay_once": {
         "value": "No, bought credits need a paid plan",
@@ -1900,7 +2382,7 @@
         "publisher": "v0 by Vercel",
         "quote": "Purchased credits are separate. They remain in your balance when your subscription expires, expire one year after purchase, and require an active paid plan to use.",
         "verified": "2026-12-23",
-        "re_read": "2026-12-25T15:02:53.321Z"
+        "re_read": "2027-01-01T15:01:05.251Z"
       },
       "payments": {
         "value": "Stripe, connected",
@@ -1909,7 +2391,7 @@
         "publisher": "v0 by Vercel",
         "quote": "including databases (Neon, Supabase, Upstash), payment providers (Stripe), and AI model platforms",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:52.806Z"
+        "re_read": "2027-01-01T15:01:04.536Z"
       },
       "starting_price": {
         "value": "$30 per user per month (Plus)",
@@ -1918,7 +2400,7 @@
         "publisher": "Vercel",
         "quote": "Plus Popular $30 $ 90 /user/month",
         "verified": "2026-10-29",
-        "re_read": "2026-12-25T15:02:53.151Z"
+        "re_read": "2027-01-01T15:01:05.055Z"
       }
     },
     "Webflow": {
@@ -1929,7 +2411,7 @@
         "publisher": "Webflow",
         "quote": "You can export your site and host it anywhere you like with any of our paid Workspace plans, no attribution required.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:56.787Z"
+        "re_read": "2027-01-01T15:01:22.677Z"
       },
       "custom_domain": {
         "value": "On any paid site plan",
@@ -1938,7 +2420,7 @@
         "publisher": "Webflow",
         "quote": "A paid Site plan is required to publish to a custom domain.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:56.949Z"
+        "re_read": "2027-01-01T15:01:22.880Z"
       },
       "database": {
         "value": "CMS for content, from the Premium plan",
@@ -1947,7 +2429,7 @@
         "publisher": "Webflow",
         "quote": "For content-rich sites with robust CMS and traffic needs.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:57.111Z"
+        "re_read": "2027-01-01T15:01:23.075Z"
       },
       "free_tier": {
         "value": "a webflow.io domain, 2 static pages, 1 GB bandwidth, 50 form submissions",
@@ -1956,7 +2438,7 @@
         "publisher": "Webflow",
         "quote": "Free Start for free Webflow.io domain Limited Webflow CMS 2 static pages 1 GB bandwidth 50 form submissions",
         "verified": "2026-10-29",
-        "re_read": "2026-12-25T15:02:58.359Z"
+        "re_read": "2027-01-01T15:01:24.175Z"
       },
       "hosting": {
         "value": "Included in a paid site plan",
@@ -1965,7 +2447,7 @@
         "publisher": "Webflow",
         "quote": "When you need to publish, host, or unlock additional site-building features, you can upgrade that specific site to a paid Site plan.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:57.307Z"
+        "re_read": "2027-01-01T15:01:23.266Z"
       },
       "next_price": {
         "value": "$25 per month (Premium site plan, billed yearly)",
@@ -1974,7 +2456,7 @@
         "publisher": "Webflow",
         "quote": "For content-rich sites with robust CMS and traffic needs. New $ 25 /mo billed yearly",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:57.468Z"
+        "re_read": "2027-01-01T15:01:23.467Z"
       },
       "over_limit": {
         "value": "Overages charged after 30 days' notice",
@@ -1983,7 +2465,7 @@
         "publisher": "Webflow",
         "quote": "Webflow gives at least 30 days notice before charging for overages.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:57.633Z"
+        "re_read": "2027-01-01T15:01:23.676Z"
       },
       "payments": {
         "value": "Ecommerce site plans, bought separately",
@@ -1992,7 +2474,7 @@
         "publisher": "Webflow",
         "quote": "Purchase an ecommerce site plan to unlock features designed especially for online retailers.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:58.168Z"
+        "re_read": "2027-01-01T15:01:23.974Z"
       },
       "starting_price": {
         "value": "$15 per month (Basic site plan, billed yearly)",
@@ -2001,7 +2483,7 @@
         "publisher": "Webflow",
         "quote": "Basic For simple sites that don't need a CMS. $ 15 /mo billed yearly",
         "verified": "2026-10-29",
-        "re_read": "2026-12-25T15:02:58.523Z"
+        "re_read": "2027-01-01T15:01:24.365Z"
       }
     },
     "Weebly": {
@@ -2012,7 +2494,7 @@
         "publisher": "Weebly",
         "quote": "Personal Connect to a custom domain",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:58:00.870Z"
+        "re_read": "2027-01-01T15:03:34.577Z"
       },
       "free_tier": {
         "value": "Free plan ($0/mo with Square ads and no custom domain)",
@@ -2021,7 +2503,7 @@
         "publisher": "Weebly",
         "quote": "Free Basic use $0 /mo",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:58:00.685Z"
+        "re_read": "2027-01-01T15:03:34.394Z"
       },
       "hosting": {
         "value": "Hosted templates with free SSL included",
@@ -2030,7 +2512,7 @@
         "publisher": "Weebly",
         "quote": "Free SSL Security",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:58:01.033Z"
+        "re_read": "2027-01-01T15:03:34.760Z"
       },
       "payments": {
         "value": "Shopping cart included via Square ecommerce",
@@ -2039,7 +2521,7 @@
         "publisher": "Weebly",
         "quote": "Shopping Cart",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:58:01.195Z"
+        "re_read": "2027-01-01T15:03:34.998Z"
       }
     },
     "Windsurf": {
@@ -2050,7 +2532,7 @@
         "publisher": "Windsurf",
         "quote": "Close your laptop, open another. Your environment is still running with Devin",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:53.645Z"
+        "re_read": "2027-01-01T15:01:12.318Z"
       },
       "free_tier": {
         "value": "Light quota to code with agents, unlimited Tab completions and inline edits",
@@ -2059,7 +2541,7 @@
         "publisher": "Windsurf",
         "quote": "Light quota to code with agents Limited model availability Unlimited inline edits Unlimited Tab completions",
         "verified": "2026-10-29",
-        "re_read": "2026-12-25T15:02:54.419Z"
+        "re_read": "2027-01-01T15:01:13.443Z"
       },
       "next_price": {
         "value": "$80 per month (Teams)",
@@ -2068,7 +2550,7 @@
         "publisher": "Windsurf",
         "quote": "Teams $80 per month Select plan",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:53.802Z"
+        "re_read": "2027-01-01T15:01:12.581Z"
       },
       "over_limit": {
         "value": "On-demand credits at API pricing",
@@ -2077,7 +2559,7 @@
         "publisher": "Cognition",
         "quote": "once you use up your allowance you can keep working with on-demand credits, consumed at API pricing",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:49.441Z"
+        "re_read": "2027-01-01T15:01:04.201Z"
       },
       "runs_on": {
         "value": "Desktop app, locally or in the cloud",
@@ -2086,7 +2568,7 @@
         "publisher": "Windsurf",
         "quote": "Manage any agent, locally or in the cloud, from one command center.",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:53.959Z"
+        "re_read": "2027-01-01T15:01:12.769Z"
       },
       "starting_price": {
         "value": "$20 per month (Pro)",
@@ -2095,7 +2577,7 @@
         "publisher": "Windsurf",
         "quote": "Pro POPULAR $20 per month Select plan",
         "verified": "2026-12-22",
-        "re_read": "2026-12-25T15:02:54.587Z"
+        "re_read": "2027-01-01T15:01:13.636Z"
       }
     },
     "Wix": {
@@ -2106,7 +2588,7 @@
         "publisher": "Wix",
         "quote": "Replace your free Wix URL (username.wixsite.com/sitename) with a custom domain you purchased from Wix, or one you already own.",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:33:29.352Z"
+        "re_read": "2027-01-01T15:01:23.074Z"
       },
       "free_tier": {
         "value": "free to build a site; own domain and removal of Wix branding need a Premium plan",
@@ -2115,7 +2597,7 @@
         "publisher": "Wix",
         "quote": "Creating your own website is free. With a Premium plan you can connect your own domain, remove Wix branding from your site, and more.",
         "verified": "2026-10-29",
-        "re_read": "2026-12-25T15:03:00.089Z"
+        "re_read": "2027-01-01T15:01:21.709Z"
       },
       "hosting": {
         "value": "Multi-cloud web hosting included",
@@ -2124,7 +2606,7 @@
         "publisher": "Wix",
         "quote": "Enjoy free web hosting with advanced security monitoring and 99.99% uptime for maximum reliability.",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:33:29.537Z"
+        "re_read": "2027-01-01T15:01:23.260Z"
       },
       "next_price": {
         "value": "$29 per month (Core, billed yearly; Business $39/mo)",
@@ -2133,7 +2615,7 @@
         "publisher": "Wix",
         "quote": "Core Engage your audience Accessibility Text $ 29",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:33:29.187Z"
+        "re_read": "2027-01-01T15:01:22.878Z"
       },
       "pay_once": {
         "value": "No, paid plans renew until you cancel",
@@ -2142,7 +2624,7 @@
         "publisher": "Wix",
         "quote": "UNLESS YOU CANCEL YOUR SUBSCRIPTION WIX WILL AUTOMATICALLY RENEW THE APPLICABLE SERVICE WHEN IT COMES UP FOR RENEWAL",
         "verified": "2026-12-23",
-        "re_read": "2026-12-25T15:03:00.744Z"
+        "re_read": "2027-01-01T15:01:22.466Z"
       },
       "payments": {
         "value": "Online payments and basic ecommerce from the Core plan ($29/mo) up",
@@ -2151,7 +2633,7 @@
         "publisher": "Wix",
         "quote": "Accept payments Basic ecommerce Scheduling and services 5 site collaborators",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:33:29.712Z"
+        "re_read": "2027-01-01T15:01:23.466Z"
       },
       "starting_price": {
         "value": "$17 per month (Light, billed yearly)",
@@ -2160,10 +2642,10 @@
         "publisher": "Wix",
         "quote": "Light Get the basics Accessibility Text $ 17",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:33:29.016Z"
+        "re_read": "2027-01-01T15:01:22.651Z"
       }
     },
-    "WordPress.com": {
+    "WordPress": {
       "code_access": {
         "value": "Plugin uploads and 60,000+ WordPress plugins on paid plans",
         "statement": "WordPress.com lets you install over 60,000 plugins or upload custom plugins directly.",
@@ -2171,7 +2653,7 @@
         "publisher": "WordPress.com",
         "quote": "Install any of over 60,000 plugins from the WordPress.com marketplace, or upload a plugin directly to your site.",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:33:28.747Z"
+        "re_read": "2027-01-01T15:03:19.849Z"
       },
       "custom_domain": {
         "value": "Custom domain included (free for the first year on annual paid plans)",
@@ -2180,7 +2662,7 @@
         "publisher": "WordPress.com",
         "quote": "Get a custom domain - like yourgroovydomain.com - free for the first year.",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:33:28.224Z"
+        "re_read": "2027-01-01T15:03:19.282Z"
       },
       "free_tier": {
         "value": "Free plan ($0, displays WordPress.com ads, no custom domain)",
@@ -2189,7 +2671,7 @@
         "publisher": "WordPress.com",
         "quote": "Free sites display WordPress.com ads to visitors. Upgrade to Personal to turn them off.",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:33:27.709Z"
+        "re_read": "2027-01-01T15:03:18.664Z"
       },
       "hosting": {
         "value": "Managed WordPress hosting included (6 GB on Personal, 50 GB on Business)",
@@ -2198,7 +2680,7 @@
         "publisher": "WordPress.com",
         "quote": "50 GB storage Unlimited pages, posts, users, and visitors",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:33:28.401Z"
+        "re_read": "2027-01-01T15:03:19.481Z"
       },
       "next_price": {
         "value": "$25 per month (Business, billed yearly; $40/mo monthly; Premium $8/mo yearly)",
@@ -2207,7 +2689,7 @@
         "publisher": "WordPress.com",
         "quote": "Business For businesses and developers who need powerful tools and priority support. $ 40 $ 25",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:33:28.056Z"
+        "re_read": "2027-01-01T15:03:19.032Z"
       },
       "payments": {
         "value": "PayPal and Stripe payment buttons on paid plans; WooCommerce on Business/Commerce",
@@ -2216,7 +2698,7 @@
         "publisher": "WordPress.com",
         "quote": "Collect payments and donations with PayPal and Stripe.",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:33:28.570Z"
+        "re_read": "2027-01-01T15:03:19.667Z"
       },
       "starting_price": {
         "value": "$4 per month (Personal, billed yearly; $9/mo monthly)",
@@ -2225,7 +2707,7 @@
         "publisher": "WordPress.com",
         "quote": "Personal For making a personal site or blog truly yours. $ 9 $ 4",
         "verified": "2026-12-25",
-        "re_read": "2026-12-25T15:33:27.876Z"
+        "re_read": "2027-01-01T15:03:18.849Z"
       }
     }
   }
